@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.omargabo83.kalimora",
+    "sha256_cert_fingerprints": ["E1:06:D4:89:AA:F0:6B:DE:F2:F2:71:E8:78:55:55:E2:CA:8A:4D:30:9C:51:77:05:FA:DC:7C:0C:B9:4F:2C:52"]
+  }
+}]
