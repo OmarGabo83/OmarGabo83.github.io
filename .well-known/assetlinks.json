@@ -5,4 +5,12 @@
     "package_name": "io.github.omargabo83.kalimora",
     "sha256_cert_fingerprints": ["E1:06:D4:89:AA:F0:6B:DE:F2:F2:71:E8:78:55:55:E2:CA:8A:4D:30:9C:51:77:05:FA:DC:7C:0C:B9:4F:2C:52"]
   }
+},
+{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.omargabo83.hesabak",
+    "sha256_cert_fingerprints": ["DF:E6:A5:AA:C3:9D:89:40:B3:20:68:3D:E2:1A:9D:59:F5:55:AA:12:2A:65:41:8E:24:3F:2D:F9:A3:C1:53:79"]
+  }
 }]
