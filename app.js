@@ -240,7 +240,7 @@ typeRole(true);
     hero: "Hi, I'm Omar's cloud companion ☁",
     about: 'One focus: Salesforce CRM.',
     skills: 'Sales Cloud, Service Cloud, Customer 360.',
-    trailblazer: 'Trailhead Hiker — 12 badges, 2,800 points.',
+    trailblazer: 'Trailhead Explorer — 14 badges, 3,050 points.',
     projects: '45 Salesforce companies verified in Egypt.',
     certifications: 'Clay Certified in Outbound Automation.',
     journey: 'From media buying to Salesforce CRM.',
@@ -248,7 +248,7 @@ typeRole(true);
   };
   const facts = [
     '45 Salesforce companies verified in Egypt.',
-    'Trailhead Hiker — 12 badges, 2,800 points.',
+    'Trailhead Explorer — 14 badges, 3,050 points.',
     'Clay Certified in Outbound Automation.',
     '4 live products, built and launched.',
     'New article: Who Uses Salesforce in Egypt?',
