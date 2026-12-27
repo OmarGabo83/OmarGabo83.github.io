@@ -13,4 +13,5 @@
     "package_name": "io.github.omargabo83.hesabak",
     "sha256_cert_fingerprints": ["DF:E6:A5:AA:C3:9D:89:40:B3:20:68:3D:E2:1A:9D:59:F5:55:AA:12:2A:65:41:8E:24:3F:2D:F9:A3:C1:53:79"]
   }
-}]
+},
+{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.omargabo83.thabat","sha256_cert_fingerprints":["DD:ED:BF:2B:10:C3:37:08:21:65:13:39:3B:9A:35:5B:19:3E:9D:0D:AE:82:BF:C1:C0:A0:EA:A1:08:60:9C:68"]}}]
