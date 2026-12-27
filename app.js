@@ -97,12 +97,12 @@ function typeRole(restart) {
 
 /* ---------- Interactive pipeline dashboard ---------- */
 const stages = [
-  { en: ['Lead', 'Every journey starts as a signal — a form, a referral, an outbound touch captured cleanly in the CRM.', 'Proof: 37 Salesforce companies in Egypt, researched and mapped.'],
-    ar: ['عميل محتمل', 'كل رحلة تبدأ بإشارة — نموذج أو إحالة أو تواصل خارجي يُسجَّل بنظافة في الـCRM.', 'الإثبات: 37 شركة Salesforce في مصر، موثقة ومرسومة.'] },
+  { en: ['Lead', 'Every journey starts as a signal — a form, a referral, an outbound touch captured cleanly in the CRM.', 'Proof: 45 verified Salesforce companies in Egypt, researched and mapped.'],
+    ar: ['عميل محتمل', 'كل رحلة تبدأ بإشارة — نموذج أو إحالة أو تواصل خارجي يُسجَّل بنظافة في الـCRM.', 'الإثبات: 45 شركة Salesforce موثقة في مصر، بحثتها ووثّقتها.'] },
   { en: ['Qualified', 'Data enrichment and scoring separate real intent from noise, so sales time goes where it converts.', 'Proof: Trailhead badge — The Salesforce Ecosystem.'],
     ar: ['مؤهل', 'إثراء البيانات والتقييم يفصلان النية الحقيقية عن الضوضاء، فيذهب وقت المبيعات حيث يتحول لنتائج.', 'الإثبات: شارة Trailhead — منظومة Salesforce.'] },
-  { en: ['Proposal', 'Sales Cloud keeps every quote, stage, and next step visible — no deal lives in someone\u2019s head.', 'Proof: 37 Salesforce companies in Egypt, researched and mapped.'],
-    ar: ['عرض', 'Sales Cloud يُبقي كل عرض ومرحلة وخطوة تالية مرئية — لا صفقة تعيش في رأس أحد.', 'الإثبات: 37 شركة Salesforce في مصر، موثقة ومرسومة.'] },
+  { en: ['Proposal', 'Sales Cloud keeps every quote, stage, and next step visible — no deal lives in someone\u2019s head.', 'Proof: 45 verified Salesforce companies in Egypt, researched and mapped.'],
+    ar: ['عرض', 'Sales Cloud يُبقي كل عرض ومرحلة وخطوة تالية مرئية — لا صفقة تعيش في رأس أحد.', 'الإثبات: 45 شركة Salesforce موثقة في مصر، بحثتها ووثّقتها.'] },
   { en: ['Negotiation', 'Automation removes the busywork: follow-ups, approvals, and handoffs happen on time, every time.', 'Proof: Flow Builder & process automation focus.'],
     ar: ['تفاوض', 'الأتمتة تزيل العمل المتكرر: المتابعات والاعتمادات والتسليمات تحدث في وقتها دائمًا.', 'الإثبات: تركيز على Flow Builder وأتمتة العمليات.'] },
   { en: ['Won — then Service begins', 'Customer 360 means the relationship continues after the signature: service, success, and growth in one view.', 'Proof: Customer 360 — sales and service in one view.'],
