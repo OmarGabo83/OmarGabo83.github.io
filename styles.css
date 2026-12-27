@@ -273,7 +273,7 @@ body.has-cursor .cursor-glow{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
-  #intro{display:none}
+  #intro,#intro *{animation-duration:revert!important;transition-duration:revert!important}
   .reveal{opacity:1;transform:none}
   .marquee-track{animation:none;flex-wrap:wrap;width:auto}
   .cursor-glow{display:none}

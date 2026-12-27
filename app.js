@@ -12,12 +12,12 @@ let lang = 'en';
   // Plays on EVERY load (~2s). Skippable; reduced-motion and ?nointro skip it.
   // The overlay is visible by default in HTML/CSS; JS only animates/removes it,
   // and a CSS auto-hide fallback guarantees it never traps the page.
-  if (reducedMotion || location.search.includes('nointro')) { el.remove(); return; }
+  if (location.search.includes('nointro')) { el.remove(); return; } // owner wants intro every load; reduced-motion only disables particles
   document.body.style.overflow = 'hidden';
   let raf = null;
   try {
     const canvas = document.getElementById('introParticles');
-    const ctx = canvas && canvas.getContext('2d');
+    const ctx = !reducedMotion && canvas && canvas.getContext('2d');
     if (ctx) {
       const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
       resize();
@@ -49,7 +49,7 @@ let lang = 'en';
     document.body.style.overflow = '';
     setTimeout(() => { if (raf) cancelAnimationFrame(raf); el.remove(); }, 650);
   };
-  const timer = setTimeout(finish, 2000);
+  const timer = setTimeout(finish, 2600);
   const skip = () => { clearTimeout(timer); finish(); };
   el.addEventListener('click', skip);
   addEventListener('keydown', skip, { once: true });
