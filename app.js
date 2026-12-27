@@ -3,7 +3,6 @@ const $ = (s, c) => (c || document).querySelector(s);
 const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
-let lang = 'en';
 
 /* ---------- Intro: Salesforce cloud draw + particles ---------- */
 (function intro() {
@@ -55,30 +54,14 @@ let lang = 'en';
   addEventListener('keydown', skip, { once: true });
 })();
 
-/* ---------- Language toggle (EN / Arabic RTL) ---------- */
-const roleWords = {
-  en: ['Salesforce CRM systems', 'Sales Cloud pipelines', 'Service Cloud journeys', 'Flow automations', 'Customer 360 views'],
-  ar: ['أنظمة Salesforce CRM', 'مسارات Sales Cloud', 'رحلات Service Cloud', 'أتمتات Flow', 'رؤى Customer 360']
-};
-function setLang(next) {
-  lang = next;
-  document.documentElement.lang = next === 'ar' ? 'ar' : 'en';
-  document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
-  $$('[data-en]').forEach((el) => { el.textContent = el.dataset[next] || el.dataset.en; });
-  $('#langToggle').textContent = next === 'ar' ? 'English' : 'عربي';
-  try { localStorage.setItem('og-lang', next); } catch (e) { /* storage unavailable */ }
-  renderStage(activeStage);
-  roleIndex = 0; typeRole(true);
-}
-$('#langToggle').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
-
 /* ---------- Rotating role words (typing) ---------- */
+const roleWords = ['Salesforce CRM systems', 'Sales Cloud pipelines', 'Service Cloud journeys', 'Flow automations', 'Customer 360 views'];
 let roleIndex = 0, typeTimer = null;
 function typeRole(restart) {
   const el = $('#roleWord');
   if (!el) return;
   clearTimeout(typeTimer);
-  const word = roleWords[lang][roleIndex % roleWords[lang].length];
+  const word = roleWords[roleIndex % roleWords.length];
   if (reducedMotion) { el.textContent = word; return; }
   let i = restart ? 0 : el.textContent.length;
   const deleting = !restart && i > 0;
@@ -97,22 +80,17 @@ function typeRole(restart) {
 
 /* ---------- Interactive pipeline dashboard ---------- */
 const stages = [
-  { en: ['Lead', 'Every journey starts as a signal — a form, a referral, an outbound touch captured cleanly in the CRM.', 'Proof: 45 verified Salesforce companies in Egypt, researched and mapped.'],
-    ar: ['عميل محتمل', 'كل رحلة تبدأ بإشارة — نموذج أو إحالة أو تواصل خارجي يُسجَّل بنظافة في الـCRM.', 'الإثبات: 45 شركة Salesforce موثقة في مصر، بحثتها ووثّقتها.'] },
-  { en: ['Qualified', 'Data enrichment and scoring separate real intent from noise, so sales time goes where it converts.', 'Proof: Trailhead badge — The Salesforce Ecosystem.'],
-    ar: ['مؤهل', 'إثراء البيانات والتقييم يفصلان النية الحقيقية عن الضوضاء، فيذهب وقت المبيعات حيث يتحول لنتائج.', 'الإثبات: شارة Trailhead — منظومة Salesforce.'] },
-  { en: ['Proposal', 'Sales Cloud keeps every quote, stage, and next step visible — no deal lives in someone\u2019s head.', 'Proof: 45 verified Salesforce companies in Egypt, researched and mapped.'],
-    ar: ['عرض', 'Sales Cloud يُبقي كل عرض ومرحلة وخطوة تالية مرئية — لا صفقة تعيش في رأس أحد.', 'الإثبات: 45 شركة Salesforce موثقة في مصر، بحثتها ووثّقتها.'] },
-  { en: ['Negotiation', 'Automation removes the busywork: follow-ups, approvals, and handoffs happen on time, every time.', 'Proof: Flow Builder & process automation focus.'],
-    ar: ['تفاوض', 'الأتمتة تزيل العمل المتكرر: المتابعات والاعتمادات والتسليمات تحدث في وقتها دائمًا.', 'الإثبات: تركيز على Flow Builder وأتمتة العمليات.'] },
-  { en: ['Won — then Service begins', 'Customer 360 means the relationship continues after the signature: service, success, and growth in one view.', 'Proof: Customer 360 — sales and service in one view.'],
-    ar: ['تم الفوز — ثم تبدأ الخدمة', 'Customer 360 يعني العلاقة تستمر بعد التوقيع: خدمة ونجاح ونمو في رؤية واحدة.', 'الإثبات: Customer 360 — المبيعات والخدمة في رؤية واحدة.'] }
+  ['Lead', 'Every journey starts as a signal — a form, a referral, an outbound touch captured cleanly in the CRM.', 'Proof: 45 verified Salesforce companies in Egypt, researched and mapped.'],
+  ['Qualified', 'Data enrichment and scoring separate real intent from noise, so sales time goes where it converts.', 'Proof: Trailhead badge — The Salesforce Ecosystem.'],
+  ['Proposal', 'Sales Cloud keeps every quote, stage, and next step visible — no deal lives in someone\u2019s head.', 'Proof: 45 verified Salesforce companies in Egypt, researched and mapped.'],
+  ['Negotiation', 'Automation removes the busywork: follow-ups, approvals, and handoffs happen on time, every time.', 'Proof: Flow Builder & process automation focus.'],
+  ['Won — then Service begins', 'Customer 360 means the relationship continues after the signature: service, success, and growth in one view.', 'Proof: Customer 360 — sales and service in one view.']
 ];
 let activeStage = 4, stageTimer = null;
 function renderStage(i) {
   activeStage = i;
   $$('.stage').forEach((s, j) => s.setAttribute('aria-selected', j === i ? 'true' : 'false'));
-  const [title, body, proof] = stages[i][lang];
+  const [title, body, proof] = stages[i];
   const box = $('#dashDetail');
   box.innerHTML = '';
   const h = document.createElement('h3'); h.textContent = title;
@@ -252,6 +230,3 @@ if (track && !reducedMotion) track.innerHTML += track.innerHTML;
 $('#year').textContent = new Date().getFullYear();
 renderStage(4);
 typeRole(true);
-let saved = location.search.includes('lang=ar') ? 'ar' : null;
-try { if (!saved) saved = localStorage.getItem('og-lang'); } catch (e) { /* storage unavailable */ }
-if (saved === 'ar') setLang('ar');

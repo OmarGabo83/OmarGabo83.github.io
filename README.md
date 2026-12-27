@@ -14,7 +14,7 @@ Live (after publish): https://omargabo83.github.io/
   no invented revenue or results)
 - Typing role words, animated counters, magnetic buttons, cursor glow, hero parallax,
   card tilt + shine, marquee skill strip, scroll progress, timeline draw-on-scroll
-- English / Arabic (RTL) toggle, fully responsive 320px → desktop, mobile nav
+- English only (global-company audience), fully responsive 320px → desktop, mobile nav
 - Semantic HTML, AA contrast, visible focus, system fonts, no trackers
 
 ## Structure

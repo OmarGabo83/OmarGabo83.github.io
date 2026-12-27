@@ -47,8 +47,6 @@ body.has-cursor .cursor-glow{opacity:1}
 .nav-links a:hover,.nav-links a.active{color:#fff}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
 .nav-actions{display:flex;align-items:center;gap:12px;margin-inline-start:8px}
-.lang-btn{min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:999px;font-weight:700;color:var(--accent);transition:background .25s,transform .25s}
-.lang-btn:hover{background:rgba(0,161,224,.14);transform:translateY(-1px)}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--border);border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .menu-btn span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -143,7 +141,6 @@ body.has-cursor .cursor-glow{opacity:1}
 .marquee-track{display:flex;gap:14px;width:max-content;animation:marquee 30s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-50%)}}
-[dir="rtl"] .marquee-track{animation-direction:reverse}
 .skill-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border:1px solid var(--border);border-radius:999px;background:rgba(6,24,56,.55);font-weight:700;white-space:nowrap}
 .scroll-hint{display:flex;justify-content:flex-end;gap:10px;max-width:1320px;margin:6px auto 0;padding-bottom:8px;color:var(--muted);font-size:.9rem;font-weight:600}
 .scroll-arrow{animation:bounce 1.8s ease infinite}
