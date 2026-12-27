@@ -321,3 +321,11 @@ body.has-cursor .cursor-glow{opacity:1}
   .rank-visual{animation:none}
   .trail-progress i{transition:none;width:93.333%}
 }
+
+/* P0 recruiter fixes: featured badges */
+.trail-badges{grid-template-columns:repeat(2,1fr)}
+.trail-badge-featured{min-height:112px;padding:20px;border-color:rgba(125,211,252,.55);background:linear-gradient(150deg,rgba(1,80,150,.5),rgba(6,24,56,.55))}
+.trail-badge-featured .trail-badge-copy strong{font-size:1.05rem}
+.trail-badge-featured .trail-badge-copy small{font-size:.85rem}
+.trail-badges-summary{margin-top:16px;color:var(--muted);font-size:.95rem}
+@media (max-width:620px){.trail-badges{grid-template-columns:1fr}}
