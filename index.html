@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Gaballah — Salesforce CRM | Sales Cloud • Service Cloud • Customer 360</title>
+<meta name="description" content="Omar Gaballah — Salesforce CRM focused professional from Cairo, Egypt. Sales Cloud, Service Cloud, Customer 360, Process Automation, Clay Certified in Outbound Automation, builder of public Arabic products.">
+<meta property="og:title" content="Omar Gaballah — Salesforce CRM">
+<meta property="og:description" content="Sales Cloud • Service Cloud • Customer 360 • Process Automation. Clay Certified. Builder of Kalimora, Hesabak, Thabat and Job Tracker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omargabo83.github.io/">
+<meta name="theme-color" content="#040B1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040B1F'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='800' fill='%2300A1E0' text-anchor='middle'%3EOG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+<!-- ===== Salesforce cloud intro ===== -->
+<div id="intro" role="presentation" aria-hidden="true">
+  <canvas id="introParticles"></canvas>
+  <div class="intro-inner">
+    <svg class="intro-cloud" viewBox="0 0 240 150" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="cloudGrad" x1="0" y1="0" x2="240" y2="150" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#00A1E0"/><stop offset=".55" stop-color="#0176D3"/><stop offset="1" stop-color="#032D60"/>
+        </linearGradient>
+      </defs>
+      <path id="cloudPath" d="M78 128 a27 27 0 1 1 4-53.7 A44 44 0 0 1 166 60 a33 33 0 1 1 12 68 Z" stroke="url(#cloudGrad)" stroke-width="3" stroke-linecap="round"/>
+      <path id="cloudFill" d="M78 128 a27 27 0 1 1 4-53.7 A44 44 0 0 1 166 60 a33 33 0 1 1 12 68 Z" fill="url(#cloudGrad)" opacity="0"/>
+    </svg>
+    <div class="intro-name">Omar Gaballah</div>
+    <div class="intro-sub">Salesforce CRM</div>
+    <div class="intro-skip" data-en="Click anywhere to skip" data-ar="اضغط في أي مكان للتخطي">Click anywhere to skip</div>
+  </div>
+</div>
+
+<header class="nav" id="topNav">
+  <a class="logo" href="#home" aria-label="Omar Gaballah — home"><span class="logo-o">O</span><span class="logo-g">G</span></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="#about" data-en="About" data-ar="نبذة">About</a>
+    <a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a>
+    <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+    <a href="#certifications" data-en="Certifications" data-ar="الشهادات">Certifications</a>
+    <a href="#journey" data-en="Journey" data-ar="الرحلة">Journey</a>
+    <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language / تبديل اللغة">عربي</button>
+    <a class="btn btn-primary btn-small magnetic" href="mailto:omargaballah83@gmail.com"><span data-en="Let's Talk" data-ar="كلّمني">Let's Talk</span><span aria-hidden="true">→</span></a>
+    <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="home">
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1" data-parallax="18"></div>
+    <div class="orb orb-2" data-parallax="-26"></div>
+    <div class="orb orb-3" data-parallax="12"></div>
+    <svg class="hero-cloud-outline" viewBox="0 0 240 150" fill="none" data-parallax="-10">
+      <path d="M78 128 a27 27 0 1 1 4-53.7 A44 44 0 0 1 166 60 a33 33 0 1 1 12 68 Z" stroke="rgba(0,161,224,.35)" stroke-width="1.5"/>
+    </svg>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="badge reveal"><span class="badge-cloud" aria-hidden="true">☁</span> Salesforce CRM <span class="badge-dot" aria-hidden="true"></span></div>
+      <h1 class="hero-name reveal">Omar<br><span class="grad-text">Gaballah</span></h1>
+      <p class="hero-headline reveal">Salesforce CRM <span class="sep">|</span> Sales Cloud • Service Cloud • Customer 360 <span class="sep">|</span> Process Automation</p>
+      <p class="hero-role reveal"><span data-en="I build" data-ar="أبني">I build</span> <span id="roleWord" class="role-word">CRM systems</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-para reveal" data-en="CRM systems that connect sales, service, and marketing — and public Arabic products that solve real problems for people in the MENA region." data-ar="أنظمة CRM تربط المبيعات وخدمة العملاء والتسويق — ومنتجات عربية منشورة تحل مشاكل حقيقية للناس في المنطقة العربية.">CRM systems that connect sales, service, and marketing — and public Arabic products that solve real problems for people in the MENA region.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-primary magnetic" href="#projects"><span data-en="View Projects" data-ar="شوف المشاريع">View Projects</span><span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost magnetic" href="#contact"><span aria-hidden="true">✉</span><span data-en="Contact Me" data-ar="تواصل معي">Contact Me</span></a>
+      </div>
+      <div class="socials reveal">
+        <a href="https://www.linkedin.com/in/omar-gaballah/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
+        <a href="https://github.com/OmarGabo83" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://x.com/OmarGabo83" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg></a>
+        <a href="mailto:omargaballah83@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm10 7.3L4.2 6.5v11h15.6v-11L12 12.3Z"/></svg></a>
+        <span class="socials-label" data-en="Follow me" data-ar="تابعني">Follow me</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" data-parallax="6">
+      <div class="chip chip-clay float-a"><span class="chip-icon chip-icon-clay" aria-hidden="true">C</span><span><strong data-en="Clay Certified" data-ar="معتمد Clay">Clay Certified</strong><small data-en="Outbound Automation" data-ar="أتمتة التواصل الخارجي">Outbound Automation</small></span><span class="chip-check" aria-hidden="true">✓</span></div>
+
+      <div class="dashboard glass" id="dashboard" role="group" aria-label="Interactive CRM pipeline illustration">
+        <div class="dash-head">
+          <span class="dash-cloud" aria-hidden="true">☁</span>
+          <span class="dash-title"><strong data-en="Customer Pipeline" data-ar="مسار العميل">Customer Pipeline</strong><small>Sales Cloud • Service Cloud</small></span>
+          <span class="dash-live"><span class="live-dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <div class="pipeline" id="pipeline" role="tablist" aria-label="Pipeline stages">
+          <button class="stage" role="tab" aria-selected="false" data-stage="0"><span class="stage-dot"></span><span class="stage-name" data-en="Lead" data-ar="عميل محتمل">Lead</span><span class="stage-bar"><i style="--w:22%"></i></span></button>
+          <button class="stage" role="tab" aria-selected="false" data-stage="1"><span class="stage-dot"></span><span class="stage-name" data-en="Qualified" data-ar="مؤهل">Qualified</span><span class="stage-bar"><i style="--w:42%"></i></span></button>
+          <button class="stage" role="tab" aria-selected="false" data-stage="2"><span class="stage-dot"></span><span class="stage-name" data-en="Proposal" data-ar="عرض">Proposal</span><span class="stage-bar"><i style="--w:62%"></i></span></button>
+          <button class="stage" role="tab" aria-selected="false" data-stage="3"><span class="stage-dot"></span><span class="stage-name" data-en="Negotiation" data-ar="تفاوض">Negotiation</span><span class="stage-bar"><i style="--w:82%"></i></span></button>
+          <button class="stage stage-won" role="tab" aria-selected="true" data-stage="4"><span class="stage-dot"></span><span class="stage-name" data-en="Won" data-ar="تم الفوز">Won</span><span class="stage-bar"><i style="--w:100%"></i></span></button>
+        </div>
+        <div class="dash-detail" id="dashDetail" aria-live="polite"></div>
+        <div class="dash-stats">
+          <div class="dash-stat"><strong><span class="counter" data-count="4">0</span></strong><small data-en="Live products" data-ar="منتجات منشورة">Live products</small></div>
+          <div class="dash-stat"><strong><span class="counter" data-count="37">0</span></strong><small data-en="Salesforce companies mapped in Egypt" data-ar="شركة Salesforce موثقة في مصر">Salesforce companies mapped in Egypt</small></div>
+          <div class="dash-stat"><strong><span class="counter" data-count="5">0</span></strong><small data-en="Certifications" data-ar="شهادات">Certifications</small></div>
+        </div>
+        <p class="dash-note" data-en="Illustrative pipeline — proof points are real." data-ar="مسار توضيحي — ونقاط الإثبات حقيقية.">Illustrative pipeline — proof points are real.</p>
+      </div>
+
+      <div class="chip chip-products float-b"><span class="chip-icon" aria-hidden="true">▦</span><span><strong><span class="counter" data-count="4">0</span> <span data-en="Live Products" data-ar="منتجات منشورة">Live Products</span></strong><small data-en="Built &amp; Launched" data-ar="اتبنت واتنشرت">Built &amp; Launched</small></span></div>
+      <div class="chip chip-cairo float-c"><span class="chip-icon" aria-hidden="true">📍</span><span><strong data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</strong><small data-en="Open to opportunities" data-ar="متاح لفرص جديدة">Open to opportunities</small></span><span class="live-dot" aria-hidden="true"></span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="skill-pill">☁ Sales Cloud</span><span class="skill-pill">🎧 Service Cloud</span><span class="skill-pill">◎ Customer 360</span><span class="skill-pill">⚙ Process Automation</span><span class="skill-pill">C Clay</span><span class="skill-pill">🟠 HubSpot</span><span class="skill-pill">🎯 GTM</span><span class="skill-pill">📣 Media Buying</span><span class="skill-pill">💬 Outbound</span><span class="skill-pill">🛠 Product Building</span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span data-en="Scroll to explore" data-ar="مرّر للاستكشاف">Scroll to explore</span><span class="scroll-arrow">↓</span></div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section" id="about">
+  <div class="section-head reveal"><span class="kicker" data-en="About" data-ar="نبذة">About</span>
+  <h2 data-en="Sales is the skill. GTM is the system. Salesforce is the tool." data-ar="المبيعات هي المهارة. GTM هو النظام. Salesforce هي الأداة.">Sales is the skill. GTM is the system. Salesforce is the tool.</h2></div>
+  <div class="about-grid">
+    <div class="about-copy reveal">
+      <p data-en="I'm Omar Gaballah, a Business Information Systems graduate from Cairo building my career at the intersection of sales, go-to-market systems, and Salesforce CRM. I bought media for Gulf markets as a freelancer, earned the Clay Certified in Outbound Automation credential with the GTM MENA cohort, and now focus on Salesforce — learning with the Yalla Salesforce community." data-ar="أنا عمر جاب الله، خريج نظم معلومات إدارية من القاهرة، أبني مساري المهني عند تقاطع المبيعات وأنظمة الذهاب إلى السوق وSalesforce CRM. عملت في شراء الوسائط لأسواق الخليج، وحصلت على شهادة Clay في أتمتة التواصل الخارجي مع مجتمع GTM MENA، وأركز الآن على Salesforce مع مجتمع Yalla Salesforce.">I'm Omar Gaballah, a Business Information Systems graduate from Cairo building my career at the intersection of sales, go-to-market systems, and Salesforce CRM. I bought media for Gulf markets as a freelancer, earned the Clay Certified in Outbound Automation credential with the GTM MENA cohort, and now focus on Salesforce — learning with the Yalla Salesforce community.</p>
+      <p data-en="I don't just study systems — I ship them. Four public products with real accounts, sync, and Android apps prove how I think: understand the customer's problem, automate the process, and measure what matters." data-ar="أنا لا أدرس الأنظمة فقط — بل أطلقها. أربعة منتجات منشورة بحسابات حقيقية ومزامنة وتطبيقات أندرويد تثبت طريقة تفكيري: افهم مشكلة العميل، أتمت العملية، وقِس ما يهم.">I don't just study systems — I ship them. Four public products with real accounts, sync, and Android apps prove how I think: understand the customer's problem, automate the process, and measure what matters.</p>
+    </div>
+    <div class="about-cards">
+      <div class="mini-card reveal"><span class="mini-icon" aria-hidden="true">☁</span><strong>Salesforce CRM</strong><p data-en="Sales Cloud • Service Cloud • Customer 360 • Process Automation" data-ar="Sales Cloud • Service Cloud • Customer 360 • أتمتة العمليات">Sales Cloud • Service Cloud • Customer 360 • Process Automation</p></div>
+      <div class="mini-card reveal"><span class="mini-icon" aria-hidden="true">🎯</span><strong>GTM &amp; Outbound</strong><p data-en="Clay Certified in Outbound Automation — GTM MENA cohort" data-ar="معتمد Clay في أتمتة التواصل الخارجي — مجتمع GTM MENA">Clay Certified in Outbound Automation — GTM MENA cohort</p></div>
+      <div class="mini-card reveal"><span class="mini-icon" aria-hidden="true">🛠</span><strong data-en="Product Builder" data-ar="باني منتجات">Product Builder</strong><p data-en="4 live Arabic products with accounts, sync &amp; Android apps" data-ar="4 منتجات عربية منشورة بحسابات ومزامنة وتطبيقات أندرويد">4 live Arabic products with accounts, sync &amp; Android apps</p></div>
+      <div class="mini-card reveal"><span class="mini-icon" aria-hidden="true">🌍</span><strong data-en="Cairo → Gulf → Global" data-ar="القاهرة ← الخليج ← العالم">Cairo → Gulf → Global</strong><p data-en="Media buying for Gulf markets • Arabic native • English Upper-Intermediate" data-ar="شراء وسائط لأسواق الخليج • عربي لغة أم • إنجليزي فوق المتوسط">Media buying for Gulf markets • Arabic native • English Upper-Intermediate</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section class="section" id="skills">
+  <div class="section-head reveal"><span class="kicker" data-en="Skills" data-ar="المهارات">Skills</span>
+  <h2 data-en="Core expertise" data-ar="الخبرات الأساسية">Core expertise</h2></div>
+  <div class="skills-grid">
+    <article class="skill-card skill-featured reveal">
+      <div class="skill-head"><span class="skill-icon" aria-hidden="true">☁</span><h3>Salesforce &amp; CRM</h3><span class="skill-tag" data-en="Focus" data-ar="التركيز">Focus</span></div>
+      <div class="tags"><span>Sales Cloud</span><span>Service Cloud</span><span>Customer 360</span><span>Process Automation</span><span>Trailhead</span><span data-en="CRM Data &amp; Pipelines" data-ar="بيانات ومسارات CRM">CRM Data &amp; Pipelines</span></div>
+      <p data-en="Learning with Yalla Salesforce. Trailhead badge: The Salesforce Ecosystem — Quick Look. Mapped 37 companies using Salesforce in Egypt." data-ar="أتعلم مع Yalla Salesforce. شارة Trailhead: منظومة Salesforce — نظرة سريعة. وثّقت 37 شركة تستخدم Salesforce في مصر.">Learning with Yalla Salesforce. Trailhead badge: The Salesforce Ecosystem — Quick Look. Mapped 37 companies using Salesforce in Egypt.</p>
+    </article>
+    <article class="skill-card reveal">
+      <div class="skill-head"><span class="skill-icon" aria-hidden="true">🎯</span><h3>GTM &amp; Outbound</h3></div>
+      <div class="tags"><span>Clay</span><span data-en="Outbound Automation" data-ar="أتمتة التواصل">Outbound Automation</span><span data-en="Lead Enrichment" data-ar="إثراء العملاء المحتملين">Lead Enrichment</span><span>HubSpot</span><span data-en="Inbound Sales" data-ar="المبيعات الواردة">Inbound Sales</span></div>
+      <p data-en="Clay Certified in Outbound Automation. Building data-driven outbound systems that turn signals into conversations." data-ar="معتمد Clay في أتمتة التواصل الخارجي. أبني أنظمة تواصل مبنية على البيانات تحوّل الإشارات إلى محادثات.">Clay Certified in Outbound Automation. Building data-driven outbound systems that turn signals into conversations.</p>
+    </article>
+    <article class="skill-card reveal">
+      <div class="skill-head"><span class="skill-icon" aria-hidden="true">📣</span><h3 data-en="Sales &amp; Media Buying" data-ar="المبيعات وشراء الوسائط">Sales &amp; Media Buying</h3></div>
+      <div class="tags"><span data-en="Paid Social" data-ar="إعلانات التواصل">Paid Social</span><span data-en="Gulf Markets" data-ar="أسواق الخليج">Gulf Markets</span><span data-en="Funnels" data-ar="قمع المبيعات">Funnels</span><span data-en="Landing Pages" data-ar="صفحات الهبوط">Landing Pages</span><span data-en="E-commerce" data-ar="التجارة الإلكترونية">E-commerce</span></div>
+      <p data-en="Freelance media buyer for Gulf markets (2026). Founder of Silent Trace, a premium Arabic perfume brand." data-ar="مشتري وسائط مستقل لأسواق الخليج (2026). مؤسس Silent Trace، علامة عطور عربية فاخرة.">Freelance media buyer for Gulf markets (2026). Founder of Silent Trace, a premium Arabic perfume brand.</p>
+    </article>
+    <article class="skill-card reveal">
+      <div class="skill-head"><span class="skill-icon" aria-hidden="true">🛠</span><h3 data-en="Building Products" data-ar="بناء المنتجات">Building Products</h3></div>
+      <div class="tags"><span>JavaScript</span><span>Firebase</span><span>PWA</span><span>Android TWA</span><span>GitHub Pages</span><span data-en="Arabic RTL UX" data-ar="تجربة عربية RTL">Arabic RTL UX</span></div>
+      <p data-en="Shipping public web apps with real accounts, cross-device sync, offline support, and signed Android releases." data-ar="أطلق تطبيقات ويب عامة بحسابات حقيقية ومزامنة بين الأجهزة ودعم أوفلاين وإصدارات أندرويد موقعة.">Shipping public web apps with real accounts, cross-device sync, offline support, and signed Android releases.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section class="section" id="projects">
+  <div class="section-head reveal"><span class="kicker" data-en="Projects" data-ar="المشاريع">Projects</span>
+  <h2 data-en="Proof, not promises" data-ar="إثبات، لا وعود">Proof, not promises</h2>
+  <p class="section-sub" data-en="Live products anyone can open, use, and inspect — source included." data-ar="منتجات منشورة يقدر أي حد يفتحها ويستخدمها ويفحصها — والمصدر متاح.">Live products anyone can open, use, and inspect — source included.</p></div>
+  <div class="projects-grid">
+    <article class="project-card reveal" data-tilt>
+      <div class="project-media media-kalimora" aria-hidden="true">
+        <div class="css-phone"><div class="css-phone-notch"></div><div class="css-app css-app-kalimora"><span class="css-app-logo">K</span><strong>Kalimora</strong><span class="css-word">achieve</span><span class="css-meaning">to succeed in doing something</span><span class="css-chips"><i>A1</i><i>B2</i><i>C1</i></span><span class="css-btn">Review today</span></div></div>
+      </div>
+      <div class="project-body">
+        <h3>Kalimora</h3>
+        <p data-en="English vocabulary app built on the Oxford 5000 (A1–C1) with spaced repetition, pronunciation, accounts, sync, PWA install, and an Android APK." data-ar="تطبيق مفردات إنجليزية مبني على Oxford 5000 من A1 إلى C1 مع تكرار متباعد ونطق وحسابات ومزامنة وتثبيت PWA وتطبيق أندرويد.">English vocabulary app built on the Oxford 5000 (A1–C1) with spaced repetition, pronunciation, accounts, sync, PWA install, and an Android APK.</p>
+        <div class="tags"><span>PWA</span><span>Firebase</span><span>Android</span><span data-en="Spaced Repetition" data-ar="تكرار متباعد">Spaced Repetition</span></div>
+        <div class="project-links"><a class="btn btn-primary btn-small" href="https://omargabo83.github.io/Kalimora/" target="_blank" rel="noopener"><span data-en="Live App" data-ar="التطبيق">Live App</span> ↗</a><a class="btn btn-ghost btn-small" href="https://github.com/OmarGabo83/Kalimora" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="project-card reveal" data-tilt>
+      <div class="project-media"><img src="assets/hesabak.webp" alt="Hesabak Arabic finance tracker app screenshot" loading="lazy" width="560" height="1212"></div>
+      <div class="project-body">
+        <h3>حسابك | Hesabak</h3>
+        <p data-en="Arabic finance tracker with voice and bank-SMS entry, wealth allocation, budgets, debts, accounts, sync, and an Android APK." data-ar="متتبع ماليات عربي بإدخال صوتي ومن رسائل البنك، توزيع ثروة، ميزانيات، ديون، حسابات ومزامنة وتطبيق أندرويد.">Arabic finance tracker with voice and bank-SMS entry, wealth allocation, budgets, debts, accounts, sync, and an Android APK.</p>
+        <div class="tags"><span data-en="Voice Entry" data-ar="إدخال صوتي">Voice Entry</span><span>Firebase</span><span>Android</span><span data-en="Wealth Allocation" data-ar="توزيع الثروة">Wealth Allocation</span></div>
+        <div class="project-links"><a class="btn btn-primary btn-small" href="https://omargabo83.github.io/Finance-Tracker/" target="_blank" rel="noopener"><span data-en="Live App" data-ar="التطبيق">Live App</span> ↗</a><a class="btn btn-ghost btn-small" href="https://github.com/OmarGabo83/Finance-Tracker" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="project-card reveal" data-tilt>
+      <div class="project-media"><img src="assets/thabat.webp" alt="Thabat Arabic habit tracker app screenshot" loading="lazy" width="560" height="1212"></div>
+      <div class="project-body">
+        <h3>ثبات | Thabat</h3>
+        <p data-en="Arabic habit tracker with streaks, habit strength, routines, challenges, personal insights, a focus timer, notifications, and a home-screen widget." data-ar="متتبع عادات عربي بسلاسل أيام وقوة عادة وروتينات وتحديات ورؤى شخصية ومؤقت تركيز وإشعارات وودجت.">Arabic habit tracker with streaks, habit strength, routines, challenges, personal insights, a focus timer, notifications, and a home-screen widget.</p>
+        <div class="tags"><span data-en="Streaks" data-ar="سلاسل">Streaks</span><span data-en="Insights" data-ar="رؤى">Insights</span><span>Android Widget</span><span>Firebase</span></div>
+        <div class="project-links"><a class="btn btn-primary btn-small" href="https://omargabo83.github.io/Habit-Tracker/" target="_blank" rel="noopener"><span data-en="Live App" data-ar="التطبيق">Live App</span> ↗</a><a class="btn btn-ghost btn-small" href="https://github.com/OmarGabo83/Habit-Tracker" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="project-card reveal" data-tilt>
+      <div class="project-media media-jobtracker" aria-hidden="true">
+        <div class="css-board"><div class="css-col"><span data-en="Applied" data-ar="تم التقديم">Applied</span><i></i><i></i><i></i></div><div class="css-col"><span data-en="Interview" data-ar="مقابلة">Interview</span><i></i><i></i></div><div class="css-col css-col-won"><span data-en="Offer" data-ar="عرض">Offer</span><i></i></div></div>
+      </div>
+      <div class="project-body">
+        <h3>Job Tracker</h3>
+        <p data-en="A clean application tracker with pipeline stages, statuses, and next steps — built in public, personal-data-free, and open source." data-ar="متتبع طلبات توظيف نظيف بمراحل ومسار وحالات وخطوات تالية — مبني علنًا، بدون بيانات شخصية، ومفتوح المصدر.">A clean application tracker with pipeline stages, statuses, and next steps — built in public, personal-data-free, and open source.</p>
+        <div class="tags"><span data-en="Pipeline" data-ar="مسار">Pipeline</span><span data-en="Open Source" data-ar="مفتوح المصدر">Open Source</span><span>GitHub Pages</span></div>
+        <div class="project-links"><a class="btn btn-primary btn-small" href="https://omargabo83.github.io/Job-Tracker/" target="_blank" rel="noopener"><span data-en="Live App" data-ar="التطبيق">Live App</span> ↗</a><a class="btn btn-ghost btn-small" href="https://github.com/OmarGabo83/Job-Tracker" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="project-card reveal" data-tilt>
+      <div class="project-media media-directory" aria-hidden="true">
+        <div class="css-directory"><span class="css-dir-cloud">☁</span><strong><span class="counter" data-count="37">0</span></strong><span data-en="Salesforce companies in Egypt" data-ar="شركة Salesforce في مصر">Salesforce companies in Egypt</span><span class="css-dir-rows"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="project-body">
+        <h3 data-en="Salesforce Companies in Egypt" data-ar="شركات Salesforce في مصر">Salesforce Companies in Egypt</h3>
+        <p data-en="A researched directory of 37 companies using Salesforce in Egypt — internal teams and partners — built to understand the local ecosystem." data-ar="دليل بحثي يضم 37 شركة تستخدم Salesforce في مصر — فرق داخلية وشركاء — لفهم المنظومة المحلية.">A researched directory of 37 companies using Salesforce in Egypt — internal teams and partners — built to understand the local ecosystem.</p>
+        <div class="tags"><span>Salesforce</span><span data-en="Research" data-ar="بحث">Research</span><span data-en="Egypt Ecosystem" data-ar="المنظومة المصرية">Egypt Ecosystem</span></div>
+      </div>
+    </article>
+
+    <article class="project-card reveal" data-tilt>
+      <div class="project-media media-silent"><img src="assets/silent-trace.webp" alt="Silent Trace perfume brand logo" loading="lazy" width="150" height="150"></div>
+      <div class="project-body">
+        <h3>Silent Trace</h3>
+        <p data-en="A premium Arabic and Middle Eastern perfume brand I'm building — brand, store, and mobile-first landing pages for A/B-class customers." data-ar="علامة عطور عربية وشرق أوسطية فاخرة أبنيها — هوية ومتجر وصفحات هبوط مصممة للموبايل لعملاء الفئتين A وB.">A premium Arabic and Middle Eastern perfume brand I'm building — brand, store, and mobile-first landing pages for A/B-class customers.</p>
+        <div class="tags"><span data-en="Brand" data-ar="علامة">Brand</span><span>E-commerce</span><span data-en="Landing Pages" data-ar="صفحات هبوط">Landing Pages</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Certifications ===== -->
+<section class="section" id="certifications">
+  <div class="section-head reveal"><span class="kicker" data-en="Certifications" data-ar="الشهادات">Certifications</span>
+  <h2 data-en="Verified credentials" data-ar="شهادات موثقة">Verified credentials</h2></div>
+  <div class="certs-grid">
+    <a class="cert-card cert-featured reveal" href="https://www.gtmcerts.com/cert/credentials/13a4b974-d8b9-4da3-8d8d-faecf2a9aa19" target="_blank" rel="noopener">
+      <span class="cert-icon" aria-hidden="true">C</span>
+      <span><strong>Clay Certified in Outbound Automation</strong><small data-en="GTM MENA cohort • View credential ↗" data-ar="مجتمع GTM MENA • عرض الشهادة ↗">GTM MENA cohort • View credential ↗</small></span>
+    </a>
+    <div class="cert-card reveal"><span class="cert-icon" aria-hidden="true">🟠</span><span><strong>HubSpot Inbound Sales</strong><small>HubSpot Academy</small></span></div>
+    <div class="cert-card reveal"><span class="cert-icon" aria-hidden="true">☁</span><span><strong>Trailhead — The Salesforce Ecosystem</strong><small data-en="Quick Look badge" data-ar="شارة نظرة سريعة">Quick Look badge</small></span></div>
+    <div class="cert-card reveal"><span class="cert-icon" aria-hidden="true">🤖</span><span><strong>OpenAI AI Foundations</strong><small data-en="July 2026" data-ar="يوليو 2026">July 2026</small></span></div>
+    <div class="cert-card reveal"><span class="cert-icon" aria-hidden="true">📊</span><span><strong>Microsoft Office Specialist (MOS)</strong><small>Microsoft</small></span></div>
+    <div class="cert-card reveal"><span class="cert-icon" aria-hidden="true">💻</span><span><strong>ICDL</strong><small data-en="International Computer Driving Licence" data-ar="الرخصة الدولية لقيادة الحاسوب">International Computer Driving Licence</small></span></div>
+  </div>
+</section>
+
+<!-- ===== Journey ===== -->
+<section class="section" id="journey">
+  <div class="section-head reveal"><span class="kicker" data-en="Journey" data-ar="الرحلة">Journey</span>
+  <h2 data-en="The road so far" data-ar="الطريق حتى الآن">The road so far</h2></div>
+  <ol class="timeline" id="timeline">
+    <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2021–2025</span><div><h3 data-en="Business Information Systems" data-ar="نظم معلومات إدارية">Business Information Systems</h3><p data-en="BIS degree, Thebes Academy — where business and systems first met." data-ar="درجة BIS من أكاديمية طيبة — حيث التقى البيزنس بالأنظمة أول مرة.">BIS degree, Thebes Academy — where business and systems first met.</p></div></li>
+    <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2026</span><div><h3 data-en="Media Buying — Gulf Markets" data-ar="شراء الوسائط — أسواق الخليج">Media Buying — Gulf Markets</h3><p data-en="Freelance media buyer for Gulf markets; built Silent Trace, a premium Arabic perfume brand." data-ar="مشتري وسائط مستقل لأسواق الخليج؛ وبنيت Silent Trace، علامة عطور عربية فاخرة.">Freelance media buyer for Gulf markets; built Silent Trace, a premium Arabic perfume brand.</p></div></li>
+    <li class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2026</span><div><h3 data-en="Clay Certified — GTM MENA" data-ar="معتمد Clay — GTM MENA">Clay Certified — GTM MENA</h3><p data-en="Earned Clay Certified in Outbound Automation and shipped public products: Kalimora, Hesabak, Thabat, Job Tracker." data-ar="حصلت على شهادة Clay في أتمتة التواصل الخارجي وأطلقت منتجات منشورة: Kalimora وحسابك وثبات وJob Tracker.">Earned Clay Certified in Outbound Automation and shipped public products: Kalimora, Hesabak, Thabat, Job Tracker.</p></div></li>
+    <li class="tl-item reveal"><span class="tl-dot tl-dot-now" aria-hidden="true"></span><span class="tl-year" data-en="Now" data-ar="الآن">Now</span><div><h3 data-en="Salesforce Focus" data-ar="التركيز على Salesforce">Salesforce Focus</h3><p data-en="Learning with Yalla Salesforce, mapping Egypt's Salesforce ecosystem, and preparing for Platform Foundations certification." data-ar="أتعلم مع Yalla Salesforce، أوثّق منظومة Salesforce في مصر، وأستعد لشهادة Platform Foundations.">Learning with Yalla Salesforce, mapping Egypt's Salesforce ecosystem, and preparing for Platform Foundations certification.</p></div></li>
+  </ol>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section contact" id="contact">
+  <div class="contact-card glass reveal">
+    <span class="contact-cloud" aria-hidden="true">☁</span>
+    <h2 data-en="Let's build your customer engine" data-ar="لنبنِ محرك عملائك معًا">Let's build your customer engine</h2>
+    <p data-en="Open to Salesforce, CRM, GTM, and sales opportunities — and always happy to talk systems, outbound, and Arabic products." data-ar="متاح لفرص Salesforce وCRM وGTM والمبيعات — وسعيد دائمًا بالحديث عن الأنظمة والتواصل الخارجي والمنتجات العربية.">Open to Salesforce, CRM, GTM, and sales opportunities — and always happy to talk systems, outbound, and Arabic products.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary magnetic" href="mailto:omargaballah83@gmail.com"><span aria-hidden="true">✉</span> omargaballah83@gmail.com</a>
+      <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/omar-gaballah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <span class="logo"><span class="logo-o">O</span><span class="logo-g">G</span></span>
+  <p>© <span id="year">2026</span> Omar Gaballah • Cairo, Egypt</p>
+  <p class="footer-note" data-en="Salesforce, Sales Cloud, and Service Cloud are trademarks of Salesforce, Inc. This is a personal portfolio, not affiliated with Salesforce." data-ar="Salesforce وSales Cloud وService Cloud علامات تجارية لشركة Salesforce, Inc. هذا موقع شخصي غير تابع لها.">Salesforce, Sales Cloud, and Service Cloud are trademarks of Salesforce, Inc. This is a personal portfolio, not affiliated with Salesforce.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
