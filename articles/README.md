@@ -29,5 +29,5 @@ articles/
 
 - Facts only: no invented numbers, results, or claims. Cite sources for research.
 - No "Junior / Aspiring / Administrator" claims about Omar.
-- Arabic RTL primary; keep product names (Sales Cloud, Service Cloud) in English.
+- English only (the portfolio targets global companies); LTR, no Arabic copy.
 - Reading time ≈ words ÷ 180, rounded up.
