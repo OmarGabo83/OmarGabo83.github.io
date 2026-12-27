@@ -1,15 +1,15 @@
 # Omar Gaballah — Portfolio
 
-Personal portfolio website for **Omar Gaballah** (Cairo, Egypt) — Salesforce CRM focus:
-Sales Cloud • Service Cloud • Customer 360 • Process Automation, with GTM/Clay,
-sales & media buying, and public Arabic products as supporting proof.
+Personal portfolio website for **Omar Gaballah** (Cairo, Egypt) — dedicated to
+Salesforce CRM: Sales Cloud • Service Cloud • Customer 360 • Flow Builder •
+Process Automation • Reports & Dashboards. Built products are secondary proof.
 
 Live (after publish): https://omargabo83.github.io/
 
 ## Highlights
 
-- Cinematic Salesforce-cloud intro (SVG draw + gradient fill + particles), skippable,
-  once per session, disabled with `prefers-reduced-motion`
+- Cinematic Salesforce-cloud intro (SVG draw + gradient fill + particles), ~2s on
+  every load, skippable, disabled with `prefers-reduced-motion` or `?nointro`
 - Interactive CRM pipeline dashboard (illustrative stages, real proof points only —
   no invented revenue or results)
 - Typing role words, animated counters, magnetic buttons, cursor glow, hero parallax,

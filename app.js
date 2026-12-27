@@ -7,52 +7,58 @@ let lang = 'en';
 
 /* ---------- Intro: Salesforce cloud draw + particles ---------- */
 (function intro() {
-  const el = $('#intro');
+  const el = document.getElementById('intro');
   if (!el) return;
-  if (reducedMotion || sessionStorage.getItem('og-intro-seen') || location.search.includes('nointro')) { el.remove(); return; }
+  // Plays on EVERY load (~2s). Skippable; reduced-motion and ?nointro skip it.
+  // The overlay is visible by default in HTML/CSS; JS only animates/removes it,
+  // and a CSS auto-hide fallback guarantees it never traps the page.
+  if (reducedMotion || location.search.includes('nointro')) { el.remove(); return; }
   document.body.style.overflow = 'hidden';
-  const canvas = $('#introParticles');
-  const ctx = canvas.getContext('2d');
   let raf = null;
-  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
-  resize();
-  const parts = Array.from({ length: Math.min(90, innerWidth / 14) }, () => ({
-    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-    r: Math.random() * 2 + .6, vx: (Math.random() - .5) * .35, vy: -Math.random() * .7 - .2,
-    a: Math.random() * .7 + .2
-  }));
-  const tick = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of parts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.y < -6) { p.y = canvas.height + 6; p.x = Math.random() * canvas.width; }
-      if (p.x < -6) p.x = canvas.width + 6;
-      if (p.x > canvas.width + 6) p.x = -6;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(56,189,248,' + p.a + ')'; ctx.fill();
+  try {
+    const canvas = document.getElementById('introParticles');
+    const ctx = canvas && canvas.getContext('2d');
+    if (ctx) {
+      const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+      resize();
+      addEventListener('resize', resize);
+      const parts = Array.from({ length: Math.min(90, Math.max(24, innerWidth / 14)) }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        r: Math.random() * 2 + .6, vx: (Math.random() - .5) * .35, vy: -Math.random() * .7 - .2,
+        a: Math.random() * .7 + .2
+      }));
+      const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of parts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -6) { p.y = canvas.height + 6; p.x = Math.random() * canvas.width; }
+          if (p.x < -6) p.x = canvas.width + 6;
+          if (p.x > canvas.width + 6) p.x = -6;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56,189,248,' + p.a + ')'; ctx.fill();
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
     }
-    raf = requestAnimationFrame(tick);
-  };
-  tick();
+  } catch (e) { /* particles are decorative; intro continues without them */ }
   let done = false;
   const finish = () => {
     if (done) return; done = true;
-    sessionStorage.setItem('og-intro-seen', '1');
     el.classList.add('done');
     document.body.style.overflow = '';
-    setTimeout(() => { cancelAnimationFrame(raf); el.remove(); }, 750);
+    setTimeout(() => { if (raf) cancelAnimationFrame(raf); el.remove(); }, 650);
   };
-  const timer = setTimeout(finish, 2600);
+  const timer = setTimeout(finish, 2000);
   const skip = () => { clearTimeout(timer); finish(); };
   el.addEventListener('click', skip);
   addEventListener('keydown', skip, { once: true });
-  addEventListener('resize', resize);
 })();
 
 /* ---------- Language toggle (EN / Arabic RTL) ---------- */
 const roleWords = {
-  en: ['CRM systems', 'Salesforce pipelines', 'outbound engines', 'public Arabic products', 'customer journeys'],
-  ar: ['أنظمة CRM', 'مسارات Salesforce', 'محركات تواصل خارجي', 'منتجات عربية منشورة', 'رحلات عملاء']
+  en: ['Salesforce CRM systems', 'Sales Cloud pipelines', 'Service Cloud journeys', 'Flow automations', 'Customer 360 views'],
+  ar: ['أنظمة Salesforce CRM', 'مسارات Sales Cloud', 'رحلات Service Cloud', 'أتمتات Flow', 'رؤى Customer 360']
 };
 function setLang(next) {
   lang = next;
@@ -60,7 +66,7 @@ function setLang(next) {
   document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
   $$('[data-en]').forEach((el) => { el.textContent = el.dataset[next] || el.dataset.en; });
   $('#langToggle').textContent = next === 'ar' ? 'English' : 'عربي';
-  localStorage.setItem('og-lang', next);
+  try { localStorage.setItem('og-lang', next); } catch (e) { /* storage unavailable */ }
   renderStage(activeStage);
   roleIndex = 0; typeRole(true);
 }
@@ -91,16 +97,16 @@ function typeRole(restart) {
 
 /* ---------- Interactive pipeline dashboard ---------- */
 const stages = [
-  { en: ['Lead', 'Every journey starts as a signal — a form, a referral, an outbound touch captured cleanly in the CRM.', 'Proof: Clay Certified in Outbound Automation.'],
-    ar: ['عميل محتمل', 'كل رحلة تبدأ بإشارة — نموذج أو إحالة أو تواصل خارجي يُسجَّل بنظافة في الـCRM.', 'الإثبات: معتمد Clay في أتمتة التواصل الخارجي.'] },
-  { en: ['Qualified', 'Data enrichment and scoring separate real intent from noise, so sales time goes where it converts.', 'Proof: GTM MENA cohort — data-driven outbound systems.'],
-    ar: ['مؤهل', 'إثراء البيانات والتقييم يفصلان النية الحقيقية عن الضوضاء، فيذهب وقت المبيعات حيث يتحول لنتائج.', 'الإثبات: مجتمع GTM MENA — أنظمة تواصل مبنية على البيانات.'] },
+  { en: ['Lead', 'Every journey starts as a signal — a form, a referral, an outbound touch captured cleanly in the CRM.', 'Proof: 37 Salesforce companies in Egypt, researched and mapped.'],
+    ar: ['عميل محتمل', 'كل رحلة تبدأ بإشارة — نموذج أو إحالة أو تواصل خارجي يُسجَّل بنظافة في الـCRM.', 'الإثبات: 37 شركة Salesforce في مصر، موثقة ومرسومة.'] },
+  { en: ['Qualified', 'Data enrichment and scoring separate real intent from noise, so sales time goes where it converts.', 'Proof: Trailhead badge — The Salesforce Ecosystem.'],
+    ar: ['مؤهل', 'إثراء البيانات والتقييم يفصلان النية الحقيقية عن الضوضاء، فيذهب وقت المبيعات حيث يتحول لنتائج.', 'الإثبات: شارة Trailhead — منظومة Salesforce.'] },
   { en: ['Proposal', 'Sales Cloud keeps every quote, stage, and next step visible — no deal lives in someone\u2019s head.', 'Proof: 37 Salesforce companies in Egypt, researched and mapped.'],
     ar: ['عرض', 'Sales Cloud يُبقي كل عرض ومرحلة وخطوة تالية مرئية — لا صفقة تعيش في رأس أحد.', 'الإثبات: 37 شركة Salesforce في مصر، موثقة ومرسومة.'] },
-  { en: ['Negotiation', 'Automation removes the busywork: follow-ups, approvals, and handoffs happen on time, every time.', 'Proof: Process Automation focus with Yalla Salesforce.'],
-    ar: ['تفاوض', 'الأتمتة تزيل العمل المتكرر: المتابعات والاعتمادات والتسليمات تحدث في وقتها دائمًا.', 'الإثبات: تركيز على أتمتة العمليات مع Yalla Salesforce.'] },
-  { en: ['Won — then Service begins', 'Customer 360 means the relationship continues after the signature: service, success, and growth in one view.', 'Proof: 4 live products with real users, accounts, and sync.'],
-    ar: ['تم الفوز — ثم تبدأ الخدمة', 'Customer 360 يعني العلاقة تستمر بعد التوقيع: خدمة ونجاح ونمو في رؤية واحدة.', 'الإثبات: 4 منتجات منشورة بمستخدمين وحسابات ومزامنة حقيقية.'] }
+  { en: ['Negotiation', 'Automation removes the busywork: follow-ups, approvals, and handoffs happen on time, every time.', 'Proof: Flow Builder & process automation focus.'],
+    ar: ['تفاوض', 'الأتمتة تزيل العمل المتكرر: المتابعات والاعتمادات والتسليمات تحدث في وقتها دائمًا.', 'الإثبات: تركيز على Flow Builder وأتمتة العمليات.'] },
+  { en: ['Won — then Service begins', 'Customer 360 means the relationship continues after the signature: service, success, and growth in one view.', 'Proof: Customer 360 — sales and service in one view.'],
+    ar: ['تم الفوز — ثم تبدأ الخدمة', 'Customer 360 يعني العلاقة تستمر بعد التوقيع: خدمة ونجاح ونمو في رؤية واحدة.', 'الإثبات: Customer 360 — المبيعات والخدمة في رؤية واحدة.'] }
 ];
 let activeStage = 4, stageTimer = null;
 function renderStage(i) {
@@ -243,5 +249,6 @@ if (track && !reducedMotion) track.innerHTML += track.innerHTML;
 $('#year').textContent = new Date().getFullYear();
 renderStage(4);
 typeRole(true);
-const saved = location.search.includes('lang=ar') ? 'ar' : localStorage.getItem('og-lang');
+let saved = location.search.includes('lang=ar') ? 'ar' : null;
+try { if (!saved) saved = localStorage.getItem('og-lang'); } catch (e) { /* storage unavailable */ }
 if (saved === 'ar') setLang('ar');
