@@ -22,7 +22,7 @@ Live (after publish): https://omargabo83.github.io/
 - `index.html` — content (facts only; no phone number published)
 - `styles.css` — dark navy / Salesforce-blue design system
 - `app.js` — intro, i18n, pipeline, animations (transform/opacity only)
-- `assets/` — real product screenshots (Hesabak, Thabat) + Silent Trace logo
+- `assets/` — real app logos only (Kalimora, Hesabak, Thabat)
 
 ## Contact
 
@@ -33,3 +33,6 @@ Live (after publish): https://omargabo83.github.io/
 
 Salesforce, Sales Cloud, and Service Cloud are trademarks of Salesforce, Inc.
 This is a personal portfolio, not affiliated with Salesforce.
+
+
+Trailhead data verified 2026-12-27: Hiker rank, 2,800 points, 12 badges, 0 trails, 200 points to Explorer. Profile: https://www.salesforce.com/trailblazer/t2tlksl6tsrn16lqon

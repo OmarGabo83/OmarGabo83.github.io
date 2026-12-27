@@ -132,13 +132,16 @@ if (!reducedMotion) {
 }
 
 /* ---------- Counters ---------- */
+function formatCounter(el, value) {
+  return el.dataset.format === 'comma' ? value.toLocaleString('en-US') : String(value);
+}
 function animateCounter(el) {
   const target = Number(el.dataset.count);
-  if (reducedMotion) { el.textContent = target; return; }
+  if (reducedMotion) { el.textContent = formatCounter(el, target); return; }
   const t0 = performance.now(), dur = 1300;
   const step = (t) => {
     const p = Math.min((t - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = formatCounter(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -170,7 +173,7 @@ menuBtn.addEventListener('click', () => {
 $$('#navLinks a').forEach((a) => a.addEventListener('click', () => {
   navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
 }));
-const sections = ['about', 'skills', 'projects', 'certifications', 'journey', 'contact']
+const sections = ['about', 'skills', 'trailblazer', 'projects', 'certifications', 'journey', 'contact']
   .map((id) => document.getElementById(id)).filter(Boolean);
 const navIO = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
