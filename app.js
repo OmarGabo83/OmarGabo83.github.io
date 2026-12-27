@@ -230,3 +230,90 @@ if (track && !reducedMotion) track.innerHTML += track.innerHTML;
 $('#year').textContent = new Date().getFullYear();
 renderStage(4);
 typeRole(true);
+
+/* ---------- Cloud companion mascot (original character) ---------- */
+(function mascot() {
+  const dock = $('#mascotDock'), bubble = $('#mascotBubble');
+  const mascots = $$('.mascot');
+  if (!dock || !bubble || !mascots.length) return;
+  const sectionLines = {
+    hero: "Hi, I'm Omar's cloud companion ☁",
+    about: 'One focus: Salesforce CRM.',
+    skills: 'Sales Cloud, Service Cloud, Customer 360.',
+    trailblazer: 'Trailhead Hiker — 12 badges, 2,800 points.',
+    projects: '45 Salesforce companies verified in Egypt.',
+    certifications: 'Clay Certified in Outbound Automation.',
+    journey: 'From media buying to Salesforce CRM.',
+    contact: "Let's build customer relationships that convert."
+  };
+  const facts = [
+    '45 Salesforce companies verified in Egypt.',
+    'Trailhead Hiker — 12 badges, 2,800 points.',
+    'Clay Certified in Outbound Automation.',
+    '4 live products, built and launched.',
+    'New article: Who Uses Salesforce in Egypt?',
+    'Sales Cloud + Service Cloud = Customer 360.'
+  ];
+  let bubbleTimer = null, factIndex = 0, currentSection = 'hero';
+  function say(text, holdMs) {
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove('show'), holdMs || 4600);
+  }
+  const heroEl = $('#hero');
+  let dockRaf = false;
+  function updateDock() {
+    const past = heroEl ? scrollY > heroEl.offsetHeight * 0.72 : scrollY > 600;
+    dock.classList.toggle('show', past);
+    dockRaf = false;
+  }
+  addEventListener('scroll', () => {
+    if (!dockRaf) { dockRaf = true; requestAnimationFrame(updateDock); }
+  }, { passive: true });
+  updateDock();
+
+  const mascotIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting || e.target.id === currentSection) continue;
+      currentSection = e.target.id;
+      if (sectionLines[currentSection] && dock.classList.contains('show')) say(sectionLines[currentSection]);
+    }
+  }, { rootMargin: '-38% 0px -52% 0px' });
+  Object.keys(sectionLines).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) mascotIO.observe(el);
+  });
+
+  mascots.forEach((m) => m.addEventListener('click', () => {
+    if (!reducedMotion) {
+      m.classList.remove('happy'); void m.offsetWidth; m.classList.add('happy');
+      setTimeout(() => m.classList.remove('happy'), 720);
+    }
+    if (!dock.classList.contains('show')) dock.classList.add('show');
+    say(facts[factIndex % facts.length], 5200);
+    factIndex++;
+  }));
+
+  if (finePointer && !reducedMotion) {
+    const pupils = $$('.mascot-pupil');
+    let mx = innerWidth / 2, my = innerHeight / 3, eyeRaf = false;
+    addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (eyeRaf) return; eyeRaf = true;
+      requestAnimationFrame(() => {
+        for (const m of mascots) {
+          const r = m.getBoundingClientRect();
+          if (!r.width) continue;
+          const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+          const d = Math.hypot(dx, dy) || 1, move = Math.min(d / 90, 1) * 3.2;
+          const tx = (dx / d) * move, ty = (dy / d) * move;
+          $$('.mascot-pupil', m).forEach((pupil) => {
+            pupil.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+          });
+        }
+        eyeRaf = false;
+      });
+    }, { passive: true });
+  }
+})();

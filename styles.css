@@ -339,3 +339,33 @@ body.has-cursor .cursor-glow{opacity:1}
 .trail-badge-featured .trail-badge-copy small{font-size:.85rem}
 .trail-badges-summary{margin-top:16px;color:var(--muted);font-size:.95rem}
 @media (max-width:620px){.trail-badges{grid-template-columns:1fr}}
+
+/* ===== Cloud companion mascot (original) ===== */
+.mascot{display:block;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 14px 28px rgba(0,161,224,.35))}
+.mascot-hero{position:absolute;top:-84px;left:-40px;width:152px;z-index:6;animation:mascotBob 3.6s ease-in-out infinite}
+.mascot-dock{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:105;width:104px;opacity:0;transform:translateY(26px) scale(.85);pointer-events:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.mascot-dock.show{opacity:1;transform:none;pointer-events:auto}
+.mascot-companion{width:104px;animation:mascotBob 3.6s ease-in-out infinite}
+.mascot-bubble{position:absolute;right:86px;bottom:74px;width:max-content;max-width:min(250px,calc(100vw - 150px));background:#F2F9FF;color:#032D60;font-size:.86rem;font-weight:650;line-height:1.4;padding:10px 13px;border-radius:16px 16px 4px 16px;box-shadow:0 14px 34px rgba(0,10,40,.45);opacity:0;transform:translateY(8px) scale(.94);transform-origin:bottom right;transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.mascot-bubble.show{opacity:1;transform:none}
+.mascot-eye{transform-box:fill-box;transform-origin:center;animation:mascotBlink 4.6s infinite}
+.mascot-arm-wave{transform-box:fill-box;transform-origin:8% 92%;animation:mascotWave 2.8s ease-in-out infinite}
+.mascot-spark{transform-box:fill-box;transform-origin:center;animation:mascotSpark 2.4s ease-in-out infinite}
+.mascot-shadow{transform-box:fill-box;transform-origin:center;animation:mascotShadow 3.6s ease-in-out infinite}
+.mascot.happy{animation:mascotJump .7s cubic-bezier(.22,1,.36,1)}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-13px) rotate(1.4deg)}}
+@keyframes mascotBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes mascotWave{0%,100%{transform:rotate(0)}18%{transform:rotate(-17deg)}36%{transform:rotate(9deg)}54%{transform:rotate(-13deg)}72%{transform:rotate(0)}}
+@keyframes mascotSpark{0%,100%{transform:scale(.75) rotate(0);opacity:.65}50%{transform:scale(1.15) rotate(22deg);opacity:1}}
+@keyframes mascotShadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.8);opacity:.55}}
+@keyframes mascotJump{0%{transform:translateY(0) rotate(0)}38%{transform:translateY(-30px) rotate(-7deg) scale(1.05)}68%{transform:translateY(2px) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
+@media (max-width:620px){
+  .mascot-hero{width:100px;top:-58px;left:-6px}
+  .mascot-dock,.mascot-companion{width:78px}
+  .mascot-bubble{right:64px;bottom:58px;font-size:.8rem;max-width:min(215px,calc(100vw - 118px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .mascot-hero,.mascot-companion,.mascot-eye,.mascot-arm-wave,.mascot-spark,.mascot-shadow,.mascot.happy{animation:none}
+  .mascot-dock,.mascot-bubble{transition:none}
+}
