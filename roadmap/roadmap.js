@@ -435,20 +435,6 @@ Object.keys(TRACKS).forEach(function(key){
   t.timeline=m.timeline;
 });
 
-const CAREERS=[
- {role:"Salesforce Administrator",track:"administrator",does:"Configures the org, manages users/security, builds flows and reports, keeps data clean, enables users.",first:"Platform Foundations → Platform Administrator",salary:"US $81k–$125k total pay, ~$100k median",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Administrator certifications (official)","https://trailhead.salesforce.com/credentials/administratoroverview"]},
- {role:"Salesforce Developer",track:"developer",does:"Writes Apex and LWC, builds integrations, tests and deploys custom functionality.",first:"Platform Developer (admin basics first)",salary:"US $108k–$160k total pay, ~$131k median",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Developer certifications (official)","https://trailheadacademy.salesforce.com/roles/developer"]},
- {role:"Salesforce Consultant",track:"consultant",does:"Runs discovery, designs Sales/Service solutions, configures implementations for clients.",first:"Platform Administrator → Agentforce Sales/Service Consultant",salary:"US $95k–$152k total pay, ~$120k median",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Consultant certifications (official)","https://trailheadacademy.salesforce.com/roles/consultant"]},
- {role:"Salesforce Business Analyst",track:"analyst",does:"Maps processes, writes requirements and user stories, runs UAT, drives adoption.",first:"Business Analyst (Platform Administrator helps)",salary:"US $93k–$143k total pay, ~$115k median",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Business Analyst exam (official)","https://trailheadacademy.salesforce.com/certificate/exam-business-analyst---BA-201"]},
- {role:"Salesforce Architect",track:"architect",does:"Designs multi-cloud, integration, data and security architecture for enterprises.",first:"App Builder + Platform Developer → domain architect certs",salary:"US $121k–$181k total pay, ~$147k median; Technical Architect $139k–$214k, ~$172k",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Architect certifications (official)","https://trailhead.salesforce.com/credentials/architectoverview"]},
- {role:"Marketing Cloud Specialist / Consultant",track:"marketing",does:"Builds journeys, segmentation and cross-channel campaigns on Engagement and Account Engagement.",first:"Marketing Cloud Engagement Specialist",salary:"US senior consultant median $134k; admin intermediate $95k, senior $117k (survey)",src:["Salesforce Ben Marketing Cloud Salary Guide","https://www.salesforceben.com/marketing-cloud-salary-guide/"],official:["Engagement Specialist prep trail (official)","https://trailhead.salesforce.com/content/learn/trails/prepare-for-your-salesforce-marketing-cloud-engagement-specialist-certification"]},
- {role:"Revenue / CPQ Consultant",track:"revenue",does:"Implements quote-to-cash: catalog, pricing, CPQ/Revenue Cloud, orders and billing.",first:"Revenue Management Consultant",salary:"No reliable public benchmark found; secondary citations ~$127k–$139k US (small samples) — treat with caution",src:["Secondary citation summary","https://usa.brainstation-23.com/top-salesforce-cpq-development-companies-in-usa/"],official:["Revenue Management Consultant Exam Guide (official)","https://help.salesforce.com/s/articleView?id=005298978&type=1"]},
- {role:"Data & AI Specialist (Data 360 / Agentforce)",track:"dataai",does:"Unifies customer data, builds and governs AI agents, measures agent impact.",first:"Agentforce Specialist and/or Data 360 Consultant",salary:"No reliable public benchmark yet — role is new; job postings range widely (e.g. US $92k–$203k listings)",src:["Salesforce Ben AI salary analysis","https://www.salesforceben.com/will-ai-skills-land-you-a-better-salesforce-salary-in-2026/"],official:["Agentforce Specialist exam (official)","https://trailheadacademy.salesforce.com/certificate/exam-agentforce-specialist---AI-201"]},
- {role:"Integration / MuleSoft Developer",track:"integration",does:"Connects Salesforce to ERPs, billing and everything else via APIs and MuleSoft.",first:"MuleSoft Developer",salary:"US average $122k, typical range $104k–$145k (630 salaries)",src:["Glassdoor MuleSoft Developer","https://www.glassdoor.com.hk/Salaries/us-mulesoft-developer-salary-SRCH_IL.0,2_IN1_KO3,21.htm"],official:["MuleSoft Developer certification (official)","https://trailheadacademy.salesforce.com/certificate/exam-mule-dev---Mule-Dev-201"]},
- {role:"Salesforce QA / Tester",track:"qa",does:"Tests flows, sharing, releases and integrations; automates regression with Provar/ACCELQ.",first:"ISTQB Foundation + Salesforce testing trail",salary:"US QA Engineer average $118k, typical range $92k–$154k (general QA, not Salesforce-only)",src:["Glassdoor QA Engineer","https://www.glassdoor.com/Salaries/qa-engineer-salary-SRCH_KO0,11.htm"],official:["Explore Software Testing trail (official)","https://trailhead.salesforce.com/content/learn/trails/explore-software-testing"]},
- {role:"Salesforce Project Manager / Delivery Lead",track:"delivery",does:"Owns scope, sprints, stakeholders, migration, training and go-live for Salesforce programs.",first:"PSM I or PMP + Salesforce delivery methodology",salary:"US average $110k, range $70k–$174k (341 postings)",src:["Indeed Salesforce Project Manager","https://www.indeed.com/career/salesforce-project-manager/salaries"],official:["Project Management Essentials (official)","https://trailhead.salesforce.com/content/learn/modules/project-management-essentials"]},
- {role:"Pre-Sales / Solution Engineer",track:"presales",does:"Wins deals with discovery, solution design and demos that solve real customer problems.",first:"Platform Administrator → Agentforce Specialist / Sales Consultant",salary:"US Solution Engineer average $123k, majority range $102k–$141k (general SE)",src:["ZipRecruiter Solution Engineer","https://www.ziprecruiter.com/Salaries/Solution-Engineer-Salary"],official:["Solution Engineer role at Salesforce (official)","https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/details/Solution-Engineer--Pre-Sales----All-Levels_JR317953"]}
-];
 
 const LS_KEY="sf-roadmap-progress-v1";
 let progress={};
@@ -597,26 +583,12 @@ if(copyBtn)copyBtn.addEventListener("click",async()=>{
   catch(e){copyBtn.textContent="Copy failed — use the address bar";}
   setTimeout(()=>copyBtn.textContent="Copy link",2200);
 });
-function renderCareers(){
-  const grid=$("#careerGrid");if(!grid)return;grid.innerHTML="";
-  CAREERS.forEach(c=>{
-    const a=document.createElement("article");a.className="career-card";
-    a.innerHTML="<h3>"+c.role+"</h3><p>"+c.does+'</p><p class="cc-label">First certification</p><p>'+c.first+'</p><p class="cc-label">Salary in USD (sourced)</p><p class="cc-salary">'+c.salary+'</p><p class="cc-links"><a href="'+c.src[1]+'" target="_blank" rel="noopener">Salary source: '+c.src[0]+' ↗</a><br><a href="'+c.official[1]+'" target="_blank" rel="noopener">'+c.official[0]+' ↗</a></p><button type="button" class="cc-track-btn">Open '+TRACKS[c.track].label+' track →</button>';
-    a.querySelector(".cc-track-btn").addEventListener("click",()=>selectTrack(c.track,true));
-    grid.appendChild(a);
-  });
-}
 $("#detailOverlay").addEventListener("click",closeDetail);
-buildTabs();renderCareers();
+buildTabs();
 selectTrack("administrator",false);
 
-/* Landscape chips + timeline table */
+/* Timeline table */
 (function(){
-  const chips=$("#landscapeChips");
-  if(chips){Object.keys(TRACKS).forEach(t=>{
-    const b=document.createElement("button");b.type="button";b.className="ls-chip";b.textContent=TRACKS[t].label;
-    b.addEventListener("click",()=>selectTrack(t,true));chips.appendChild(b);
-  });}
   const tb=$("#timelineBody");
   if(tb){Object.keys(TRACKS).forEach(t=>{
     const tr=document.createElement("tr");

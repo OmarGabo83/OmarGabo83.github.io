@@ -95,15 +95,6 @@ body.detail-open{overflow:hidden}
 .rm-section{margin-top:80px}
 .rm-section>h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em}
 .rm-section>.section-sub{color:var(--muted);margin:10px 0 28px;max-width:820px}
-.career-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.career-card{border:1.5px solid var(--border);border-radius:22px;padding:24px;background:rgba(13,30,64,.55)}
-.career-card h3{font-size:1.2rem;margin-bottom:8px}
-.career-card p{color:var(--muted);margin-bottom:12px}
-.career-card .cc-label{color:var(--accent);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
-.career-card .cc-salary{color:#D7E6FF;font-weight:700}
-.cc-links a{color:var(--accent);font-weight:700;font-size:.92rem}
-.cc-track-btn{border:1.5px solid var(--blue);color:#7DD3FC;border-radius:999px;padding:9px 18px;font-weight:800;margin-top:4px}
-.cc-track-btn:hover{background:rgba(0,161,224,.16)}
 .ladder{display:flex;flex-direction:column;gap:0;max-width:860px}
 .ladder-step{display:flex;gap:18px;align-items:flex-start;position:relative;padding-bottom:26px}
 .ladder-step::before{content:"";position:absolute;left:23px;top:52px;bottom:0;width:2px;background:linear-gradient(180deg,rgba(0,161,224,.6),rgba(0,161,224,.1))}
@@ -153,50 +144,19 @@ td a{color:var(--accent);font-weight:700}
   html{scroll-behavior:auto}
 }
 @media print{
-  .nav,.share-row,.rm-toolbar,.track-tabs-wrap,#resetProgress,.next-step,.cc-track-btn,#detailOverlay,.detail-panel,footer{display:none!important}
+  .nav,.share-row,.rm-toolbar,.track-tabs-wrap,#resetProgress,.next-step,#detailOverlay,.detail-panel,footer{display:none!important}
   body{background:#fff;color:#111}
   .roadmap-main{padding-top:20px}
   #nodeMap::before{background:#999}
   .tree-phase h3{background:#fff;color:#111;border:1.5px solid #999;box-shadow:none}
-  .tree-card,.career-card,table{background:#fff;border-color:#999}
-  .node-main small,.rm-hero p,#trackTagline,.career-card p{color:#444}
-  td{color:#222}
+  .tree-card,table{background:#fff;border-color:#999}
+  .node-main small,.rm-hero p,#trackTagline,  td{color:#222}
   a{color:#014486;text-decoration:underline}
 }
 
-/* --- landscape overview: compact journey strip (v5) --- */
-.landscape{border:1.5px solid var(--border);border-radius:22px;background:linear-gradient(180deg,rgba(13,30,64,.55),rgba(6,24,56,.45));padding:20px 22px 16px;margin-bottom:22px}
-.landscape-title{text-align:center;font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;letter-spacing:-.01em;margin-bottom:16px}
-.landscape-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative}
-.landscape-flow::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:2px;background:linear-gradient(90deg,transparent,rgba(0,161,224,.45) 12%,rgba(0,161,224,.45) 88%,transparent)}
-.ls-stage{position:relative;border:1px solid rgba(94,156,255,.28);border-radius:14px;padding:12px 8px 11px;background:rgba(6,24,56,.66);text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:104px}
-.ls-num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#0EA5E9,var(--blue2) 65%,#014486);box-shadow:0 4px 14px rgba(1,118,211,.5);margin-bottom:3px;position:relative;z-index:1}
-.ls-stage strong{font-size:.86rem;line-height:1.25}
-.ls-stage small{color:var(--muted);font-size:.72rem;line-height:1.35}
-.ls-branch{border-color:rgba(0,161,224,.65);background:rgba(1,118,211,.18)}
-.ls-chips-row{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(94,156,255,.16)}
-.ls-chips-label{flex:0 0 auto;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.ls-chips{display:flex;flex-wrap:wrap;gap:6px}
-.ls-chip{border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.78rem;background:rgba(6,24,56,.6)}
-.ls-chip:hover{border-color:var(--accent);background:rgba(0,161,224,.16)}
-.landscape-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
-.hire-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:36px}
-.hire-card{border:1.5px solid var(--border);border-radius:22px;padding:24px;background:rgba(13,30,64,.55)}
-.hire-card h3{margin-bottom:8px}
-.hire-card p{color:var(--muted)}
-.hire-card a{color:var(--accent);font-weight:700}
-.hire-sub{font-size:1.4rem;font-weight:900;margin-bottom:6px}
 @media(max-width:900px){
-  .landscape-flow{grid-template-columns:repeat(4,1fr)}
-  .landscape-flow::before{display:none}
 }
 @media(max-width:560px){
-  .landscape{padding:16px 14px 12px}
-  .landscape-flow{grid-template-columns:repeat(2,1fr);gap:7px}
-  .ls-stage{min-height:92px;padding:10px 6px 9px}
-  .ls-stage:last-child{grid-column:span 2}
-  .ls-chips-row{flex-direction:column;align-items:flex-start;gap:8px}
-  .ls-chip{padding:5px 10px;font-size:.75rem}
 }
 
 /* --- P0: progress tools, phase index, static index, about --- */
@@ -215,17 +175,12 @@ td a{color:var(--accent);font-weight:700}
 .static-card h3{margin-bottom:6px}
 .static-card p{color:var(--muted);font-size:.94rem}
 .static-steps{margin-top:8px}
-.static-salary{margin-top:10px;color:var(--accent)!important;font-weight:800}
-.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:start}
+.about-grid{max-width:760px}
 .about-grid p{color:var(--muted);margin-bottom:14px}
 .about-grid strong{color:var(--text)}
 .about-links{display:flex;gap:14px;flex-wrap:wrap}
 .about-links a{color:var(--accent);font-weight:800}
-.about-card{border:1.5px solid rgba(0,161,224,.45);border-radius:22px;padding:22px;background:rgba(1,118,211,.12)}
-.about-card h3{margin-bottom:12px}
-.about-card ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:9px;color:var(--muted)}
 .about-feedback{display:block;color:var(--accent);font-weight:800;margin-top:8px}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
 @media print{.progress-tools,.phase-index{display:none!important}}
 
 /* v8 global SEO flagship */
@@ -285,7 +240,6 @@ td a{color:var(--accent);font-weight:700}
 .progress-backup{margin:0 0 16px;border:1px solid rgba(94,156,255,.28);border-radius:16px;padding:12px 16px;background:rgba(6,24,56,.42)}
 .progress-backup summary{cursor:pointer;color:var(--muted);font-weight:800}
 .progress-backup .progress-tools{margin:14px 0 2px}
-.landscape{margin-top:64px}
 .share-row-lower{margin-top:70px}
 .rm-section{scroll-margin-top:64px}
 @media(max-width:820px){
@@ -299,3 +253,4 @@ td a{color:var(--accent);font-weight:700}
   .step-indicator li{font-size:.88rem;padding-right:12px}
 }
 @media print{.rm-mini-nav,.path-quiz,.start-choices,.progress-backup{display:none!important}}
+
