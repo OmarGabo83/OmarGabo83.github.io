@@ -378,3 +378,14 @@ body.has-cursor .cursor-glow{opacity:1}
 .logo .logo-cloud{font-size:inherit;line-height:0;display:inline-flex;animation:logoCloudFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,161,224,.45))}
 @keyframes logoCloudFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .logo-word{align-items:center}
+
+/* ===== Button audit fixes (wordmark3) ===== */
+.chip{pointer-events:none}
+.cert-card:not(a){cursor:default}
+.cert-card:not(a):hover{transform:none;border-color:var(--border)}
+.footer-socials{justify-content:center;margin:14px 0 6px}
+.footer .logo{align-items:center}
+.footer .logo-word{justify-content:center}
+a.cert-card{cursor:pointer}
+
+html,body{overflow-x:clip}

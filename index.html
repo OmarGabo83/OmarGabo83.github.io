@@ -19,7 +19,8 @@
 <meta name="twitter:image" content="https://omargabo83.github.io/assets/og-image.png">
 <meta name="theme-color" content="#040B1F">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=wordmark2">
+<link rel="stylesheet" href="styles.css?v=wordmark3">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}#intro{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="cursor-glow" aria-hidden="true"></div>
@@ -91,6 +92,7 @@
       <div class="socials reveal">
         <a href="https://www.linkedin.com/in/omar-gaballah/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
         <a href="https://github.com/OmarGabo83" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://x.com/OmarGabo83" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg></a>
         <a href="mailto:omargaballah83@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm10 7.3L4.2 6.5v11h15.6v-11L12 12.3Z"/></svg></a>
         <span class="socials-label">Follow me</span>
       </div>
@@ -130,10 +132,10 @@
           <span class="dash-live"><span class="live-dot" aria-hidden="true"></span>Live</span>
         </div>
         <div class="pipeline" id="pipeline" role="tablist" aria-label="Pipeline stages">
-          <button class="stage" role="tab" aria-selected="false" data-stage="0"><span class="stage-dot"></span><span class="stage-name">Lead</span><span class="stage-bar"><i style="--w:22%"></i></span></button>
-          <button class="stage" role="tab" aria-selected="false" data-stage="1"><span class="stage-dot"></span><span class="stage-name">Qualified</span><span class="stage-bar"><i style="--w:42%"></i></span></button>
-          <button class="stage" role="tab" aria-selected="false" data-stage="2"><span class="stage-dot"></span><span class="stage-name">Proposal</span><span class="stage-bar"><i style="--w:62%"></i></span></button>
-          <button class="stage" role="tab" aria-selected="false" data-stage="3"><span class="stage-dot"></span><span class="stage-name">Negotiation</span><span class="stage-bar"><i style="--w:82%"></i></span></button>
+          <button type="button" class="stage" role="tab" aria-selected="false" data-stage="0"><span class="stage-dot"></span><span class="stage-name">Lead</span><span class="stage-bar"><i style="--w:22%"></i></span></button>
+          <button type="button" class="stage" role="tab" aria-selected="false" data-stage="1"><span class="stage-dot"></span><span class="stage-name">Qualified</span><span class="stage-bar"><i style="--w:42%"></i></span></button>
+          <button type="button" class="stage" role="tab" aria-selected="false" data-stage="2"><span class="stage-dot"></span><span class="stage-name">Proposal</span><span class="stage-bar"><i style="--w:62%"></i></span></button>
+          <button type="button" class="stage" role="tab" aria-selected="false" data-stage="3"><span class="stage-dot"></span><span class="stage-name">Negotiation</span><span class="stage-bar"><i style="--w:82%"></i></span></button>
           <button class="stage stage-won" role="tab" aria-selected="true" data-stage="4"><span class="stage-dot"></span><span class="stage-name">Won</span><span class="stage-bar"><i style="--w:100%"></i></span></button>
         </div>
         <div class="dash-detail" id="dashDetail" aria-live="polite"></div>
@@ -375,18 +377,25 @@
     <div class="hero-ctas">
       <a class="btn btn-primary magnetic" href="mailto:omargaballah83@gmail.com"><span aria-hidden="true">✉</span> omargaballah83@gmail.com</a>
       <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/omar-gaballah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost magnetic" href="https://x.com/OmarGabo83" target="_blank" rel="noopener">X ↗</a>
     </div>
   </div>
 </section>
 </main>
 
 <footer class="footer">
-  <span class="logo"><span class="logo-o">O</span><span class="logo-g">G</span></span>
+  <a class="logo" href="#home" aria-label="Omar Gaballah — back to top"><span class="logo-word"><span class="logo-omar">omar</span><span class="logo-cloud" aria-hidden="true"><svg viewBox="0 0 64 44" width="30" height="21"><path d="M18 38a11 11 0 0 1-1.6-21.9A16 16 0 0 1 47 12a13 13 0 0 1 5 25.4A10 10 0 0 1 46 38Z" fill="#00A1E0"/></svg></span></span><span class="logo-gaballah">GABALLAH</span></a>
+  <div class="socials footer-socials">
+    <a href="https://www.linkedin.com/in/omar-gaballah/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
+    <a href="https://x.com/OmarGabo83" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg></a>
+    <a href="https://github.com/OmarGabo83" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+    <a href="mailto:omargaballah83@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5Zm10 7.3L4.2 6.5v11h15.6v-11L12 12.3Z"/></svg></a>
+  </div>
   <p>© <span id="year">2026</span> Omar Gaballah • Cairo, Egypt</p>
   <p class="footer-note">Salesforce, Sales Cloud, and Service Cloud are trademarks of Salesforce, Inc. This is a personal portfolio, not affiliated with Salesforce.</p>
 </footer>
 
-<script src="app.js?v=wordmark" defer></script>
+<script src="app.js?v=wordmark3" defer></script>
 <div class="mascot-dock" id="mascotDock">
   <div class="mascot-bubble" id="mascotBubble" role="status" aria-live="polite"></div>
   <button type="button" class="mascot mascot-companion" aria-label="Cloud companion — click for a fun fact">

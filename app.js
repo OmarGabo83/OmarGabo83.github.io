@@ -92,6 +92,7 @@ function renderStage(i) {
   $$('.stage').forEach((s, j) => s.setAttribute('aria-selected', j === i ? 'true' : 'false'));
   const [title, body, proof] = stages[i];
   const box = $('#dashDetail');
+  if (!box || !stages[i]) return;
   box.innerHTML = '';
   const h = document.createElement('h3'); h.textContent = title;
   const p = document.createElement('p'); p.textContent = body;
@@ -134,8 +135,28 @@ const io = new IntersectionObserver((entries) => {
     if (e.target.classList.contains('counter')) animateCounter(e.target);
     io.unobserve(e.target);
   }
-}, { threshold: .16 });
+}, { threshold: .05, rootMargin: '0px 0px -4% 0px' });
 $$('.reveal').forEach((el) => io.observe(el));
+/* Safety: reveal in-viewport content on scroll too, never leave it invisible */
+let revealRaf = false;
+function revealCheck() {
+  revealRaf = false;
+  $$('.reveal:not(.in)').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.96 && r.bottom > 0) {
+      el.classList.add('in'); $$('.counter', el).forEach(animateCounter); io.unobserve(el);
+    }
+  });
+}
+addEventListener('scroll', () => {
+  if (!revealRaf) { revealRaf = true; requestAnimationFrame(revealCheck); }
+}, { passive: true });
+setTimeout(revealCheck, 400);
+const revealPoll = setInterval(() => {
+  revealCheck();
+  if (!$$('.reveal:not(.in)').length) clearInterval(revealPoll);
+}, 700);
+setTimeout(() => clearInterval(revealPoll), 60000);
 $$('.counter').forEach((el) => io.observe(el));
 const pipeIO = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('animate'); pipeIO.disconnect(); }
@@ -144,7 +165,7 @@ const pipe = $('#pipeline'); if (pipe) pipeIO.observe(pipe);
 
 /* ---------- Nav: mobile menu, active link, shadow ---------- */
 const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
-menuBtn.addEventListener('click', () => {
+if (menuBtn && navLinks) menuBtn.addEventListener('click', () => {
   const open = navLinks.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
 });
@@ -164,8 +185,8 @@ const progressBar = $('#scrollProgressBar'), timeline = $('#timeline'), topNav =
 let scrollRaf = false;
 function onScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
-  progressBar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
-  topNav.classList.toggle('scrolled', scrollY > 24);
+  if (progressBar) progressBar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+  if (topNav) topNav.classList.toggle('scrolled', scrollY > 24);
   if (timeline) {
     const r = timeline.getBoundingClientRect();
     const p = Math.min(Math.max((innerHeight * .75 - r.top) / r.height, 0), 1);
@@ -180,7 +201,7 @@ onScroll();
 if (finePointer && !reducedMotion) {
   const layers = $$('[data-parallax]');
   let px = 0, py = 0, pRaf = false;
-  $('#hero').addEventListener('mousemove', (e) => {
+  const heroSection = $('#hero'); if (heroSection) heroSection.addEventListener('mousemove', (e) => {
     px = (e.clientX / innerWidth - .5); py = (e.clientY / innerHeight - .5);
     if (pRaf) return; pRaf = true;
     requestAnimationFrame(() => {
@@ -227,7 +248,7 @@ const track = $('#marqueeTrack');
 if (track && !reducedMotion) track.innerHTML += track.innerHTML;
 
 /* ---------- Init ---------- */
-$('#year').textContent = new Date().getFullYear();
+const yearEl = $('#year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
 renderStage(4);
 typeRole(true);
 
