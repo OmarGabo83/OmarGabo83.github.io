@@ -374,3 +374,7 @@ body.has-cursor .cursor-glow{opacity:1}
 .logo-word{display:inline-flex;align-items:flex-start;gap:6px}
 .logo-omar{font-size:1.55rem;font-weight:900;letter-spacing:-.03em;color:#fff}
 .logo-gaballah{font-size:.58rem;font-weight:700;letter-spacing:.42em;color:#7DD3FC;margin-top:2px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1;text-decoration:none;flex-shrink:0}
+.logo .logo-cloud{font-size:inherit;line-height:0;display:inline-flex;animation:logoCloudFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,161,224,.45))}
+@keyframes logoCloudFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.logo-word{align-items:center}
