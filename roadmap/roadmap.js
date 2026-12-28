@@ -385,7 +385,7 @@ const CAREERS=[
 const LS_KEY="sf-roadmap-progress-v1";
 let progress={};
 try{progress=JSON.parse(localStorage.getItem(LS_KEY)||"{}")}catch(e){progress={}}
-let currentTrack="administrator", selectedId=null;
+let currentTrack="administrator", selectedId=null, detailOpen=false, lastFocus=null;
 const $=s=>document.querySelector(s);
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}}
 function trackNodes(t){return TRACKS[t].nodes}
@@ -395,12 +395,12 @@ function buildTabs(){
   const wrap=$("#trackTabs");wrap.innerHTML="";
   GROUPS.forEach(([g,keys])=>{
     const box=document.createElement("div");box.className="tab-group";
-    box.innerHTML='<p class="tab-group-label">'+g+'</p>';
+    box.innerHTML='<span class="tab-group-label">'+g+'</span>';
     const row=document.createElement("div");row.className="tab-row";row.setAttribute("role","tablist");row.setAttribute("aria-label",g);
     keys.forEach(t=>{
       const b=document.createElement("button");b.type="button";b.className="track-tab";b.dataset.track=t;b.setAttribute("role","tab");
       b.innerHTML=TRACKS[t].label+'<span class="tab-pct">0%</span>';
-      b.addEventListener("click",()=>selectTrack(t));row.appendChild(b);
+      b.addEventListener("click",()=>selectTrack(t,true));row.appendChild(b);
     });
     box.appendChild(row);wrap.appendChild(box);
   });
@@ -415,7 +415,7 @@ function renderTabs(){
   const next=trackNodes(currentTrack).find(n=>!progress[n.id]);
   const el=$("#nextStep");
   if(el)el.innerHTML=next?'<strong>Your next step:</strong> '+next.title+' <span>('+next.time+')</span> <button type="button" id="nextStepBtn">Open step →</button>':'<strong>Track complete.</strong> Pick another career track or revisit checkpoints.';
-  const btn=$("#nextStepBtn");if(btn)btn.addEventListener("click",()=>{selectedId=next.id;renderNodes();renderDetail(next);$("#detailPanel").scrollIntoView({behavior:"smooth",block:"start"});});
+  const btn=$("#nextStepBtn");if(btn)btn.addEventListener("click",()=>openNode(next,currentTrack,btn));
 }
 function difficulty(node){
   const ph=node.phase.toLowerCase();
@@ -429,37 +429,53 @@ function renderProgress(){
   $("#progressText").textContent=d+" of "+n.length+" steps complete · "+p+"%";
   $("#progressBar").setAttribute("aria-valuenow",p);
 }
+function nodeCard(node,side){
+  const row=document.createElement("div");
+  row.className="tree-row "+side+(progress[node.id]?" done":"")+(selectedId===node.id?" selected":"");
+  const mine=node.id==="adm-foundations-cert"?' <span class="my-step">My current step</span>':"";
+  row.innerHTML='<span class="tree-dot" aria-hidden="true"></span>'+
+    '<div class="tree-card">'+
+      '<label class="node-check" title="Mark complete"><input type="checkbox" '+(progress[node.id]?"checked":"")+' aria-label="Mark '+node.title+' complete"><span></span></label>'+
+      '<button type="button" class="node-btn" aria-pressed="'+(selectedId===node.id)+'" aria-haspopup="dialog">'+
+        '<span class="node-main"><strong>'+node.title+mine+'</strong>'+
+        '<small><span class="diff-badge">'+difficulty(node)+'</span> '+node.time+
+        (node.cert&&node.cert!=="None yet — this is pre-certification groundwork."?" · "+node.cert.split("(")[0].trim():"")+
+        '</small></span><span class="node-arrow" aria-hidden="true">→</span></button>'+
+    '</div>';
+  row.querySelector("input").addEventListener("change",e=>{
+    if(e.target.checked)progress[node.id]=true;else delete progress[node.id];
+    save();renderTabs();renderProgress();renderNodes();
+    if(detailOpen&&selectedId===node.id)renderDetail(node);
+  });
+  const btn=row.querySelector(".node-btn");
+  btn.addEventListener("click",()=>openNode(node,node._track,btn));
+  return row;
+}
 function renderNodes(){
   const q=($("#nodeSearch").value||"").trim().toLowerCase();
-  const wrap=$("#nodeMap");wrap.innerHTML="";let lastPhase="",shown=0;
+  const wrap=$("#nodeMap");wrap.innerHTML="";let lastPhase="",shown=0,side=0;
+  wrap.classList.toggle("searching",!!q);
   const pool=q?Object.keys(TRACKS).flatMap(t=>TRACKS[t].nodes.map(n=>({...n,_track:t}))):trackNodes(currentTrack).map(n=>({...n,_track:currentTrack}));
   pool.forEach(node=>{
     const hay=(node.title+" "+node.phase+" "+node.learn.join(" ")+" "+node.tags+" "+node.cert+" "+TRACKS[node._track].label).toLowerCase();
     if(q&&!hay.includes(q))return;
     shown++;
     const phaseKey=node._track+"|"+node.phase;
-    if(phaseKey!==lastPhase){lastPhase=phaseKey;
-      const h=document.createElement("h3");h.className="phase-title";h.textContent=(q?TRACKS[node._track].label+" · ":"")+node.phase;wrap.appendChild(h);}
-    const row=document.createElement("div");row.className="node-row"+(progress[node.id]?" done":"")+(selectedId===node.id?" selected":"");
-    const mine=node.id==="adm-foundations-cert"?' <span class="my-step">My current step</span>':"";
-    row.innerHTML='<label class="node-check" title="Mark complete"><input type="checkbox" '+(progress[node.id]?"checked":"")+' aria-label="Mark '+node.title+' complete"><span></span></label>'+
-      '<button type="button" class="node-btn" aria-pressed="'+(selectedId===node.id)+'"><span class="node-dot" aria-hidden="true"></span><span class="node-main"><strong>'+node.title+mine+'</strong><small><span class="diff-badge">'+difficulty(node)+'</span> '+node.time+(node.cert&&node.cert!=="None yet — this is pre-certification groundwork."?" · "+node.cert.split("(")[0].trim():"")+'</small></span><span class="node-arrow" aria-hidden="true">→</span></button>';
-    row.querySelector("input").addEventListener("change",e=>{
-      if(e.target.checked)progress[node.id]=true;else delete progress[node.id];
-      save();renderTabs();renderProgress();renderNodes();if(selectedId===node.id)renderDetail(node);
-    });
-    row.querySelector(".node-btn").addEventListener("click",()=>{if(node._track!==currentTrack){currentTrack=node._track;renderTabs();renderProgress();}selectedId=node.id;renderNodes();renderDetail(node);
-      if(window.innerWidth<980)$("#detailPanel").scrollIntoView({behavior:"smooth",block:"start"});});
-    wrap.appendChild(row);
+    if(phaseKey!==lastPhase){lastPhase=phaseKey;side=0;
+      const h=document.createElement("div");h.className="tree-phase";
+      h.innerHTML='<h3>'+(q?TRACKS[node._track].label+" · ":"")+node.phase+'</h3>';
+      wrap.appendChild(h);}
+    wrap.appendChild(nodeCard(node,side++%2?"right":"left"));
   });
-  if(!shown){const p=document.createElement("p");p.className="no-results";p.textContent="No steps match your search in this track. Try “flow”, “apex” or “certification”.";wrap.appendChild(p);}
+  if(!shown){const p=document.createElement("p");p.className="no-results";p.textContent="No steps match your search. Try “flow”, “apex” or “certification”.";wrap.appendChild(p);}
   $("#searchCount").textContent=q?shown+" matching step"+(shown===1?"":"s")+" across all tracks":"";
 }
 function renderDetail(node){
   const el=$("#detailPanel");
   const src=node.sources.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+' ↗</a></li>').join("");
   const learn=node.learn.map(x=>"<li>"+x+"</li>").join("");
-  el.innerHTML='<p class="detail-phase">'+node.phase+' · '+node.time+'</p><h3>'+node.title+'</h3>'+
+  el.innerHTML='<button type="button" class="detail-close" aria-label="Close step details">✕</button>'+
+   '<p class="detail-phase">'+TRACKS[currentTrack].label+' · '+node.phase+' · '+node.time+'</p><h3>'+node.title+'</h3>'+
    (node.id==="adm-foundations-cert"?'<p class="my-note">Where Omar is now: Trailhead Explorer (14 badges, 3,050 points), preparing for Platform Foundations.</p>':"")+
    '<h4>What to learn</h4><ul>'+learn+'</ul>'+
    '<h4>Why it matters</h4><p>'+node.why+'</p>'+
@@ -468,19 +484,43 @@ function renderDetail(node){
    '<h4>Project to build</h4><p>'+node.project+'</p>'+
    '<h4>Checkpoint — move on when</h4><p>'+node.checkpoint+'</p>'+
    '<label class="detail-check"><input type="checkbox" id="detailDone" '+(progress[node.id]?"checked":"")+'> Mark this step complete</label>';
+  el.querySelector(".detail-close").addEventListener("click",closeDetail);
   el.querySelector("#detailDone").addEventListener("change",e=>{
     if(e.target.checked)progress[node.id]=true;else delete progress[node.id];
     save();renderTabs();renderProgress();renderNodes();renderDetail(node);
   });
 }
-function selectTrack(t){
+function openNode(node,track,focusEl){
+  if(track&&track!==currentTrack){currentTrack=track;renderTabs();renderProgress();}
+  selectedId=node.id;lastFocus=focusEl||document.activeElement;
+  renderNodes();renderDetail(node);
+  detailOpen=true;
+  document.body.classList.add("detail-open");
+  $("#detailOverlay").hidden=false;
+  const panel=$("#detailPanel");panel.hidden=false;
+  requestAnimationFrame(()=>panel.classList.add("open"));
+  panel.scrollTop=0;
+  const close=panel.querySelector(".detail-close");if(close)close.focus({preventScroll:true});
+}
+function closeDetail(){
+  detailOpen=false;
+  const panel=$("#detailPanel");
+  panel.classList.remove("open");
+  document.body.classList.remove("detail-open");
+  $("#detailOverlay").hidden=true;
+  setTimeout(()=>{if(!detailOpen)panel.hidden=true;},300);
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&detailOpen)closeDetail();});
+function selectTrack(t,scroll){
   currentTrack=t;const first=trackNodes(t).find(n=>!progress[n.id])||trackNodes(t)[0];
   selectedId=first.id;renderTabs();renderProgress();renderNodes();renderDetail(first);
+  if(scroll)$("#nodeMap").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("#nodeSearch").addEventListener("input",renderNodes);
 $("#resetProgress").addEventListener("click",()=>{
   if(!confirm("Reset progress for the "+TRACKS[currentTrack].label+" track?"))return;
-  trackNodes(currentTrack).forEach(n=>delete progress[n.id]);save();selectTrack(currentTrack);
+  trackNodes(currentTrack).forEach(n=>delete progress[n.id]);save();selectTrack(currentTrack,false);
 });
 const copyBtn=$("#copyLink");
 if(copyBtn)copyBtn.addEventListener("click",async()=>{
@@ -493,9 +533,10 @@ function renderCareers(){
   CAREERS.forEach(c=>{
     const a=document.createElement("article");a.className="career-card";
     a.innerHTML="<h3>"+c.role+"</h3><p>"+c.does+'</p><p class="cc-label">First certification</p><p>'+c.first+'</p><p class="cc-label">Salary (sourced)</p><p class="cc-salary">'+c.salary+'</p><p class="cc-links"><a href="'+c.src[1]+'" target="_blank" rel="noopener">Salary source: '+c.src[0]+' ↗</a><br><a href="'+c.official[1]+'" target="_blank" rel="noopener">'+c.official[0]+' ↗</a></p><button type="button" class="cc-track-btn">Open '+TRACKS[c.track].label+' track →</button>';
-    a.querySelector(".cc-track-btn").addEventListener("click",()=>{selectTrack(c.track);$("#trackTabs").scrollIntoView({behavior:"smooth",block:"start"});});
+    a.querySelector(".cc-track-btn").addEventListener("click",()=>selectTrack(c.track,true));
     grid.appendChild(a);
   });
 }
+$("#detailOverlay").addEventListener("click",closeDetail);
 buildTabs();renderCareers();
-selectTrack("administrator");
+selectTrack("administrator",false);

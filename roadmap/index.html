@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#040B1F">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css?v=wordmark4">
-<link rel="stylesheet" href="roadmap.css?v=2">
+<link rel="stylesheet" href="roadmap.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Salesforce Roadmap","url":"https://omargabo83.github.io/roadmap/","inLanguage":"en","dateModified":"2026-12-28","author":{"@type":"Person","name":"Omar Gaballah","url":"https://omargabo83.github.io/"},"about":"Salesforce career roadmap with certifications, free learning sources and salary data"}
 </script>
@@ -60,10 +60,9 @@
     <p id="progressText"></p>
   </div>
 
-  <div class="rm-layout">
-    <section id="nodeMap" aria-label="Roadmap steps"></section>
-    <aside class="detail-panel" id="detailPanel" aria-live="polite"></aside>
-  </div>
+  <section id="nodeMap" aria-label="Roadmap steps"></section>
+  <div id="detailOverlay" hidden></div>
+  <aside class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-label="Step details" hidden></aside>
 
   <section class="rm-section" id="careers">
     <span class="kicker">Different Careers</span>
@@ -159,6 +158,6 @@
   <p>© 2026 Omar Gaballah • Cairo, Egypt • Last updated December 2026</p>
   <p class="footer-note">Salesforce, Sales Cloud, Service Cloud, Trailhead and Agentforce are trademarks of Salesforce, Inc. This is a personal learning reference, not affiliated with Salesforce. Salary figures are sourced estimates, not guarantees.</p>
 </footer>
-<script src="roadmap.js?v=2" defer></script>
+<script src="roadmap.js?v=3" defer></script>
 </body>
 </html>
