@@ -531,13 +531,14 @@ function renderNodes(){
     shown++;
     const phaseKey=node._track+"|"+node.phase;
     if(phaseKey!==lastPhase){lastPhase=phaseKey;side=0;
-      const h=document.createElement("div");h.className="tree-phase";
+      const h=document.createElement("div");h.className="tree-phase";h.id="phase-"+node._track+"-"+node.phase.toLowerCase().replace(/[^a-z0-9]+/g,"-");
       h.innerHTML='<h3>'+(q?TRACKS[node._track].label+" · ":"")+node.phase+'</h3>';
       wrap.appendChild(h);}
     wrap.appendChild(nodeCard(node,side++%2?"right":"left"));
   });
   if(!shown){const p=document.createElement("p");p.className="no-results";p.textContent="No steps match your search. Try “flow”, “apex” or “certification”.";wrap.appendChild(p);}
   $("#searchCount").textContent=q?shown+" matching step"+(shown===1?"":"s")+" across all tracks":"";
+  renderPhaseIndex();
 }
 function renderDetail(node){
   const el=$("#detailPanel");
@@ -601,7 +602,7 @@ function renderCareers(){
   const grid=$("#careerGrid");if(!grid)return;grid.innerHTML="";
   CAREERS.forEach(c=>{
     const a=document.createElement("article");a.className="career-card";
-    a.innerHTML="<h3>"+c.role+"</h3><p>"+c.does+'</p><p class="cc-label">First certification</p><p>'+c.first+'</p><p class="cc-label">Salary (sourced)</p><p class="cc-salary">'+c.salary+'</p><p class="cc-links"><a href="'+c.src[1]+'" target="_blank" rel="noopener">Salary source: '+c.src[0]+' ↗</a><br><a href="'+c.official[1]+'" target="_blank" rel="noopener">'+c.official[0]+' ↗</a></p><button type="button" class="cc-track-btn">Open '+TRACKS[c.track].label+' track →</button>';
+    a.innerHTML="<h3>"+c.role+"</h3><p>"+c.does+'</p><p class="cc-label">First certification</p><p>'+c.first+'</p><p class="cc-label">Salary in USD (sourced)</p><p class="cc-salary">'+c.salary+'</p><p class="cc-links"><a href="'+c.src[1]+'" target="_blank" rel="noopener">Salary source: '+c.src[0]+' ↗</a><br><a href="'+c.official[1]+'" target="_blank" rel="noopener">'+c.official[0]+' ↗</a></p><button type="button" class="cc-track-btn">Open '+TRACKS[c.track].label+' track →</button>';
     a.querySelector(".cc-track-btn").addEventListener("click",()=>selectTrack(c.track,true));
     grid.appendChild(a);
   });
@@ -623,4 +624,57 @@ selectTrack("administrator",false);
     tr.innerHTML="<td>"+TRACKS[t].label+"</td><td>"+(TRACKS[t].timeline||"")+"</td>";
     tb.appendChild(tr);
   });}
+})();
+
+/* --- P0: phase jump index + progress export/import --- */
+function renderPhaseIndex(){
+  const nav=$("#phaseIndex");if(!nav)return;nav.innerHTML="";
+  const phases=[];trackNodes(currentTrack).forEach(n=>{if(!phases.includes(n.phase))phases.push(n.phase);});
+  const lab=document.createElement("span");lab.className="pi-label";lab.textContent="Jump to";nav.appendChild(lab);
+  phases.forEach(ph=>{
+    const b=document.createElement("button");b.type="button";b.className="phase-chip";b.textContent=ph;
+    b.addEventListener("click",()=>{
+      const id="phase-"+currentTrack+"-"+ph.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+      const el=document.getElementById(id);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    nav.appendChild(b);
+  });
+}
+function progressMsg(t){const el=$("#progressMsg");if(el){el.textContent=t;setTimeout(()=>{if(el.textContent===t)el.textContent="";},4000);}}
+function allNodeIds(){const s=new Set();Object.values(TRACKS).forEach(t=>t.nodes.forEach(n=>s.add(n.id)));return s;}
+function exportPayload(){return {app:"salesforce-roadmap",version:1,exported:new Date().toISOString(),progress:progress};}
+function applyImport(obj){
+  const raw=(obj&&obj.progress&&typeof obj.progress==="object")?obj.progress:obj;
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))throw new Error("bad format");
+  const valid=allNodeIds();const next={};let kept=0;
+  Object.keys(raw).forEach(k=>{if(valid.has(k)&&raw[k]){next[k]=true;kept++;}});
+  progress=next;save();renderTabs();renderProgress();renderNodes();
+  progressMsg("Imported "+kept+" completed step"+(kept===1?"":"s")+" ✓");
+}
+(function(){
+  const ex=$("#exportProgress"),cp=$("#copyProgress"),im=$("#importProgress"),pa=$("#pasteProgress"),file=$("#importFile");
+  if(ex)ex.addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(exportPayload(),null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="salesforce-roadmap-progress.json";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);progressMsg("Progress exported ✓");
+  });
+  if(cp)cp.addEventListener("click",async()=>{
+    const code=btoa(unescape(encodeURIComponent(JSON.stringify(exportPayload()))));
+    try{await navigator.clipboard.writeText(code);progressMsg("Progress code copied ✓");}
+    catch(e){prompt("Copy your progress code:",code);}
+  });
+  if(im&&file){im.addEventListener("click",()=>file.click());
+    file.addEventListener("change",()=>{
+      const f=file.files[0];if(!f)return;
+      f.text().then(t=>{try{applyImport(JSON.parse(t));}catch(e){progressMsg("Import failed — not a roadmap progress file.");}});
+      file.value="";
+    });}
+  if(pa)pa.addEventListener("click",()=>{
+    const code=prompt("Paste your progress code:");if(!code)return;
+    try{applyImport(JSON.parse(decodeURIComponent(escape(atob(code.trim())))));}
+    catch(e){try{applyImport(JSON.parse(code));}catch(e2){progressMsg("Import failed — check the code.");}}
+  });
+  renderPhaseIndex();
 })();
