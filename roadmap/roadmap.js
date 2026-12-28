@@ -93,14 +93,13 @@ const S = {
   partnerFinder:["Find a Consultant on AppExchange (official)","https://appexchange.salesforce.com/mktcollections/curated/salesforce-consultants"],
   community:["Trailblazer Community (official)","https://trailhead.salesforce.com/trailblazercommunity"],
   first90:["30-60-90 Day Plan guide (Indeed)","https://www.indeed.com/career-advice/starting-new-job/30-60-90-day-plan"],
-  egyptReport:["Salesforce Companies in Egypt — research report","https://omargabo83.github.io/Salesforce-Companies-Egypt/"]
 };
 function N(id,phase,title,time,learn,why,sources,cert,project,checkpoint,tags){
   return {id,phase,title,time,learn,why,sources:sources.map(k=>S[k]),cert,project,checkpoint,tags:tags||""};
 }
 const FOUNDATION = (p)=>[
  N(p+"-crm","Phase 1 · Foundations","CRM & Salesforce Platform Basics","1 week",
-   ["What CRM is and why companies buy it","Sales Cloud vs Service Cloud vs the platform underneath","Navigating Lightning Experience and Setup","Standard objects: Account, Contact, Lead, Opportunity, Case"],
+   ["What CRM is and why companies buy it","Sales Cloud vs Service Cloud vs the platform underneath","Navigating Lightning Experience and Setup","Standard objects: Account, Contact, Lead, Opportunity, Case","How Salesforce editions, licenses and sandboxes fit together","The release cycle: three major releases a year and why admins read release notes"],
    "Every Salesforce career sits on the same platform. If you cannot explain how a lead becomes revenue and a case becomes loyalty, later topics will not stick.",
    ["platformBasics","adminTrail"],"None yet — this is pre-certification groundwork.",
    "Create a free Trailhead account and a Developer Org. Add 5 accounts, 10 contacts, 5 opportunities with realistic data.",
@@ -112,7 +111,7 @@ const FOUNDATION = (p)=>[
    "Model a small real-estate business: Property and Unit custom objects related to Account and Opportunity.",
    "You can design objects and relationships for a new business on paper before touching Setup.","objects fields relationships schema"),
  N(p+"-security","Phase 1 · Foundations","Users, Security & Sharing","1–2 weeks",
-   ["Profiles and permission sets","Organization-wide defaults (OWD)","Role hierarchy and sharing rules","Field-level security"],
+   ["Profiles and permission sets","Organization-wide defaults (OWD)","Role hierarchy and sharing rules","Field-level security","Record types, page layouts and Lightning record pages","Auditing: login history, setup audit trail and field history tracking"],
    "Security is where real orgs break and where interviews probe. 'Why can't this user see this record?' is the classic Salesforce question.",
    ["security","adminTrail"],"Core Platform Administrator domain.",
    "Create two users with different profiles; prove one cannot see the other's opportunities, then fix it with a sharing rule.",
@@ -128,19 +127,19 @@ const TRACKS = {
  administrator:{label:"Administrator",tagline:"Configure, automate and run the org — no code required to start.",nodes:[
   ...FOUNDATION("adm"),
   N("adm-sales","Phase 2 · Core Clouds","Sales Cloud Essentials","2 weeks",
-    ["Leads, lead conversion and assignment rules","Opportunity stages, Path and Kanban","Products, price books and quotes basics","Forecasting"],
-    "Sales Cloud is the most widely used Salesforce product in Egypt (21 mentions in Omar's 45-company research). Admins who speak pipeline get hired.",
-    ["leadsModule","salesConfig","egyptReport"],"Feeds Platform Administrator (Sales & Marketing Applications domain).",
+    ["Leads, lead conversion and assignment rules","Opportunity stages, Path and Kanban","Products, price books and quotes basics","Forecasting","Campaigns and marketing attribution basics","Pipeline inspection and sales analytics"],
+    "Sales Cloud is the flagship Salesforce product and the daily workspace of sales teams worldwide. Administrators who speak pipeline — leads, conversion, forecast accuracy — get hired.",
+    ["leadsModule","salesConfig","adminTrail"],"Feeds Platform Administrator (Sales & Marketing Applications domain).",
     "Build a full sales pipeline for a fictional company: lead capture → conversion → stages → forecast dashboard.",
     "A sales manager could run their week from your org without asking you anything.","sales cloud leads opportunities pipeline forecast"),
   N("adm-service","Phase 2 · Core Clouds","Service Cloud Essentials","2 weeks",
-    ["Cases, queues and assignment rules","Escalation rules and auto-response","Service Console basics","Knowledge articles"],
-    "Service Cloud is the second most used product in Egypt (19 mentions). Support processes are where admins prove business value fast.",
-    ["serviceConsole","adminTrail","egyptReport"],"Feeds Platform Administrator (Service & Support Applications domain).",
+    ["Cases, queues and assignment rules","Escalation rules and auto-response","Service Console basics","Knowledge articles","Entitlements, milestones and SLAs","Omni-Channel routing basics"],
+    "Service Cloud powers support teams in every industry. Case management, queues and service analytics are where administrators prove business value fast.",
+    ["serviceConsole","adminTrail","certAdmin"],"Feeds Platform Administrator (Service & Support Applications domain).",
     "Build a support process: case intake, priority queues, escalation after 4 hours, and a workload report.",
     "A support agent can pick up, work and close a case entirely inside your setup.","service cloud cases support console"),
   N("adm-flow","Phase 3 · Automation","Flow Builder Automation","2–3 weeks",
-    ["Record-triggered flows (before/after save)","Screen flows for guided processes","Scheduled flows and subflows","Flow fault handling and debugging"],
+    ["Record-triggered flows (before/after save)","Screen flows for guided processes","Scheduled flows and subflows","Flow fault handling and debugging","When to use Flow vs validation rules vs Apex","Flow testing, versioning and deployment"],
     "Flow is the admin's superpower and a heavily weighted exam domain. Most 'we need a developer' requests are actually flows.",
     ["flowBasics","flowTrail","recordFlow"],"Core Platform Administrator domain (Automation).",
     "Automate three things: welcome task on new account, follow-up on stale opportunity, approval for large discounts.",
@@ -165,7 +164,7 @@ const TRACKS = {
     "Someone else can use your app without a manual.","app builder declarative lightning pages"),
   N("adm-agentforce","Phase 5 · Grow","Agentforce & Data 360 Awareness","2–3 weeks",
     ["What Agentforce agents do and where they fit","Agent permissions and guardrails","Data 360 (formerly Data Cloud) concepts","AI use cases in sales and service"],
-    "Agentforce is now inside the Administrator exam and is where Salesforce is investing. Early fluency is a differentiator in Egypt and the Gulf.",
+    "Agentforce is now inside the Administrator exam and is where Salesforce is investing. Early fluency is a global differentiator while most teams are still experimenting.",
     ["agentforceIntro","certAgentforce","data360Trail"],"Agentforce Specialist is the dedicated credential when ready.",
     "Map three agent use cases for your demo org and document the data each one needs.",
     "You can explain when an agent helps, when a flow is enough, and what data quality agents require.","agentforce ai data 360 data cloud"),
@@ -216,7 +215,7 @@ const TRACKS = {
     "Two practice exams at 80%+ and a project you can walk through live.","certification developer pd1 exam"),
   N("dev-pd2","Phase 6 · Senior","Platform Developer II & Integration","Ongoing",
     ["Advanced Apex design patterns","Integration patterns and APIs","Performance and large data volumes","Mentoring and code reviews"],
-    "Senior developers design systems, not just classes. Developer II and integration depth open architect and Gulf contract roles.",
+    "Senior developers design systems, not just classes. Developer II and integration depth open architect-track and senior remote roles worldwide.",
     ["developerRoles","architectOverview"],"Salesforce Certified Platform Developer II.",
     "Integrate your demo org with a public REST API end to end, with error handling and logging.",
     "You can defend your design choices against scale, security and failure questions.","senior integration api architect")
@@ -232,12 +231,12 @@ const TRACKS = {
   N("con-discovery","Phase 3 · Consulting Craft","Discovery & Solution Design","2–3 weeks",
     ["Running discovery workshops","Mapping business processes to Salesforce objects","Fit-gap analysis: standard vs custom","Writing requirements developers can build from"],
     "Consultants are paid for translation: business pain in, working system out. Discovery quality decides project success.",
-    ["consultantRoles","egyptReport"],"No exam — this is the craft behind every consultant credential.",
-    "Write a solution design document for a fictional Egyptian real-estate company moving to Salesforce.",
+    ["consultantRoles","certOverview"],"No exam — this is the craft behind every consultant credential.",
+    "Write a solution design document for a fictional real-estate company moving to Salesforce.",
     "A developer could build from your document without asking what the business wants.","discovery requirements solution design workshops"),
   N("con-sales","Phase 4 · Specialize","Agentforce Sales Consultant","4–6 weeks",
     ["Sales process design: leads, opportunities, forecasting","Products, price books and quoting basics","Sales productivity and Agentforce for sales","Reporting for sales leadership"],
-    "Formerly Sales Cloud Consultant, renamed under Agentforce branding. Sales implementations are the most common consulting work in Egypt and the Gulf.",
+    "Formerly Sales Cloud Consultant, renamed under Agentforce branding. Sales implementations are among the most common consulting engagements worldwide.",
     ["certSales","consultantRoles"],"Salesforce Certified Agentforce Sales Consultant (requires Platform Administrator).",
     "Implement a full sales cycle for a sample company, including agent use cases and a forecast dashboard.",
     "You can demo the whole lead-to-cash story and explain every design trade-off.","sales cloud consultant agentforce sales"),
@@ -265,7 +264,7 @@ const TRACKS = {
   N("ba-process","Phase 2 · Analysis Core","Business Process Analysis","2 weeks",
     ["Mapping current vs future processes","Stakeholder interviews and workshops","User stories and acceptance criteria","Prioritization with impact/effort"],
     "Analysts who map processes well prevent expensive rebuilds. This is the BA's core craft on any platform.",
-    ["certOverview","egyptReport"],"Feeds the Business Analyst certification.",
+    ["certOverview","careerTrail"],"Feeds the Business Analyst certification.",
     "Map a real process (e.g. lead handling) current-state and future-state, with pain points marked.",
     "Stakeholders agree your map matches reality — before any building starts.","process mapping user stories requirements"),
   N("ba-platform","Phase 2 · Analysis Core","Salesforce Platform for Analysts","2–3 weeks",
@@ -288,7 +287,7 @@ const TRACKS = {
     "Two practice exams at 80%+ and artifacts you can show in interviews.","certification business analyst exam"),
   N("ba-grow","Phase 5 · Grow","Consultant or Product Path","Ongoing",
     ["Deeper cloud specialization (Sales or Service)","Agentforce and Data 360 literacy","Roadmapping and stakeholder management","Optional: Platform Administrator → Consultant certs"],
-    "Experienced BAs grow into consultants, product owners, or solution leads — all high-demand in Gulf transformation programs.",
+    "Experienced BAs grow into consultants, product owners, or solution leads — all high-demand in digital transformation programs worldwide.",
     ["consultantRoles","certSales"],"Agentforce Sales/Service Consultant when ready.",
     "Own a quarterly roadmap for a demo org with prioritized, costed initiatives.",
     "Leadership trusts your roadmap enough to fund it.","consultant product owner roadmap growth")
@@ -345,7 +344,7 @@ TRACKS.integration={label:"Integration",tagline:"APIs, MuleSoft and connecting S
  N("int-apis","Phase 2 · Integration Core","APIs & Salesforce Integration Basics","2–3 weeks",["REST vs SOAP APIs","Authentication and connected apps","Bulk API and data volumes","Postman testing workflows"],"Every integration starts with API literacy: auth, limits, payloads, errors.","apiBasics integrationTrail apexWebServices".split(" "),"Feeds MuleSoft Developer and Integration Architect.","Call Salesforce REST APIs from Postman: query, create, update, handle errors.","You can debug an API failure from status code to root cause.","api rest soap postman authentication"),
  N("int-patterns","Phase 2 · Integration Core","Integration Patterns","2–3 weeks",["Request/reply vs fire-and-forget","Batch synchronization patterns","UI update and data virtualization","Middleware vs point-to-point trade-offs"],"Pattern selection is the senior skill; tools change, patterns endure.","integrationPatterns integrationTrail apiBasics".split(" "),"Core Integration Architect domain.","Design sync between Salesforce and a fictional ERP using two patterns, justified.","You choose patterns by volume, latency and failure mode.","patterns middleware sync architecture"),
  N("int-apex","Phase 3 · Build","Apex Integration Services","2–3 weeks",["Apex REST/SOAP web services","Callouts from Apex","Named credentials","Async integration and retries"],"Sometimes the integration lives inside Salesforce; Apex services are that toolbox.","apexWebServices apexDb devTrail".split(" "),"Platform Developer depth.","Expose a custom Apex REST endpoint and consume a public API with error handling.","Your integration survives timeouts and partial failures.","apex callouts web services named credentials"),
- N("int-mulesoft","Phase 3 · Build","MuleSoft Anypoint Fundamentals","3–5 weeks",["Anypoint Platform and API-led connectivity","DataWeave transformations","Flows, connectors and error handling","API design and RAML basics"],"MuleSoft is Salesforce's integration platform and a standalone career in Gulf enterprise programs.","muleTraining muleCert integrationTrail".split(" "),"Feeds MuleSoft Developer certification.","Build an API-led integration: system, process and experience APIs.","You can explain API-led connectivity with your own example.","mulesoft anypoint dataweave api-led"),
+ N("int-mulesoft","Phase 3 · Build","MuleSoft Anypoint Fundamentals","3–5 weeks",["Anypoint Platform and API-led connectivity","DataWeave transformations","Flows, connectors and error handling","API design and RAML basics"],"MuleSoft is Salesforce's integration platform and a standalone career in enterprise integration programs worldwide.","muleTraining muleCert integrationTrail".split(" "),"Feeds MuleSoft Developer certification.","Build an API-led integration: system, process and experience APIs.","You can explain API-led connectivity with your own example.","mulesoft anypoint dataweave api-led"),
  N("int-mule-cert","Phase 4 · Certification","Milestone: MuleSoft Developer","3–5 weeks",["Exam domains: Anypoint, DataWeave, flows, deployment","Hands-on labs","Practice exams"],"The MuleSoft credential employers name for integration roles.","muleCert muleGuide muleTraining".split(" "),"Salesforce Certified MuleSoft Developer.","Publish an integration project with architecture diagram and tests.","Two practice exams at 80%+","certification mulesoft developer exam"),
  N("int-architect","Phase 5 · Senior","Integration Architect","Ongoing",["Enterprise integration strategy","Event-driven architecture","Identity, security and governance","Large-scale migration design"],"Integration architects own how systems talk across the whole enterprise.","integrationArch architectOverview integrationPatterns".split(" "),"Salesforce Certified Platform Integration Architect.","Design an event-driven landscape for CRM, ERP, billing and support.","Your designs handle failure as a first-class case.","integration architect events enterprise senior")
 ]};
@@ -365,7 +364,7 @@ TRACKS.delivery={label:"Project Manager",tagline:"Deliver Salesforce programs on
  N("pm-methodology","Phase 3 · Salesforce Delivery","Salesforce Delivery Methodology","2 weeks",["Discovery → design → build → test → deploy → hypercare","Data migration workstream planning","Training and adoption planning","Cutover and go-live checklists"],"Salesforce projects fail on data and adoption, not configuration. Plan those workstreams first.","pmPlan pmTrail dataMgmt".split(" "),"Consultant-track adjacency.","Build a full delivery plan with migration and training workstreams.","Go-live week holds no surprises you did not list.","methodology migration adoption go-live"),
  N("pm-stakeholders","Phase 3 · Salesforce Delivery","Stakeholders & Change","2 weeks",["Executive steering and escalation","Change management and champions","Vendor/partner management","Benefits realization tracking"],"Technology is half the project; people changing habits is the other half.","pmModule discovery storytelling".split(" "),"Business Analyst change domain overlaps.","Create a change plan with champion network and adoption metrics.","Adoption numbers move because you planned for humans.","change management stakeholders adoption"),
  N("pm-cert","Phase 4 · Certification","Milestone: PMP or PSM I","4–8 weeks",["Choose: PMP (broad, senior) vs PSM I (agile, faster)","Practice exams","Delivery portfolio evidence"],"Credentials open PM doors; delivery evidence keeps them open.","pmp psm pmTrail".split(" "),"PMP (PMI) or Professional Scrum Master I (Scrum.org).","Publish an anonymized delivery case study: plan, risks, outcome.","Two practice exams at 80%+","certification pmp scrum psm exam"),
- N("pm-program","Phase 5 · Senior","Program / Delivery Lead","Ongoing",["Multi-workstream program governance","Portfolio prioritization","Partner and budget ownership"],"Senior delivery leads run transformation programs, especially in Gulf enterprise demand.","pmPlan agileTrail architectOverview".split(" "),"Program-level experience over further exams.","Design governance for a three-cloud program.","Executives fund your roadmap because delivery is predictable.","program delivery lead governance senior")
+ N("pm-program","Phase 5 · Senior","Program / Delivery Lead","Ongoing",["Multi-workstream program governance","Portfolio prioritization","Partner and budget ownership"],"Senior delivery leads run transformation programs, especially in large enterprise transformation programs.","pmPlan agileTrail architectOverview".split(" "),"Program-level experience over further exams.","Design governance for a three-cloud program.","Executives fund your roadmap because delivery is predictable.","program delivery lead governance senior")
 ]};
 TRACKS.presales={label:"Pre-Sales / SE",tagline:"Win deals with discovery, storytelling and demos that solve real problems.",nodes:[
  PREREQ("se","Solution Engineers must demo the platform fluently before they can sell its value."),
@@ -402,21 +401,21 @@ Object.keys(TRACKS).forEach(function(key){
     "You can use a spreadsheet, follow an English tutorial, and explain CRM to a friend.","zero beginner english computer basics start");
   const tail=[
    N(key+"-proof","Phase · Job Hunt — Proof","Build Proof: Portfolio Project","2–4 weeks",
-    ["Turn your best org build into a case study: problem, build, result","Screenshots and a short demo video","Publish on a portfolio page and GitHub where relevant","Write one article explaining a decision you made"],
+    ["Turn your best org build into a case study: problem, build, result","Screenshots and a short demo video","Publish on a portfolio page and GitHub where relevant","Write one article explaining a decision you made","Add a README with architecture diagram, data model and setup steps","Record a 3-minute walkthrough a hiring manager can watch on a phone"],
     "Employers hire proof, not promises. One honest, well-documented project beats a list of badges.",
-    ["careerTrail","resumeModule","egyptReport"],"Your track certification, linked and verifiable.",
+    ["careerTrail","resumeModule","interviewModule"],"Your track certification, linked and verifiable.",
     "Publish a case study of "+m.proof+". Label personal-org work honestly — never invent a client.",
     "A stranger can open your portfolio and understand what you built in 2 minutes.","portfolio project proof case study github"),
    N(key+"-apply","Phase · Job Hunt — Apply","CV, LinkedIn & Where to Apply","2 weeks, then ongoing",
-    ["One-page CV: role, skills, certifications, projects with results","LinkedIn headline naming the role and clouds — no fake titles","Apply in parallel: internships and fresh roles while you keep learning","Partners hire implementers; internal companies hire owners — target both"],
+    ["One-page CV: role, skills, certifications, projects with results","LinkedIn headline naming the role and clouds — no fake titles","Apply in parallel: internships and fresh roles while you keep learning","Partners hire implementers; internal companies hire owners — target both","Remote and global roles: time-zone overlap, async writing and English interviews","Track applications, referrals and follow-ups in a simple pipeline"],
     "Waiting until you feel ready is the most expensive mistake. Internships expect foundations, and every interview teaches you the market.",
-    ["resumeModule","linkedinHelp","partnerFinder","egyptReport"],"List earned certifications only — 'in preparation' is honest, claiming is not.",
-    "Build a target list: 18 partners and 27 internal companies from the Egypt research, plus Gulf/remote postings. Apply to 5 roles this week.",
+    ["resumeModule","linkedinHelp","partnerFinder","community"],"List earned certifications only — 'in preparation' is honest, claiming is not.",
+    "Build a target list of 30 employers: implementation partners, companies running Salesforce internally, and remote-first postings. Apply to 5 roles this week and track every application.",
     "CV, LinkedIn and portfolio tell one focused "+m.role+" story, and applications are flowing.","cv linkedin apply internship jobs partners"),
    N(key+"-interview","Phase · Job Hunt — Interview","Interview Preparation","2–3 weeks",
     ["Your 30-second story: background, proof, target role","Technical core: "+m.interview,"Explain your portfolio project end to end, including mistakes","Questions to ask them: team, org maturity, growth path"],
     "Interviews test whether you can explain, not just click. Short, honest, evidence-backed answers win.",
-    ["careerTrail","resumeModule","egyptReport"],"Bring your Trailhead profile link — employers verify there.",
+    ["careerTrail","interviewModule","interviewBen"],"Bring your Trailhead profile link — employers verify there.",
     "Record yourself answering 10 questions in English. Re-record until each answer is under 2 minutes and clear.",
     "You can whiteboard your specialty's core concepts without notes.","interview preparation questions english"),
    N(key+"-first90","Phase · First Job","First 90 Days in the Role","First 3 months",
@@ -427,7 +426,7 @@ Object.keys(TRACKS).forEach(function(key){
     "Your manager trusts you with real work unsupervised.","first job 90 days onboarding mentor"),
    N(key+"-grow","Phase · Grow","Grow: Next Certification & Salary","Ongoing",
     ["Next step on this track: "+m.next,"Specialize where demand is scarce: AI, data, integration","Mentor others and publish what you learn","Renegotiate from sourced salary bands, not feelings"],
-    "Careers compound: each certification and visible project raises your ceiling in Egypt, the Gulf and remote markets.",
+    "Careers compound: each certification and visible project raises your ceiling in local, remote and global markets.",
     ["certOverview","salaryForceFolks","salaryBen","community"],"See the certification ladder and salary table on this page.",
     "Set a 12-month plan: one certification, two published projects, one community talk or article series.",
     "Your market value is visibly higher than 12 months ago — with evidence.","grow salary next certification promotion")
@@ -677,4 +676,12 @@ function applyImport(obj){
     catch(e){try{applyImport(JSON.parse(code));}catch(e2){progressMsg("Import failed — check the code.");}}
   });
   renderPhaseIndex();
+})();
+
+/* Deep links: #salesforce-administrator-roadmap etc. + static guide buttons */
+(function(){
+  var map={"salesforce-administrator-roadmap":"administrator","salesforce-developer-roadmap":"developer","salesforce-consultant-roadmap":"consultant","salesforce-business-analyst-roadmap":"analyst","salesforce-architect-roadmap":"architect","salesforce-marketing-cloud-roadmap":"marketing","salesforce-revenue-cpq-roadmap":"revenue","salesforce-data-ai-roadmap":"dataai","salesforce-integration-roadmap":"integration","salesforce-qa-tester-roadmap":"qa","salesforce-project-manager-roadmap":"delivery","salesforce-pre-sales-roadmap":"presales"};
+  function go(track){ if(TRACKS[track] && typeof selectTrack==="function"){ selectTrack(track); var el=document.querySelector("#trackTabs"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); } }
+  document.querySelectorAll("[data-open-track]").forEach(function(a){ a.addEventListener("click",function(ev){ ev.preventDefault(); go(a.getAttribute("data-open-track")); history.replaceState(null,"","#"+a.getAttribute("data-anchor")); }); });
+  var h=(location.hash||"").slice(1); if(map[h]){ setTimeout(function(){ go(map[h]); },50); }
 })();
