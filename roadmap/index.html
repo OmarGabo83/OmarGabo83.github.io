@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="Salesforce Roadmap 2026 — 12 careers from zero to hired">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css?v=wordmark4">
-<link rel="stylesheet" href="roadmap.css?v=8">
+<link rel="stylesheet" href="roadmap.css?v=9">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Salesforce Roadmap","url":"https://omargabo83.github.io/roadmap/","inLanguage":"en","dateModified":"2026-12-28","author":{"@type":"Person","name":"Omar Gaballah","url":"https://omargabo83.github.io/"},"about":"Salesforce career roadmap with certifications, free learning sources and salary data"}
 </script>
@@ -54,36 +54,73 @@
 </header>
 
 <main class="roadmap-main">
-  <section class="rm-hero">
-    <span class="kicker">The Complete Reference · Zero to Hired</span>
+  <section class="rm-hero" id="start">
+    <span class="kicker">Start here · Zero to Hired</span>
     <h1>Salesforce <span class="grad-text">Roadmap</span> 2026</h1>
-    <p>How to learn Salesforce and get hired — every career, mapped step by step. Twelve interactive roadmaps (Administrator, Developer, Consultant, Business Analyst, Architect, Marketing Cloud, Revenue/CPQ, Data &amp; AI, Integration, QA, Project Manager and Pre-Sales), each from absolute zero to first job and beyond: what to learn, free Trailhead sources for every step, the certification that proves it, a portfolio project to build, interview preparation, and sourced USD salaries. Pick a track, tick steps off, and come back whenever you need the next move — wherever in the world you are learning from.</p>
-    <div class="rm-meta"><span>Last updated December 2026</span><span>12 career tracks</span><span>170+ sourced steps</span><span>Free sources first</span><span>Salaries with sources</span></div>
-    <div class="share-row">
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on LinkedIn</a>
-      <a href="https://x.com/intent/post?text=The%20Salesforce%20Roadmap%3A%20careers%2C%20certifications%2C%20salaries%20and%20free%20sources%20in%20one%20interactive%20map&url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on X</a>
-      <button type="button" id="copyLink">Copy link</button>
-      <a href="https://github.com/OmarGabo83/OmarGabo83.github.io/issues/new?title=Roadmap%20suggestion&amp;body=Track%2Fstep%3A%0ASuggestion%3A%0ASource%20link%3A" target="_blank" rel="noopener">Suggest an edit</a>
+    <p class="hero-lede">Pick a Salesforce career, follow its step-by-step tree, and tick off each step until you are ready to apply.</p>
+    <div class="start-choices" aria-label="Choose where to start">
+      <a class="start-choice primary" href="#find-path"><strong>I’m starting from zero</strong><span>Answer 3 questions and get one clear path</span></a>
+      <a class="start-choice" href="#tree"><strong>I know my career</strong><span>Jump straight to the roadmap tree</span></a>
+      <a class="start-choice" href="#certifications"><strong>Show me salaries &amp; certifications</strong><span>Compare pay and credentials in USD</span></a>
     </div>
+    <p class="hero-note">12 careers · 170+ sourced steps · Free sources first · Updated December 2026</p>
   </section>
 
 
-<nav class="rm-toc" aria-label="Roadmap contents"><a href="#roadmap-at-a-glance">12 Career Roadmaps</a><a href="#get-hired">Get Hired</a><a href="#careers">Careers</a><a href="#certifications">Certifications</a><a href="#salaries">Salaries in USD</a><a href="#faq">FAQ</a><a href="#about-author">About</a><a href="#sources">Sources</a></nav>
-  <section class="landscape" aria-label="The full landscape: zero to hired">
-    <h2 class="landscape-title">The Landscape: Zero → Hired → Grow</h2>
-    <ol class="landscape-flow">
-      <li class="ls-stage"><span class="ls-num">0</span><strong>Zero</strong><small>Computer, English, CRM basics</small></li>
-      <li class="ls-stage"><span class="ls-num">1</span><strong>Foundations</strong><small>Platform, data model, security</small></li>
-      <li class="ls-stage ls-branch"><span class="ls-num">2</span><strong>Choose your specialty</strong><small>12 tracks below</small></li>
-      <li class="ls-stage"><span class="ls-num">3</span><strong>Certify</strong><small>The credential employers name</small></li>
-      <li class="ls-stage"><span class="ls-num">4</span><strong>Build proof</strong><small>Portfolio project + case study</small></li>
-      <li class="ls-stage"><span class="ls-num">5</span><strong>Get hired</strong><small>CV, LinkedIn, apply, interview</small></li>
-      <li class="ls-stage"><span class="ls-num">6</span><strong>Grow</strong><small>First 90 days, next cert, salary</small></li>
+<nav class="rm-mini-nav" aria-label="Roadmap sections">
+  <a href="#start" data-nav-section="start">Start</a>
+  <a href="#find-path" data-nav-section="find-path">Find your path</a>
+  <a href="#tree" data-nav-section="tree">Roadmap tree</a>
+  <a href="#roadmap-at-a-glance" data-nav-section="roadmap-at-a-glance">12 careers</a>
+  <a href="#certifications" data-nav-section="certifications">Certifications</a>
+  <a href="#salaries" data-nav-section="salaries">Salaries</a>
+  <a href="#faq" data-nav-section="faq">FAQ</a>
+</nav>
+
+
+  <section class="path-quiz" id="find-path" aria-labelledby="quizTitle">
+    <div class="quiz-head">
+      <span class="kicker">Not sure where to begin?</span>
+      <h2 id="quizTitle">Find your path in 3 questions</h2>
+      <p>Answer honestly. You will get <strong>one</strong> recommended career — not twelve choices.</p>
+    </div>
+    <form id="pathQuiz">
+      <fieldset>
+        <legend><span>1</span> How do you feel about coding?</legend>
+        <label><input type="radio" name="coding" value="love"> I want to code and build</label>
+        <label><input type="radio" name="coding" value="some"> A little technical work is fine</label>
+        <label><input type="radio" name="coding" value="none"> No code, please</label>
+      </fieldset>
+      <fieldset>
+        <legend><span>2</span> What kind of work sounds best?</legend>
+        <label><input type="radio" name="work" value="people"> Talking with clients and solving their problems</label>
+        <label><input type="radio" name="work" value="process"> Improving processes and organizing work</label>
+        <label><input type="radio" name="work" value="systems"> Building systems and making data work</label>
+        <label><input type="radio" name="work" value="creative"> Campaigns, customers and creative work</label>
+      </fieldset>
+      <fieldset>
+        <legend><span>3</span> What matters most right now?</legend>
+        <label><input type="radio" name="goal" value="fast"> Fastest route to a first job</label>
+        <label><input type="radio" name="goal" value="pay"> Highest long-term earning potential</label>
+        <label><input type="radio" name="goal" value="future"> AI, data and future-proof skills</label>
+        <label><input type="radio" name="goal" value="business"> Business, sales and commercial impact</label>
+      </fieldset>
+      <button type="submit" class="quiz-submit">Show my path →</button>
+      <p class="quiz-error" id="quizError" aria-live="polite"></p>
+    </form>
+    <div class="quiz-result" id="quizResult" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="tree-intro" id="tree" aria-labelledby="treeTitle">
+    <span class="kicker">Your roadmap tree</span>
+    <h2 id="treeTitle">Follow one path, top to bottom</h2>
+    <p>Pick your career, follow the tree from top to bottom, open each step for its free sources, then tick it off when done.</p>
+    <ol class="step-indicator" aria-label="How to use this roadmap">
+      <li><span>1</span> Choose a career</li>
+      <li><span>2</span> Follow the tree</li>
+      <li><span>3</span> Tick steps off</li>
     </ol>
-    <div class="ls-chips-row"><span class="ls-chips-label">Step 2 · Pick a specialty</span><div class="ls-chips" id="landscapeChips"></div></div>
-    <p class="landscape-note">Every track below runs the full journey — Phase 0 to first job and beyond. Tap a specialty to jump into its tree.</p>
   </section>
-
   <div id="trackTabs" class="track-tabs-wrap"></div>
   <p id="trackTagline"></p>
   <div id="nextStep" class="next-step" aria-live="polite"></div>
@@ -100,8 +137,10 @@
     <p id="progressText"></p>
   </div>
 
+  <details class="progress-backup">
+    <summary>Back up or restore your progress</summary>
   <div class="progress-tools" aria-label="Back up or restore your progress">
-    <span class="pt-label">Your progress lives on this device — back it up:</span>
+    <span class="pt-label">Your progress lives on this device:</span>
     <button type="button" id="exportProgress">Export progress</button>
     <button type="button" id="copyProgress">Copy progress code</button>
     <button type="button" id="importProgress">Import progress</button>
@@ -109,11 +148,28 @@
     <input type="file" id="importFile" accept="application/json,.json" hidden>
     <span id="progressMsg" aria-live="polite"></span>
   </div>
+  </details>
   <nav id="phaseIndex" class="phase-index" aria-label="Jump to a phase"></nav>
 
   <section id="nodeMap" aria-label="Roadmap steps"></section>
   <div id="detailOverlay" hidden></div>
   <aside class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-label="Step details" hidden></aside>
+
+  <section class="landscape" id="landscape" aria-label="The full landscape: zero to hired">
+    <h2 class="landscape-title">The Landscape: Zero → Hired → Grow</h2>
+    <ol class="landscape-flow">
+      <li class="ls-stage"><span class="ls-num">0</span><strong>Zero</strong><small>Computer, English, CRM basics</small></li>
+      <li class="ls-stage"><span class="ls-num">1</span><strong>Foundations</strong><small>Platform, data model, security</small></li>
+      <li class="ls-stage ls-branch"><span class="ls-num">2</span><strong>Choose your specialty</strong><small>12 tracks below</small></li>
+      <li class="ls-stage"><span class="ls-num">3</span><strong>Certify</strong><small>The credential employers name</small></li>
+      <li class="ls-stage"><span class="ls-num">4</span><strong>Build proof</strong><small>Portfolio project + case study</small></li>
+      <li class="ls-stage"><span class="ls-num">5</span><strong>Get hired</strong><small>CV, LinkedIn, apply, interview</small></li>
+      <li class="ls-stage"><span class="ls-num">6</span><strong>Grow</strong><small>First 90 days, next cert, salary</small></li>
+    </ol>
+    <div class="ls-chips-row"><span class="ls-chips-label">Step 2 · Pick a specialty</span><div class="ls-chips" id="landscapeChips"></div></div>
+    <p class="landscape-note">Every track runs the full journey — Phase 0 to first job and beyond. Use this as the big-picture reference after you have chosen a path.</p>
+  </section>
+
 
 
 
@@ -249,6 +305,13 @@
     </div>
   </section>
 
+  <div class="share-row share-row-lower" aria-label="Share this roadmap">
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on LinkedIn</a>
+      <a href="https://x.com/intent/post?text=The%20Salesforce%20Roadmap%3A%20careers%2C%20certifications%2C%20salaries%20and%20free%20sources%20in%20one%20interactive%20map&url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on X</a>
+      <button type="button" id="copyLink">Copy link</button>
+      <a href="https://github.com/OmarGabo83/OmarGabo83.github.io/issues/new?title=Roadmap%20suggestion&amp;body=Track%2Fstep%3A%0ASuggestion%3A%0ASource%20link%3A" target="_blank" rel="noopener">Suggest an edit</a>
+    </div>
+
   <section class="rm-section" id="sources">
     <span class="kicker">Sources</span>
     <h2>Sources &amp; further reading</h2>
@@ -280,6 +343,6 @@
   <p>© 2026 Omar Gaballah • Salesforce Roadmap 2026 • Last updated December 2026</p>
   <p class="footer-note">Salesforce, Sales Cloud, Service Cloud, Trailhead and Agentforce are trademarks of Salesforce, Inc. This is a personal learning reference, not affiliated with Salesforce. Salary figures are sourced estimates, not guarantees.</p>
 </footer>
-<script src="roadmap.js?v=8" defer></script>
+<script src="roadmap.js?v=9" defer></script>
 </body>
 </html>

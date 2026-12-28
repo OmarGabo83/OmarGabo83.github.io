@@ -584,7 +584,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&detailOpen)closeDet
 function selectTrack(t,scroll){
   currentTrack=t;const first=trackNodes(t).find(n=>!progress[n.id])||trackNodes(t)[0];
   selectedId=first.id;renderTabs();renderProgress();renderNodes();renderDetail(first);
-  if(scroll)$("#nodeMap").scrollIntoView({behavior:"smooth",block:"start"});
+  if(scroll)($("#tree")||$("#nodeMap")).scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("#nodeSearch").addEventListener("input",renderNodes);
 $("#resetProgress").addEventListener("click",()=>{
@@ -681,7 +681,82 @@ function applyImport(obj){
 /* Deep links: #salesforce-administrator-roadmap etc. + static guide buttons */
 (function(){
   var map={"salesforce-administrator-roadmap":"administrator","salesforce-developer-roadmap":"developer","salesforce-consultant-roadmap":"consultant","salesforce-business-analyst-roadmap":"analyst","salesforce-architect-roadmap":"architect","salesforce-marketing-cloud-roadmap":"marketing","salesforce-revenue-cpq-roadmap":"revenue","salesforce-data-ai-roadmap":"dataai","salesforce-integration-roadmap":"integration","salesforce-qa-tester-roadmap":"qa","salesforce-project-manager-roadmap":"delivery","salesforce-pre-sales-roadmap":"presales"};
-  function go(track){ if(TRACKS[track] && typeof selectTrack==="function"){ selectTrack(track); var el=document.querySelector("#trackTabs"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); } }
+  function go(track){ if(TRACKS[track] && typeof selectTrack==="function"){ selectTrack(track); var el=document.querySelector("#tree")||document.querySelector("#trackTabs"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); } }
   document.querySelectorAll("[data-open-track]").forEach(function(a){ a.addEventListener("click",function(ev){ ev.preventDefault(); go(a.getAttribute("data-open-track")); history.replaceState(null,"","#"+a.getAttribute("data-anchor")); }); });
   var h=(location.hash||"").slice(1); if(map[h]){ setTimeout(function(){ go(map[h]); },50); }
+})();
+
+/* --- v9: find-your-path quiz + sticky mini-nav current section --- */
+(function(){
+  const form=document.querySelector("#pathQuiz");
+  const result=document.querySelector("#quizResult");
+  const error=document.querySelector("#quizError");
+  const reasons={
+    administrator:"The clearest first job path: configure Salesforce, automate with Flow, and build reports — no code required to start.",
+    developer:"You want to build. This path turns foundations into Apex, Lightning Web Components, testing and integrations.",
+    consultant:"You like people and problem-solving. Consultants discover what clients need and implement Salesforce around it.",
+    analyst:"You think in processes. Business Analysts turn messy needs into requirements, user stories and adopted solutions.",
+    marketing:"You lean creative and customer-focused. Marketing Cloud is about journeys, segmentation and campaigns powered by CRM data.",
+    dataai:"You want the future-facing edge: unified customer data, Agentforce agents, guardrails and measurable AI quality.",
+    revenue:"You like commercial systems. Revenue/CPQ specialists own pricing, quoting, orders and the quote-to-cash flow.",
+    integration:"You like connecting systems. Integration specialists make Salesforce talk to billing, ERP and every other platform.",
+    qa:"You are detail-first. QA specialists protect releases with test design, permission scenarios and automation.",
+    delivery:"You like organizing people and deadlines. Delivery leads run scope, sprints, migration, training and go-live.",
+    presales:"You combine business and communication. Solution Engineers win trust through discovery, design and memorable demos."
+  };
+  function recommend(a){
+    const score={administrator:0,developer:0,consultant:0,analyst:0,marketing:0,dataai:0,revenue:0,integration:0,qa:0,delivery:0,presales:0};
+    const add=(t,n)=>{score[t]+=n};
+    if(a.coding==="love"){add("developer",5);add("integration",3);add("dataai",1)}
+    if(a.coding==="some"){add("administrator",3);add("consultant",2);add("dataai",2);add("qa",1)}
+    if(a.coding==="none"){add("administrator",3);add("analyst",3);add("consultant",2);add("delivery",1)}
+    if(a.work==="people"){add("consultant",5);add("presales",4);add("analyst",1)}
+    if(a.work==="process"){add("analyst",5);add("administrator",3);add("delivery",3);add("qa",1)}
+    if(a.work==="systems"){add("developer",3);add("integration",4);add("dataai",3);add("administrator",1)}
+    if(a.work==="creative"){add("marketing",6);add("presales",2);add("dataai",1)}
+    if(a.goal==="fast"){add("administrator",5);add("analyst",3);add("qa",1)}
+    if(a.goal==="pay"){add("developer",3);add("consultant",2);add("integration",2);add("revenue",2)}
+    if(a.goal==="future"){add("dataai",6);add("developer",1);add("marketing",1)}
+    if(a.goal==="business"){add("consultant",3);add("presales",3);add("revenue",3);add("analyst",1)}
+    // Architect is intentionally never a first recommendation: it is a destination, not a first job.
+    return Object.keys(score).sort((x,y)=>score[y]-score[x])[0];
+  }
+  if(form&&result){
+    form.addEventListener("submit",e=>{
+      e.preventDefault();
+      const data=new FormData(form);
+      const answers={coding:data.get("coding"),work:data.get("work"),goal:data.get("goal")};
+      if(!answers.coding||!answers.work||!answers.goal){
+        if(error)error.textContent="Answer all 3 questions, then we will pick one path for you.";
+        return;
+      }
+      if(error)error.textContent="";
+      const track=recommend(answers);
+      result.hidden=false;
+      result.innerHTML='<p class="result-label">Your recommended path</p><h3>'+TRACKS[track].label+'</h3><p>'+reasons[track]+'</p>'+
+        '<div class="quiz-actions"><button type="button" class="quiz-open" id="quizOpen">Open my '+TRACKS[track].label+' roadmap →</button>'+
+        '<button type="button" class="quiz-retake" id="quizRetake">Retake</button></div>';
+      result.querySelector("#quizOpen").addEventListener("click",()=>selectTrack(track,true));
+      result.querySelector("#quizRetake").addEventListener("click",()=>{
+        form.reset();result.hidden=true;result.innerHTML="";
+        document.querySelector("#find-path").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      result.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  }
+
+  const links=[...document.querySelectorAll(".rm-mini-nav a[data-nav-section]")];
+  const sections=links.map(a=>document.getElementById(a.dataset.navSection)).filter(Boolean);
+  function setActive(id){links.forEach(a=>a.classList.toggle("active",a.dataset.navSection===id))}
+  let ticking=false;
+  function updateActive(){
+    ticking=false;
+    const marker=window.innerHeight*0.42;
+    let current=sections[0];
+    sections.forEach(sec=>{if(sec.getBoundingClientRect().top<=marker)current=sec});
+    if(current)setActive(current.id);
+  }
+  window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(updateActive)}},{passive:true});
+  window.addEventListener("resize",updateActive);
+  setActive("start");
 })();
