@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="Salesforce Roadmap 2026 — 12 careers from zero to hired">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css?v=wordmark4">
-<link rel="stylesheet" href="roadmap.css?v=12">
+<link rel="stylesheet" href="roadmap.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Salesforce Roadmap","url":"https://omargabo83.github.io/roadmap/","inLanguage":"en","dateModified":"2026-12-28","author":{"@type":"Person","name":"Omar Gaballah","url":"https://omargabo83.github.io/"},"about":"Salesforce career roadmap with certifications, free learning sources and salary data"}
 </script>
@@ -138,6 +138,11 @@
     <p id="progressText"></p>
   </div>
 
+  <div class="sync-box" aria-label="Sync progress across devices">
+    <span id="syncStatus" aria-live="polite">Guest mode — progress saved on this device. Sign in to sync across devices.</span>
+    <button type="button" id="syncSignIn">Sign in with Google to sync</button>
+    <button type="button" id="syncSignOut" hidden>Sign out</button>
+  </div>
   <details class="progress-backup">
     <summary>Back up or restore your progress</summary>
   <div class="progress-tools" aria-label="Back up or restore your progress">
@@ -290,6 +295,7 @@
   <p>© 2026 Omar Gaballah • Salesforce Roadmap 2026 • Last updated December 2026</p>
   <p class="footer-note">Salesforce, Sales Cloud, Service Cloud, Trailhead and Agentforce are trademarks of Salesforce, Inc. This is a personal learning reference, not affiliated with Salesforce. Salary figures are sourced estimates, not guarantees.</p>
 </footer>
-<script src="roadmap.js?v=12" defer></script>
+<script src="roadmap.js?v=13" defer></script>
+<script type="module" src="roadmap-sync.js?v=13"></script>
 </body>
 </html>

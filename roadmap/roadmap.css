@@ -330,3 +330,5 @@ th,td{padding:9px 13px;font-size:.93rem}
 }
 @media print{details.career-guide{break-inside:avoid}}
 #pathQuiz[hidden],#pathQuiz fieldset[hidden]{display:none!important}
+
+.sync-box{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0;padding:.7rem .9rem;border:1px solid var(--border,#2a3a55);border-radius:12px;font-size:.92rem}.sync-box button{cursor:pointer}

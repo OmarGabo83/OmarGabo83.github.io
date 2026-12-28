@@ -436,12 +436,29 @@ Object.keys(TRACKS).forEach(function(key){
 });
 
 
+
+// Deepened core nodes (v13): richer learn/project/checkpoint for Admin/Dev/Consultant foundations, certs, job hunt.
+const DEEPEN={
+ "adm-foundations-cert":{learn:["What Salesforce is: clouds, orgs, licenses, sandboxes vs production","Navigation, Setup, object manager, fields and page layouts","How releases work (3 per year) and where to read release notes","Exam format, question style, and how to use official practice material"],project:"In a free Developer Org, build a mini CRM: 2 custom objects, 10 fields, 2 list views, 1 report. Screenshot each step for your portfolio.",checkpoint:"Two mock exams at 80%+ and you can explain org vs sandbox vs production without notes."},
+ "adm-flow":{learn:["Record-triggered, screen, scheduled and autolaunched flows — when each fits","Elements: Get/Create/Update Records, Decision, Loop, Assignment","Fault paths, bulkification basics, and debugging with Flow debug","Flow vs validation rule vs Apex: choose the simplest tool that works"],project:"Automate lead assignment + a follow-up task + an email alert in your org; document the before/after with screenshots.",checkpoint:"You can rebuild the automation from scratch and explain every element's purpose."},
+ "adm-admin-cert":{learn:["Security model deep dive: profiles, permission sets, OWD, sharing rules, role hierarchy","Data quality: duplicate rules, validation, import wizard vs Data Loader","Reports/dashboards, automation, and user management at exam depth","Timed mock exams + reviewing every wrong answer by topic"],project:"Publish a case study of your org build: problem, data model diagram, automation, reports, lessons learned.",checkpoint:"Consistent 80%+ on timed mocks across all exam sections, weakest section identified and drilled."},
+ "dev-apex":{learn:["Apex syntax, collections, SOQL/SOSL, DML and governor limits","Bulk-safe patterns: query outside loops, collections over single records","Classes, methods, interfaces, and exception handling","Anonymous Apex and debug logs for fast feedback"],project:"Build a bulk-safe service class that updates related records for 200 test records; prove it with a test.",checkpoint:"Your code handles 200 records in one transaction without hitting limits."},
+ "dev-lwc":{learn:["Component structure: HTML, JS, CSS, metadata; lifecycle hooks","Wire service vs imperative Apex calls; caching and refresh","Parent-child communication: public properties and custom events","SLDS styling and accessibility basics"],project:"Build a record-page component showing related data with a refresh button; deploy and screenshot it.",checkpoint:"You can explain wire vs imperative and when to use each."},
+ "dev-pd-cert":{learn:["Exam blueprint: Apex, SOQL, triggers, LWC, testing, deployment","Testing: test data factories, assertions, 75% coverage with meaning","Deployment: change sets vs Salesforce CLI, source tracking","Timed mocks + weak-topic drills"],project:"Ship one complete feature end-to-end (object + Apex + LWC + tests) in a public GitHub repo with README.",checkpoint:"80%+ timed mocks and a repo a hiring manager can clone and understand."},
+ "con-discovery":{learn:["Stakeholder interviews: current process, pain points, success metrics","As-is vs to-be process mapping and gap analysis","Requirements writing: user stories with acceptance criteria","Scope, assumptions, and saying no professionally"],project:"Run a mock discovery for a fictional company; deliver a 2-page requirements doc with user stories.",checkpoint:"A stranger can read your doc and know exactly what to build and why."},
+ "con-sales":{learn:["Lead-to-opportunity process, pipeline stages, forecasting","Products, price books, quotes and approval processes","Sales engagement, activities, and pipeline hygiene metrics","Adoption: training, champions, and measuring usage"],project:"Configure a full sales process in an org with stages, validations, reports and a forecast dashboard.",checkpoint:"You can demo the process end-to-end and defend every design choice."},
+ "con-service":{learn:["Case lifecycle, entitlements, milestones and SLAs","Omni-Channel routing, queues, and knowledge base","Service Console layout for agent speed","CSAT and first-response metrics that matter"],project:"Build a support console: case assignment, SLA milestones, knowledge articles, agent dashboard.",checkpoint:"You can explain how SLA breaches are prevented, not just reported."}
+};
+Object.values(TRACKS).forEach(t=>t.nodes.forEach(n=>{const d=DEEPEN[n.id];if(d){n.learn=d.learn;n.project=d.project;n.checkpoint=d.checkpoint}}));
+
 const LS_KEY="sf-roadmap-progress-v1";
 let progress={};
 try{progress=JSON.parse(localStorage.getItem(LS_KEY)||"{}")}catch(e){progress={}}
 let currentTrack="administrator", selectedId=null, detailOpen=false, lastFocus=null;
 const $=s=>document.querySelector(s);
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}window.dispatchEvent(new CustomEvent("roadmap-progress",{detail:{...progress}}))}
+window.__roadmapApplyProgress=function(p){progress={...p};try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}renderTabs();renderProgress();renderNodes()};
+window.__roadmapProgress=function(){return {...progress}};
 function trackNodes(t){return TRACKS[t].nodes}
 function pct(t){const n=trackNodes(t);const d=n.filter(x=>progress[x.id]).length;return n.length?Math.round(d/n.length*100):0}
 const GROUPS=[["Core careers",["administrator","developer","consultant","analyst"]],["Specialist careers",["architect","marketing","revenue","dataai","integration"]],["Delivery & growth",["qa","delivery","presales"]]];
@@ -454,7 +471,7 @@ function buildTabs(){
     keys.forEach(t=>{
       const b=document.createElement("button");b.type="button";b.className="track-tab";b.dataset.track=t;b.setAttribute("role","tab");
       b.innerHTML=TRACKS[t].label+'<span class="tab-pct">0%</span>';
-      b.addEventListener("click",()=>selectTrack(t,true));row.appendChild(b);
+      b.addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("roadmap-analytics",{detail:{event:"track_opened",track:t}}));selectTrack(t,true)});row.appendChild(b);
     });
     box.appendChild(row);wrap.appendChild(box);
   });
@@ -708,7 +725,7 @@ function applyImport(obj){
     function finish(){
       const data=new FormData(form);
       const answers={coding:data.get("coding"),work:data.get("work"),goal:data.get("goal")};
-      const track=recommend(answers);
+      const track=recommend(answers);window.dispatchEvent(new CustomEvent("roadmap-analytics",{detail:{event:"quiz_completed",track}}));
       form.hidden=true;
       if(stepLabel)stepLabel.textContent="Your result";
       if(fill)fill.style.width="100%";
