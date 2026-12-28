@@ -83,6 +83,16 @@ const S = {
   salaryForceFolks:["ForceFolks Salesforce Salary Guide (Glassdoor compilation)","https://forcefolks.com/salesforce-salary-guide/"],
   salaryBen:["Salesforce Ben Salary Survey","https://www.salesforceben.com/average-salesforce-salaries-infographic/"],
   salaryMC:["Salesforce Ben Marketing Cloud Salary Guide","https://www.salesforceben.com/marketing-cloud-salary-guide/"],
+  careerTrail:["Get Job Ready trail (Trailhead, free)","https://trailhead.salesforce.com/content/learn/trails/get-job-ready"],
+  resumeModule:["Resume Writing Strategies (Trailhead)","https://trailhead.salesforce.com/content/learn/modules/resume-strategies"],
+  interviewModule:["Interview Strategies (Trailhead)","https://trailhead.salesforce.com/content/learn/modules/interview-strategies"],
+  interviewBen:["Salesforce Interview Questions (Salesforce Ben)","https://www.salesforceben.com/salesforce-interview-questions/"],
+  linkedinHelp:["Create a Good LinkedIn Profile (LinkedIn Help, official)","https://www.linkedin.com/help/linkedin/answer/a554351/how-do-i-create-a-good-linkedin-profile-?lang=en"],
+  englishFree:["LearnEnglish free materials (British Council)","https://learnenglish.britishcouncil.org/getting-started"],
+  computerBasics:["Digital Basics, free (LearnFree)","https://www.learnfree.org/series/28-day-digital-basics"],
+  partnerFinder:["Find a Consultant on AppExchange (official)","https://appexchange.salesforce.com/mktcollections/curated/salesforce-consultants"],
+  community:["Trailblazer Community (official)","https://trailhead.salesforce.com/trailblazercommunity"],
+  first90:["30-60-90 Day Plan guide (Indeed)","https://www.indeed.com/career-advice/starting-new-job/30-60-90-day-plan"],
   egyptReport:["Salesforce Companies in Egypt — research report","https://omargabo83.github.io/Salesforce-Companies-Egypt/"]
 };
 function N(id,phase,title,time,learn,why,sources,cert,project,checkpoint,tags){
@@ -367,6 +377,65 @@ TRACKS.presales={label:"Pre-Sales / SE",tagline:"Win deals with discovery, story
  N("se-senior","Phase 5 · Senior","Senior / Principal Solution Engineer","Ongoing",["Strategic account architecture","Executive presentations","Mentoring SE teams","Product feedback loops"],"Principal SEs shape deals and product direction at the largest accounts.","seRole architectOverview storytelling".split(" "),"Architect components for the deepest roles.","Lead a mock executive briefing on a multi-cloud vision.","C-levels ask for you by name.","senior principal solution engineer strategy")
 ]};
 
+/* --- Landscape expansion: every track runs Zero -> Hired -> Grow --- */
+const TRACK_META={
+ administrator:{role:"Administrator",proof:"a Sales + Service org with flows, sharing and dashboards",interview:"sharing diagnosis, Flow vs validation rules, reports, user adoption",next:"Platform App Builder, then Agentforce Specialist or a consultant cert",timeline:"4–7 months part-time to job-ready (estimate)"},
+ developer:{role:"Developer",proof:"an Apex + LWC app with tests and a GitHub repo",interview:"bulkification, governor limits, trigger design, LWC lifecycle, testing",next:"Platform Developer II or Integration Architect components",timeline:"6–10 months part-time to job-ready (estimate)"},
+ consultant:{role:"Consultant",proof:"a full Sales or Service implementation case study with discovery notes",interview:"discovery, fit-gap, data migration, adoption and stakeholder management",next:"the other cloud consultant cert, then Data 360 / Agentforce Specialist",timeline:"6–9 months part-time to job-ready (estimate)"},
+ analyst:{role:"Business Analyst",proof:"a process map, user stories and UAT plan for a real workflow",interview:"requirements elicitation, process mapping, UAT, change and adoption",next:"Platform Administrator or a consultant certification",timeline:"4–7 months part-time to job-ready (estimate)"},
+ architect:{role:"Architect",proof:"architecture decision records for a multi-cloud scenario",interview:"trade-offs across data, sharing, integration, security and scale",next:"Application + System Architect, then CTA preparation",timeline:"2–4 years of platform experience first (estimate) — not a first job"},
+ marketing:{role:"Marketing Cloud Specialist",proof:"a welcome + re-engagement journey with data model and metrics",interview:"subscriber/contact keys, journey design, deliverability, consent",next:"Engagement Consultant, then Data 360 Consultant",timeline:"5–8 months part-time to job-ready (estimate)"},
+ revenue:{role:"Revenue / CPQ Consultant",proof:"a quote-to-cash build: catalog, pricing rules, quote document, order flow",interview:"pricing logic, bundles, approvals, billing and finance reconciliation",next:"Application Architect components / revenue architecture depth",timeline:"6–9 months part-time to job-ready (estimate)"},
+ dataai:{role:"Data & AI Specialist",proof:"a grounded Agentforce agent demo with guardrails and quality tests",interview:"identity resolution, grounding, Trust Layer, agent evaluation",next:"Data 360 Consultant + Agentforce Specialist pair, then Data Architect",timeline:"5–8 months part-time to job-ready (estimate)"},
+ integration:{role:"Integration / MuleSoft Developer",proof:"an API-led integration with error handling and architecture diagram",interview:"API patterns, auth, DataWeave, failure modes and retries",next:"Platform Integration Architect",timeline:"6–10 months part-time to job-ready (estimate)"},
+ qa:{role:"QA / Tester",proof:"a regression suite and automated journeys for a demo org release",interview:"risk-based testing, sharing/permission scenarios, defect lifecycle",next:"ISTQB advanced levels and test automation depth",timeline:"4–7 months part-time to job-ready (estimate)"},
+ delivery:{role:"Project Manager",proof:"a delivery plan with RAID log, migration and adoption workstreams",interview:"scope control, stakeholder escalation, agile delivery, go-live readiness",next:"PMP/PSM depth, then program delivery leadership",timeline:"5–8 months part-time plus delivery experience (estimate)"},
+ presales:{role:"Solution Engineer",proof:"two recorded demos solving one persona problem each, with solution notes",interview:"discovery, storytelling, fit-gap, handling objections and AI trust questions",next:"Agentforce Specialist / Sales Consultant, then architect components",timeline:"5–8 months part-time to job-ready (estimate)"}
+};
+Object.keys(TRACKS).forEach(function(key){
+  const m=TRACK_META[key], t=TRACKS[key];
+  const zero=N(key+"-zero","Phase 0 · Zero","Start From Zero: Computer, English & CRM Basics","1–3 weeks",
+    ["Computer confidence: files, browser, spreadsheets, typing","English for work: reading docs, writing updates, speaking in meetings","What CRM means for a business, in plain words","Create free Trailhead and LinkedIn accounts"],
+    "Nobody is born knowing Salesforce. This phase removes the three silent blockers — computer skills, English, and business basics — before they slow you down.",
+    ["computerBasics","englishFree","platformBasics","adminTrail"],"None — this is before certifications.",
+    "Write a one-page note: what CRM is, why companies pay for it, and which "+m.role+" work sounds interesting to you.",
+    "You can use a spreadsheet, follow an English tutorial, and explain CRM to a friend.","zero beginner english computer basics start");
+  const tail=[
+   N(key+"-proof","Phase · Job Hunt — Proof","Build Proof: Portfolio Project","2–4 weeks",
+    ["Turn your best org build into a case study: problem, build, result","Screenshots and a short demo video","Publish on a portfolio page and GitHub where relevant","Write one article explaining a decision you made"],
+    "Employers hire proof, not promises. One honest, well-documented project beats a list of badges.",
+    ["careerTrail","resumeModule","egyptReport"],"Your track certification, linked and verifiable.",
+    "Publish a case study of "+m.proof+". Label personal-org work honestly — never invent a client.",
+    "A stranger can open your portfolio and understand what you built in 2 minutes.","portfolio project proof case study github"),
+   N(key+"-apply","Phase · Job Hunt — Apply","CV, LinkedIn & Where to Apply","2 weeks, then ongoing",
+    ["One-page CV: role, skills, certifications, projects with results","LinkedIn headline naming the role and clouds — no fake titles","Apply in parallel: internships and fresh roles while you keep learning","Partners hire implementers; internal companies hire owners — target both"],
+    "Waiting until you feel ready is the most expensive mistake. Internships expect foundations, and every interview teaches you the market.",
+    ["resumeModule","linkedinHelp","partnerFinder","egyptReport"],"List earned certifications only — 'in preparation' is honest, claiming is not.",
+    "Build a target list: 18 partners and 27 internal companies from the Egypt research, plus Gulf/remote postings. Apply to 5 roles this week.",
+    "CV, LinkedIn and portfolio tell one focused "+m.role+" story, and applications are flowing.","cv linkedin apply internship jobs partners"),
+   N(key+"-interview","Phase · Job Hunt — Interview","Interview Preparation","2–3 weeks",
+    ["Your 30-second story: background, proof, target role","Technical core: "+m.interview,"Explain your portfolio project end to end, including mistakes","Questions to ask them: team, org maturity, growth path"],
+    "Interviews test whether you can explain, not just click. Short, honest, evidence-backed answers win.",
+    ["careerTrail","resumeModule","egyptReport"],"Bring your Trailhead profile link — employers verify there.",
+    "Record yourself answering 10 questions in English. Re-record until each answer is under 2 minutes and clear.",
+    "You can whiteboard your specialty's core concepts without notes.","interview preparation questions english"),
+   N(key+"-first90","Phase · First Job","First 90 Days in the Role","First 3 months",
+    ["Days 1–30: learn the org, users and processes before changing anything","Days 31–60: own small tickets end to end, document everything","Days 61–90: propose one improvement with business impact","Find a mentor inside or outside the company"],
+    "The first job is where learning compounds. Reliability and documentation build your reputation faster than heroics.",
+    ["first90","community","careerTrail"],"Plan the next certification with your manager.",
+    "Keep a weekly wins log: tickets closed, users helped, lessons learned. It becomes your review and next CV.",
+    "Your manager trusts you with real work unsupervised.","first job 90 days onboarding mentor"),
+   N(key+"-grow","Phase · Grow","Grow: Next Certification & Salary","Ongoing",
+    ["Next step on this track: "+m.next,"Specialize where demand is scarce: AI, data, integration","Mentor others and publish what you learn","Renegotiate from sourced salary bands, not feelings"],
+    "Careers compound: each certification and visible project raises your ceiling in Egypt, the Gulf and remote markets.",
+    ["certOverview","salaryForceFolks","salaryBen","community"],"See the certification ladder and salary table on this page.",
+    "Set a 12-month plan: one certification, two published projects, one community talk or article series.",
+    "Your market value is visibly higher than 12 months ago — with evidence.","grow salary next certification promotion")
+  ];
+  t.nodes=[zero].concat(t.nodes,tail);
+  t.timeline=m.timeline;
+});
+
 const CAREERS=[
  {role:"Salesforce Administrator",track:"administrator",does:"Configures the org, manages users/security, builds flows and reports, keeps data clean, enables users.",first:"Platform Foundations → Platform Administrator",salary:"US $81k–$125k total pay, ~$100k median",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Administrator certifications (official)","https://trailhead.salesforce.com/credentials/administratoroverview"]},
  {role:"Salesforce Developer",track:"developer",does:"Writes Apex and LWC, builds integrations, tests and deploys custom functionality.",first:"Platform Developer (admin basics first)",salary:"US $108k–$160k total pay, ~$131k median",src:["ForceFolks / Glassdoor","https://forcefolks.com/salesforce-salary-guide/"],official:["Developer certifications (official)","https://trailheadacademy.salesforce.com/roles/developer"]},
@@ -419,7 +488,7 @@ function renderTabs(){
 }
 function difficulty(node){
   const ph=node.phase.toLowerCase();
-  if(ph.includes("phase 1")||ph.includes("phase 2"))return "Beginner";
+  if(ph.includes("phase 0")||ph.includes("phase 1")||ph.includes("phase 2"))return "Beginner";
   if(ph.includes("phase 3")||ph.includes("phase 4"))return "Intermediate";
   return "Advanced";
 }
@@ -540,3 +609,18 @@ function renderCareers(){
 $("#detailOverlay").addEventListener("click",closeDetail);
 buildTabs();renderCareers();
 selectTrack("administrator",false);
+
+/* Landscape chips + timeline table */
+(function(){
+  const chips=$("#landscapeChips");
+  if(chips){Object.keys(TRACKS).forEach(t=>{
+    const b=document.createElement("button");b.type="button";b.className="ls-chip";b.textContent=TRACKS[t].label;
+    b.addEventListener("click",()=>selectTrack(t,true));chips.appendChild(b);
+  });}
+  const tb=$("#timelineBody");
+  if(tb){Object.keys(TRACKS).forEach(t=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML="<td>"+TRACKS[t].label+"</td><td>"+(TRACKS[t].timeline||"")+"</td>";
+    tb.appendChild(tr);
+  });}
+})();

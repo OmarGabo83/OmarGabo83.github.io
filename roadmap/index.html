@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#040B1F">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css?v=wordmark4">
-<link rel="stylesheet" href="roadmap.css?v=3">
+<link rel="stylesheet" href="roadmap.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Salesforce Roadmap","url":"https://omargabo83.github.io/roadmap/","inLanguage":"en","dateModified":"2026-12-28","author":{"@type":"Person","name":"Omar Gaballah","url":"https://omargabo83.github.io/"},"about":"Salesforce career roadmap with certifications, free learning sources and salary data"}
 </script>
@@ -35,13 +35,28 @@
   <section class="rm-hero">
     <span class="kicker">The Reference Map</span>
     <h1>Salesforce <span class="grad-text">Roadmap</span></h1>
-    <p>Every Salesforce career, mapped step by step: what to learn, free sources for each step, the certification that proves it, a project to build, and the checkpoint that tells you to move on. Pick a track, tick steps off, and come back whenever you need the next move.</p>
-    <div class="rm-meta"><span>Last updated December 2026</span><span>12 career tracks</span><span>100+ sourced steps</span><span>Free sources first</span><span>Salaries with sources</span></div>
+    <p>Every Salesforce career, mapped step by step: what to learn, free sources for each step, the certification that proves it, a project to build, and the checkpoint that tells you to move on. From absolute zero to your first job in the specialty you choose — then beyond. Pick a track, tick steps off, and come back whenever you need the next move.</p>
+    <div class="rm-meta"><span>Last updated December 2026</span><span>12 career tracks</span><span>170+ sourced steps</span><span>Free sources first</span><span>Salaries with sources</span></div>
     <div class="share-row">
       <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on LinkedIn</a>
       <a href="https://x.com/intent/post?text=The%20Salesforce%20Roadmap%3A%20careers%2C%20certifications%2C%20salaries%20and%20free%20sources%20in%20one%20interactive%20map&url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on X</a>
       <button type="button" id="copyLink">Copy link</button>
     </div>
+  </section>
+
+
+  <section class="landscape" aria-label="The full landscape: zero to hired">
+    <h2 class="landscape-title">The Landscape: Zero → Hired → Grow</h2>
+    <div class="landscape-flow">
+      <div class="ls-stage"><strong>0 · Zero</strong><small>Computer, English, CRM basics</small></div><span class="ls-arrow" aria-hidden="true">→</span>
+      <div class="ls-stage"><strong>1 · Foundations</strong><small>Platform, data model, security</small></div><span class="ls-arrow" aria-hidden="true">→</span>
+      <div class="ls-stage ls-branch"><strong>2 · Choose your specialty</strong><div class="ls-chips" id="landscapeChips"></div></div><span class="ls-arrow" aria-hidden="true">→</span>
+      <div class="ls-stage"><strong>3 · Certify</strong><small>The credential employers name</small></div><span class="ls-arrow" aria-hidden="true">→</span>
+      <div class="ls-stage"><strong>4 · Build proof</strong><small>Portfolio project + case study</small></div><span class="ls-arrow" aria-hidden="true">→</span>
+      <div class="ls-stage"><strong>5 · Get hired</strong><small>CV, LinkedIn, apply, interview</small></div><span class="ls-arrow" aria-hidden="true">→</span>
+      <div class="ls-stage"><strong>6 · Grow</strong><small>First 90 days, next cert, salary</small></div>
+    </div>
+    <p class="landscape-note">Every track below runs the full journey — Phase 0 to first job and beyond. Tap a specialty to jump into its tree.</p>
   </section>
 
   <div id="trackTabs" class="track-tabs-wrap"></div>
@@ -63,6 +78,24 @@
   <section id="nodeMap" aria-label="Roadmap steps"></section>
   <div id="detailOverlay" hidden></div>
   <aside class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-label="Step details" hidden></aside>
+
+
+  <section class="rm-section" id="get-hired">
+    <span class="kicker">Get Hired</span>
+    <h2>From learning to earning</h2>
+    <p class="section-sub">The same playbook works for every specialty — each track above ends with these stages as tickable steps.</p>
+    <div class="hire-grid">
+      <article class="hire-card"><h3>1 · Proof before applications</h3><p>One honest portfolio project with screenshots and a case study (problem → build → result), a public Trailhead profile, and certifications you actually earned. Label personal-org work as personal — never invent a client.</p></article>
+      <article class="hire-card"><h3>2 · One focused story</h3><p>CV, LinkedIn and portfolio must say the same thing: the role, the clouds, the proof. No fake titles, no scattered fields. Headline formula: <em>Salesforce [Specialty] | [Clouds] | [Proof]</em>.</p></article>
+      <article class="hire-card"><h3>3 · Apply in parallel</h3><p>Do not wait to finish learning. Internships and fresh roles expect foundations, not mastery. In Egypt, <a href="https://omargabo83.github.io/Salesforce-Companies-Egypt/" target="_blank" rel="noopener">45 verified companies</a> use or implement Salesforce: 18 partners hire implementers across many clients; 27 internal companies hire owners of one org. Target both.</p></article>
+      <article class="hire-card"><h3>4 · Egypt → Gulf → Remote</h3><p>Start where you are, then widen: Egyptian partners and internal teams, Gulf demand (Saudi/UAE bands in the salary section), then remote roles. English, certifications and visible proof are the bridges — in that order.</p></article>
+      <article class="hire-card"><h3>5 · Interview like an owner</h3><p>Short answers with evidence: what you built, why, and what changed. Explain your project end to end, including a mistake and its fix. Ask about org maturity, team and growth path.</p></article>
+      <article class="hire-card"><h3>6 · First 90 days</h3><p>Learn before changing, own small tickets, document everything, keep a weekly wins log. Reliability compounds into reputation — and into your next salary negotiation.</p></article>
+    </div>
+    <h3 class="hire-sub">Honest timeline estimates (part-time study)</h3>
+    <p class="section-sub">Estimates, not promises — your pace, English level and proof decide. Architect is a destination after years of platform work, not a first job.</p>
+    <div class="table-wrap"><table><thead><tr><th>Track</th><th>Zero → job-ready (estimate)</th></tr></thead><tbody id="timelineBody"></tbody></table></div>
+  </section>
 
   <section class="rm-section" id="careers">
     <span class="kicker">Different Careers</span>
@@ -158,6 +191,6 @@
   <p>© 2026 Omar Gaballah • Cairo, Egypt • Last updated December 2026</p>
   <p class="footer-note">Salesforce, Sales Cloud, Service Cloud, Trailhead and Agentforce are trademarks of Salesforce, Inc. This is a personal learning reference, not affiliated with Salesforce. Salary figures are sourced estimates, not guarantees.</p>
 </footer>
-<script src="roadmap.js?v=3" defer></script>
+<script src="roadmap.js?v=4" defer></script>
 </body>
 </html>
