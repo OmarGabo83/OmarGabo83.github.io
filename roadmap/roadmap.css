@@ -254,3 +254,79 @@ td a{color:var(--accent);font-weight:700}
 }
 @media print{.rm-mini-nav,.path-quiz,.start-choices,.progress-backup{display:none!important}}
 
+
+/* --- v12: compact wizard quiz, guide salaries, shorter page --- */
+.roadmap-main{padding-bottom:44px}
+.rm-hero{margin-bottom:18px}
+.rm-hero h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+.start-choices{margin:20px auto 10px;gap:10px}
+.start-choice{padding:14px 16px;border-radius:16px}
+.rm-mini-nav{margin-bottom:22px;padding:6px}
+.path-quiz{max-width:720px;margin-bottom:34px;padding:20px clamp(16px,3vw,28px);border-radius:20px}
+.quiz-head{margin-bottom:14px}
+.quiz-head h2{font-size:clamp(1.5rem,3vw,2rem)}
+.quiz-head p{margin-top:6px;font-size:.98rem}
+.quiz-progress{height:8px;border-radius:999px;background:rgba(94,156,255,.16);overflow:hidden;margin-bottom:8px}
+#quizProgressFill{height:100%;width:33.33%;border-radius:inherit;background:linear-gradient(90deg,var(--blue2),var(--blue),#7DD3FC);transition:width .35s ease}
+.quiz-step-label{color:var(--accent);font-weight:900;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-bottom:12px}
+#pathQuiz{display:block}
+#pathQuiz fieldset{border:0;padding:0;background:transparent}
+#pathQuiz legend{font-size:1.15rem;font-weight:900;text-align:center;width:100%;margin-bottom:6px}
+#pathQuiz label{margin-top:9px;padding:12px 14px}
+.quiz-back{margin-top:14px;border:1.5px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;cursor:pointer}
+.quiz-back:hover{color:#fff;border-color:var(--accent)}
+.quiz-result{margin-top:6px;padding:18px}
+.tree-intro{margin-bottom:16px}
+.tree-intro h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.step-indicator{margin-top:14px}
+.track-tabs-wrap{padding:12px 14px 4px}
+.tab-group{margin-bottom:8px}
+.track-tab{padding:7px 13px;font-size:.88rem}
+#trackTagline{margin-bottom:12px}
+.next-step{margin-bottom:14px;padding:10px 16px}
+.search-box input{min-height:42px}
+.progress-wrap{margin:10px 0 16px}
+.progress-backup{margin-bottom:10px;padding:9px 14px}
+.phase-index{padding-bottom:8px;margin-bottom:4px}
+.tree-phase{margin:20px 0 12px}
+.tree-phase h3{padding:7px 20px;font-size:.88rem}
+.tree-row{margin-bottom:10px}
+.tree-card{padding:7px 10px 7px 12px;border-radius:14px}
+.node-main strong{font-size:.97rem}
+.node-main small{font-size:.84rem;line-height:1.35}
+.rm-section{margin-top:46px}
+.rm-section>h2{font-size:clamp(1.55rem,3.4vw,2.2rem)}
+.rm-section>.section-sub{margin:7px 0 16px}
+.guide-grid{display:block;max-width:880px;margin:0 auto}
+details.career-guide{padding:0;margin-bottom:8px;border-radius:16px;overflow:hidden}
+details.career-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;cursor:pointer;padding:13px 18px;list-style:none}
+details.career-guide summary::-webkit-details-marker{display:none}
+details.career-guide summary::after{content:"+";color:var(--accent);font-weight:900;font-size:1.15rem}
+details.career-guide[open] summary::after{content:"–"}
+details.career-guide summary h3{margin:0;font-size:1.02rem}
+.guide-salary{color:#86EFAC;font-weight:900;font-size:.92rem;white-space:nowrap}
+.guide-salary small{color:var(--muted);font-weight:700}
+.guide-body{padding:0 18px 16px}
+.guide-body p{color:var(--muted);font-size:.94rem}
+.guide-steps{margin:8px 0 4px 18px;gap:3px}
+.guide-salary-line{margin-top:10px}
+.ladder-step{padding-bottom:15px;gap:13px}
+.ladder-step::before{left:17px;top:40px}
+.ladder-num{width:36px;height:36px;font-size:.9rem}
+.ladder-step h3{font-size:1.02rem}
+th,td{padding:9px 13px;font-size:.93rem}
+.table-wrap{border-radius:16px}
+.faq details{padding:12px 17px;margin-bottom:8px;border-radius:14px}
+.faq summary{font-size:1rem}
+.faq p{margin-top:7px}
+.about-grid p{margin-bottom:9px}
+.share-row-lower{margin-top:40px}
+.sources-list li{margin:4px 0}
+@media(max-width:640px){
+  .guide-salary{white-space:normal}
+  details.career-guide summary{padding:12px 14px}
+  .guide-body{padding:0 14px 14px}
+  .rm-section{margin-top:38px}
+}
+@media print{details.career-guide{break-inside:avoid}}
+#pathQuiz[hidden],#pathQuiz fieldset[hidden]{display:none!important}

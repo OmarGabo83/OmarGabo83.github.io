@@ -655,14 +655,13 @@ function applyImport(obj){
   var map={"salesforce-administrator-roadmap":"administrator","salesforce-developer-roadmap":"developer","salesforce-consultant-roadmap":"consultant","salesforce-business-analyst-roadmap":"analyst","salesforce-architect-roadmap":"architect","salesforce-marketing-cloud-roadmap":"marketing","salesforce-revenue-cpq-roadmap":"revenue","salesforce-data-ai-roadmap":"dataai","salesforce-integration-roadmap":"integration","salesforce-qa-tester-roadmap":"qa","salesforce-project-manager-roadmap":"delivery","salesforce-pre-sales-roadmap":"presales"};
   function go(track){ if(TRACKS[track] && typeof selectTrack==="function"){ selectTrack(track); var el=document.querySelector("#tree")||document.querySelector("#trackTabs"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); } }
   document.querySelectorAll("[data-open-track]").forEach(function(a){ a.addEventListener("click",function(ev){ ev.preventDefault(); go(a.getAttribute("data-open-track")); history.replaceState(null,"","#"+a.getAttribute("data-anchor")); }); });
-  var h=(location.hash||"").slice(1); if(map[h]){ setTimeout(function(){ go(map[h]); },50); }
+  var h=(location.hash||"").slice(1); var gd=document.getElementById(h); if(gd&&gd.tagName==="DETAILS")gd.open=true; if(map[h]){ setTimeout(function(){ go(map[h]); },50); }
 })();
 
 /* --- v9: find-your-path quiz + sticky mini-nav current section --- */
 (function(){
   const form=document.querySelector("#pathQuiz");
   const result=document.querySelector("#quizResult");
-  const error=document.querySelector("#quizError");
   const reasons={
     administrator:"The clearest first job path: configure Salesforce, automate with Flow, and build reports — no code required to start.",
     developer:"You want to build. This path turns foundations into Apex, Lightning Web Components, testing and integrations.",
@@ -694,27 +693,41 @@ function applyImport(obj){
     return Object.keys(score).sort((x,y)=>score[y]-score[x])[0];
   }
   if(form&&result){
-    form.addEventListener("submit",e=>{
-      e.preventDefault();
+    const steps=[...form.querySelectorAll("fieldset[data-step]")];
+    const stepLabel=document.querySelector("#quizStepLabel");
+    const fill=document.querySelector("#quizProgressFill");
+    const back=document.querySelector("#quizBack");
+    let cur=0;
+    function show(i){
+      cur=i;
+      steps.forEach((f,j)=>f.hidden=j!==i);
+      if(stepLabel)stepLabel.textContent="Question "+(i+1)+" of 3";
+      if(fill)fill.style.width=((i+1)/3*100)+"%";
+      if(back)back.hidden=i===0;
+    }
+    function finish(){
       const data=new FormData(form);
       const answers={coding:data.get("coding"),work:data.get("work"),goal:data.get("goal")};
-      if(!answers.coding||!answers.work||!answers.goal){
-        if(error)error.textContent="Answer all 3 questions, then we will pick one path for you.";
-        return;
-      }
-      if(error)error.textContent="";
       const track=recommend(answers);
+      form.hidden=true;
+      if(stepLabel)stepLabel.textContent="Your result";
+      if(fill)fill.style.width="100%";
       result.hidden=false;
       result.innerHTML='<p class="result-label">Your recommended path</p><h3>'+TRACKS[track].label+'</h3><p>'+reasons[track]+'</p>'+
-        '<div class="quiz-actions"><button type="button" class="quiz-open" id="quizOpen">Open my '+TRACKS[track].label+' roadmap →</button>'+
+        '<div class="quiz-actions"><button type="button" class="quiz-open" id="quizOpen">Open my '+TRACKS[track].label+' roadmap \u2192</button>'+
         '<button type="button" class="quiz-retake" id="quizRetake">Retake</button></div>';
       result.querySelector("#quizOpen").addEventListener("click",()=>selectTrack(track,true));
       result.querySelector("#quizRetake").addEventListener("click",()=>{
-        form.reset();result.hidden=true;result.innerHTML="";
-        document.querySelector("#find-path").scrollIntoView({behavior:"smooth",block:"start"});
+        form.reset();result.hidden=true;result.innerHTML="";form.hidden=false;show(0);
       });
-      result.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    form.addEventListener("click",e=>{
+      if(e.target.type!=="radio")return;
+      setTimeout(()=>{ if(cur<2)show(cur+1); else finish(); },220);
     });
+    form.addEventListener("submit",e=>e.preventDefault());
+    if(back)back.addEventListener("click",()=>{if(cur>0)show(cur-1)});
+    show(0);
   }
 
   const links=[...document.querySelectorAll(".rm-mini-nav a[data-nav-section]")];
