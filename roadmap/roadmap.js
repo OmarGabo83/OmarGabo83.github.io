@@ -456,9 +456,7 @@ let progress={};
 try{progress=JSON.parse(localStorage.getItem(LS_KEY)||"{}")}catch(e){progress={}}
 let currentTrack="administrator", selectedId=null, detailOpen=false, lastFocus=null;
 const $=s=>document.querySelector(s);
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}window.dispatchEvent(new CustomEvent("roadmap-progress",{detail:{...progress}}))}
-window.__roadmapApplyProgress=function(p){progress={...p};try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}renderTabs();renderProgress();renderNodes()};
-window.__roadmapProgress=function(){return {...progress}};
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}}
 function trackNodes(t){return TRACKS[t].nodes}
 function pct(t){const n=trackNodes(t);const d=n.filter(x=>progress[x.id]).length;return n.length?Math.round(d/n.length*100):0}
 const GROUPS=[["Core careers",["administrator","developer","consultant","analyst"]],["Specialist careers",["architect","marketing","revenue","dataai","integration"]],["Delivery & growth",["qa","delivery","presales"]]];
@@ -471,7 +469,7 @@ function buildTabs(){
     keys.forEach(t=>{
       const b=document.createElement("button");b.type="button";b.className="track-tab";b.dataset.track=t;b.setAttribute("role","tab");
       b.innerHTML=TRACKS[t].label+'<span class="tab-pct">0%</span>';
-      b.addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("roadmap-analytics",{detail:{event:"track_opened",track:t}}));selectTrack(t,true)});row.appendChild(b);
+      b.addEventListener("click",()=>selectTrack(t,true));row.appendChild(b);
     });
     box.appendChild(row);wrap.appendChild(box);
   });
@@ -725,7 +723,7 @@ function applyImport(obj){
     function finish(){
       const data=new FormData(form);
       const answers={coding:data.get("coding"),work:data.get("work"),goal:data.get("goal")};
-      const track=recommend(answers);window.dispatchEvent(new CustomEvent("roadmap-analytics",{detail:{event:"quiz_completed",track}}));
+      const track=recommend(answers);
       form.hidden=true;
       if(stepLabel)stepLabel.textContent="Your result";
       if(fill)fill.style.width="100%";
