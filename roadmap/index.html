@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salesforce Roadmap — Careers, Certifications, Salaries & Free Sources | Omar Gaballah</title>
-<meta name="description" content="An interactive Salesforce roadmap: Administrator, Developer, Consultant and Business Analyst tracks with free Trailhead sources, certification milestones, projects, checkpoints, careers and sourced salary data.">
+<meta name="description" content="An interactive Salesforce roadmap: 12 career tracks: Administrator, Developer, Consultant, Business Analyst, Architect, Marketing Cloud, Revenue/CPQ, Data & AI, Integration, QA, Project Manager and Pre-Sales with free Trailhead sources, certification milestones, projects, checkpoints, careers and sourced salary data.">
 <link rel="canonical" href="https://omargabo83.github.io/roadmap/">
 <meta property="og:title" content="Salesforce Roadmap — Careers, Certifications, Salaries & Free Sources">
-<meta property="og:description" content="The reference map for learning Salesforce: four career tracks, step-by-step nodes, free sources, certifications and honest salary data.">
+<meta property="og:description" content="The reference map for learning Salesforce: twelve career tracks, step-by-step nodes, free sources, certifications and honest salary data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omargabo83.github.io/roadmap/">
 <meta property="og:image" content="https://omargabo83.github.io/assets/og-image.png">
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#040B1F">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css?v=wordmark4">
-<link rel="stylesheet" href="roadmap.css">
+<link rel="stylesheet" href="roadmap.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Salesforce Roadmap","url":"https://omargabo83.github.io/roadmap/","inLanguage":"en","dateModified":"2026-12-28","author":{"@type":"Person","name":"Omar Gaballah","url":"https://omargabo83.github.io/"},"about":"Salesforce career roadmap with certifications, free learning sources and salary data"}
 </script>
@@ -36,7 +36,7 @@
     <span class="kicker">The Reference Map</span>
     <h1>Salesforce <span class="grad-text">Roadmap</span></h1>
     <p>Every Salesforce career, mapped step by step: what to learn, free sources for each step, the certification that proves it, a project to build, and the checkpoint that tells you to move on. Pick a track, tick steps off, and come back whenever you need the next move.</p>
-    <div class="rm-meta"><span>Last updated December 2026</span><span>4 career tracks</span><span>Free sources first</span><span>Salaries with sources</span></div>
+    <div class="rm-meta"><span>Last updated December 2026</span><span>12 career tracks</span><span>100+ sourced steps</span><span>Free sources first</span><span>Salaries with sources</span></div>
     <div class="share-row">
       <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on LinkedIn</a>
       <a href="https://x.com/intent/post?text=The%20Salesforce%20Roadmap%3A%20careers%2C%20certifications%2C%20salaries%20and%20free%20sources%20in%20one%20interactive%20map&url=https%3A%2F%2Fomargabo83.github.io%2Froadmap%2F" target="_blank" rel="noopener">Share on X</a>
@@ -44,13 +44,9 @@
     </div>
   </section>
 
-  <div class="track-tabs" role="tablist" aria-label="Career tracks">
-    <button type="button" class="track-tab active" role="tab" aria-selected="true" data-track="administrator">Administrator<span class="tab-pct">0%</span></button>
-    <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="developer">Developer<span class="tab-pct">0%</span></button>
-    <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="consultant">Consultant<span class="tab-pct">0%</span></button>
-    <button type="button" class="track-tab" role="tab" aria-selected="false" data-track="analyst">Business Analyst<span class="tab-pct">0%</span></button>
-  </div>
+  <div id="trackTabs" class="track-tabs-wrap"></div>
   <p id="trackTagline"></p>
+  <div id="nextStep" class="next-step" aria-live="polite"></div>
 
   <div class="rm-toolbar">
     <div class="search-box">
@@ -71,15 +67,9 @@
 
   <section class="rm-section" id="careers">
     <span class="kicker">Different Careers</span>
-    <h2>Five ways to make a living with Salesforce</h2>
+    <h2>Twelve ways to make a living with Salesforce</h2>
     <p class="section-sub">Same platform, very different days. US salary bands below are Glassdoor total-pay figures compiled by ForceFolks (checked October 2026) — see the salary section for Gulf data and honest notes on Egypt.</p>
-    <div class="career-grid">
-      <article class="career-card"><h3>Salesforce Administrator</h3><p>Configures the org, manages users and security, builds flows and reports, keeps data clean, enables users.</p><p class="cc-label">First certification</p><p>Platform Foundations → Platform Administrator</p><p class="cc-label">US salary</p><p class="cc-salary">$81k–$125k total pay, ~$100k median</p></article>
-      <article class="career-card"><h3>Salesforce Developer</h3><p>Writes Apex and Lightning Web Components, builds integrations, tests and deploys custom functionality.</p><p class="cc-label">First certification</p><p>Platform Developer (admin basics first)</p><p class="cc-label">US salary</p><p class="cc-salary">$108k–$160k total pay, ~$131k median</p></article>
-      <article class="career-card"><h3>Salesforce Consultant</h3><p>Runs discovery, designs Sales and Service solutions, and configures implementations for clients.</p><p class="cc-label">First certification</p><p>Platform Administrator → Agentforce Sales/Service Consultant</p><p class="cc-label">US salary</p><p class="cc-salary">$95k–$152k total pay, ~$120k median</p></article>
-      <article class="career-card"><h3>Salesforce Business Analyst</h3><p>Maps processes, writes requirements and user stories, runs UAT, and drives user adoption.</p><p class="cc-label">First certification</p><p>Business Analyst (Platform Administrator helps)</p><p class="cc-label">US salary</p><p class="cc-salary">$93k–$143k total pay, ~$115k median</p></article>
-      <article class="career-card"><h3>Salesforce Architect</h3><p>Designs multi-cloud, integration, data and security architecture for enterprises.</p><p class="cc-label">First certification</p><p>App Builder + Platform Developer → domain architect certs</p><p class="cc-label">US salary</p><p class="cc-salary">Senior bands well above consultant medians — see sources</p></article>
-    </div>
+    <div class="career-grid" id="careerGrid"></div>
   </section>
 
   <section class="rm-section" id="certifications">
@@ -87,12 +77,12 @@
     <h2>The certification ladder</h2>
     <p class="section-sub">Names below are the current ones (December 2026). Salesforce renamed “Administrator” to <strong>Platform Administrator</strong>, “Associate” to <strong>Platform Foundations</strong>, and the Sales/Service Cloud Consultant exams to <strong>Agentforce Sales/Service Consultant</strong>. Always confirm on the official exam page before booking.</p>
     <div class="ladder">
-      <div class="ladder-step"><span class="ladder-num">1</span><div><h3>Platform Foundations — USD 75</h3><p>The on-ramp: 40 questions, 70 minutes, free retakes, no prerequisite. For your first months on the platform.</p></div></div>
-      <div class="ladder-step"><span class="ladder-num">2</span><div><h3>Platform Administrator — USD 200</h3><p>The credential employers name in job posts, and the prerequisite for consultant certifications. 60 questions, 105 minutes.</p></div></div>
-      <div class="ladder-step"><span class="ladder-num">3</span><div><h3>Specialize: App Builder · Platform Developer · Business Analyst</h3><p>Pick by track: declarative building, code, or analysis. Each deepens one career direction.</p></div></div>
-      <div class="ladder-step"><span class="ladder-num">4</span><div><h3>Consultant: Agentforce Sales / Service Consultant · Data 360 Consultant</h3><p>Client-facing implementation credentials. Sales and Service Consultant exams require Platform Administrator first.</p></div></div>
-      <div class="ladder-step"><span class="ladder-num">5</span><div><h3>Senior: Platform Administrator II · Platform Developer II · Agentforce Specialist</h3><p>Advanced depth in your track, plus the AI layer Salesforce is building its future on.</p></div></div>
-      <div class="ladder-step"><span class="ladder-num">6</span><div><h3>Architect: Application / System Architect → Certified Technical Architect</h3><p>Application and System Architect are granted when their component certifications are complete. CTA adds a live review board — the top of the pyramid.</p></div></div>
+      <div class="ladder-step"><span class="ladder-num">1</span><div><h3><a href="https://trailheadacademy.salesforce.com/certificate/exam-platform-foundations---Plat-101" target="_blank" rel="noopener">Platform Foundations — USD 75 ↗</a></h3><p>The on-ramp: 40 questions, 70 minutes, free retakes, no prerequisite. For your first months on the platform.</p></div></div>
+      <div class="ladder-step"><span class="ladder-num">2</span><div><h3><a href="https://trailheadacademy.salesforce.com/certificate/exam-platform-admin---Plat-Admn-201" target="_blank" rel="noopener">Platform Administrator — USD 200 ↗</a></h3><p>The credential employers name in job posts, and the prerequisite for consultant certifications. 60 questions, 105 minutes.</p></div></div>
+      <div class="ladder-step"><span class="ladder-num">3</span><div><h3><a href="https://trailheadacademy.salesforce.com/certificate/exam-app-builder---Plat-Admn-202" target="_blank" rel="noopener">Specialize: App Builder · Platform Developer · Business Analyst ↗</a></h3><p>Pick by track: declarative building, code, or analysis. Each deepens one career direction.</p></div></div>
+      <div class="ladder-step"><span class="ladder-num">4</span><div><h3><a href="https://trailheadacademy.salesforce.com/certificate/exam-sales-consultant---Sales-Con-201" target="_blank" rel="noopener">Consultant: Agentforce Sales / Service Consultant · Data 360 Consultant ↗</a></h3><p>Client-facing implementation credentials. Sales and Service Consultant exams require Platform Administrator first.</p></div></div>
+      <div class="ladder-step"><span class="ladder-num">5</span><div><h3><a href="https://trailheadacademy.salesforce.com/certificate/exam-agentforce-specialist---AI-201" target="_blank" rel="noopener">Senior: Platform Administrator II · Platform Developer II · Agentforce Specialist ↗</a></h3><p>Advanced depth in your track, plus the AI layer Salesforce is building its future on.</p></div></div>
+      <div class="ladder-step"><span class="ladder-num">6</span><div><h3><a href="https://trailhead.salesforce.com/credentials/architectoverview" target="_blank" rel="noopener">Architect: Application / System Architect → Certified Technical Architect ↗</a></h3><p>Application and System Architect are granted when their component certifications are complete. CTA adds a live review board — the top of the pyramid.</p></div></div>
     </div>
   </section>
 
@@ -109,6 +99,14 @@
         <tr><td>Business Analyst</td><td>$93k–$143k total pay · ~$115k median · $85k / $99k / $107.5k by level</td><td><a href="https://forcefolks.com/salesforce-salary-guide/" target="_blank" rel="noopener">ForceFolks / Glassdoor</a> · <a href="https://www.salesforceben.com/average-salesforce-salaries-infographic/" target="_blank" rel="noopener">Salesforce Ben survey</a></td></tr>
         <tr><td>Developer / Architect — Saudi Arabia</td><td>Median SAR 16k/month modelled benchmark; entry ~SAR 11k, senior ~SAR 26k, lead ~SAR 41k</td><td><a href="https://www.paymetriclabs.com/sa/salaries/salesforce-developer-architect" target="_blank" rel="noopener">PayMetric Labs (modelled)</a></td></tr>
         <tr><td>CRM Architect — UAE</td><td>Median AED 32k/month modelled benchmark; typical range AED 28k–36k</td><td><a href="https://www.paymetriclabs.com/ae/salaries/salesforce-crm-architect" target="_blank" rel="noopener">PayMetric Labs (modelled)</a></td></tr>
+      <tr><td>Architect / Technical Architect</td><td>$121k–$181k total pay · ~$147k median; Technical Architect $139k–$214k · ~$172k</td><td><a href="https://forcefolks.com/salesforce-salary-guide/" target="_blank" rel="noopener">ForceFolks / Glassdoor</a></td></tr>
+        <tr><td>Marketing Cloud Consultant / Admin</td><td>Senior consultant median $134k; admin intermediate $95k, senior $117k (survey medians)</td><td><a href="https://www.salesforceben.com/marketing-cloud-salary-guide/" target="_blank" rel="noopener">Salesforce Ben survey</a></td></tr>
+        <tr><td>Revenue / CPQ Consultant</td><td>No reliable public benchmark found; secondary citations ~$127k–$139k (small samples) — caution</td><td><a href="https://usa.brainstation-23.com/top-salesforce-cpq-development-companies-in-usa/" target="_blank" rel="noopener">Secondary citation summary</a></td></tr>
+        <tr><td>Data &amp; AI (Data 360 / Agentforce)</td><td>No reliable public benchmark yet; postings range widely (e.g. $92k–$203k listings)</td><td><a href="https://www.salesforceben.com/will-ai-skills-land-you-a-better-salesforce-salary-in-2026/" target="_blank" rel="noopener">Salesforce Ben AI salary analysis</a></td></tr>
+        <tr><td>Integration / MuleSoft Developer</td><td>Average $122k · typical $104k–$145k (630 salaries)</td><td><a href="https://www.glassdoor.com.hk/Salaries/us-mulesoft-developer-salary-SRCH_IL.0,2_IN1_KO3,21.htm" target="_blank" rel="noopener">Glassdoor</a></td></tr>
+        <tr><td>QA Engineer (general)</td><td>Average $118k · typical $92k–$154k (11,940 salaries; not Salesforce-only)</td><td><a href="https://www.glassdoor.com/Salaries/qa-engineer-salary-SRCH_KO0,11.htm" target="_blank" rel="noopener">Glassdoor</a></td></tr>
+        <tr><td>Salesforce Project Manager</td><td>Average $110k · range $70k–$174k (341 postings)</td><td><a href="https://www.indeed.com/career/salesforce-project-manager/salaries" target="_blank" rel="noopener">Indeed</a></td></tr>
+        <tr><td>Solution Engineer (general)</td><td>Average $123k · majority range $102k–$141k</td><td><a href="https://www.ziprecruiter.com/Salaries/Solution-Engineer-Salary" target="_blank" rel="noopener">ZipRecruiter</a></td></tr>
       </tbody>
     </table></div>
     <p class="salary-note"><strong>About Egypt, honestly:</strong> I could not find a reliable, transparent Egypt-specific Salesforce salary benchmark — public estimates conflict wildly and most are modelled, not surveyed. One real data point: a Cairo Salesforce Administrator listing (1–2 years experience) advertised EGP 9,000–16,000/month (<a href="https://candidates.wazifame.com/jobs/6a364f8939b92510f3bc1a11" target="_blank" rel="noopener">WazifaME listing</a>). Treat single listings as anecdotes, negotiate from the Gulf/global bands above when applying to remote or Gulf roles, and verify every offer against live postings.</p>
@@ -161,6 +159,6 @@
   <p>© 2026 Omar Gaballah • Cairo, Egypt • Last updated December 2026</p>
   <p class="footer-note">Salesforce, Sales Cloud, Service Cloud, Trailhead and Agentforce are trademarks of Salesforce, Inc. This is a personal learning reference, not affiliated with Salesforce. Salary figures are sourced estimates, not guarantees.</p>
 </footer>
-<script src="roadmap.js" defer></script>
+<script src="roadmap.js?v=2" defer></script>
 </body>
 </html>
