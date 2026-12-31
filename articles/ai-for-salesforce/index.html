@@ -72,6 +72,16 @@ details p{margin:10px 0 0}
 .model-claude{background:linear-gradient(90deg,#D97757,#F59E0B)!important}
 .model-gemini{background:linear-gradient(90deg,#4285F4,#A855F7)!important}
 @media (prefers-reduced-motion:reduce){.hero-figure img{animation:none}}@media (prefers-reduced-motion:reduce){.ring,.core,.node,.chip-row span,.vs-robot,.vs-cloud,.vs-badge,.vs-spark,.vs-merge{animation:none}.bar-fill{transition:none}}
+
+.toc{border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin:26px 0;background:rgba(6,24,56,.5)}
+.toc strong{display:block;margin-bottom:10px;color:#fff}.toc ol{margin:0;padding-left:20px}.toc li{margin:6px 0}
+.pull-quote{font-size:1.45rem;line-height:1.45;font-weight:800;color:#fff;border-left:4px solid #00A1E0;padding:8px 0 8px 22px;margin:34px 0}
+.infographic-figure{margin:30px 0;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:rgba(6,24,56,.65)}
+.infographic-figure img{display:block;width:100%;height:auto}
+.infographic-figure figcaption{padding:16px 20px;font-size:.92rem;color:var(--muted)}
+.infographic-figure figcaption strong{color:#fff;display:block;font-size:1.05rem;margin-bottom:6px}
+.trust-box{border:1px solid rgba(125,211,252,.45);border-radius:18px;padding:22px;margin:30px 0;background:linear-gradient(160deg,rgba(19,48,102,.65),rgba(7,22,52,.85))}
+.trust-box h2{margin-top:0}.sources-list li{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -93,7 +103,17 @@ details p{margin:10px 0 0}
     <p class="article-lead"><strong>AI vs Salesforce.</strong> It is the question quietly worrying everyone learning or working in the ecosystem: if AI can write the emails, answer the customers, and update the CRM by itself — what is left for Salesforce, and what is left for us?</p>
     <p class="article-lead">Here is the short answer: <strong>AI did not replace Salesforce. Salesforce absorbed AI and turned it into its own weapon.</strong> In this article I show you the fear, how Salesforce fought back with Einstein, Agentforce, Data 360, and its Trust Layer, what the statistics honestly say, the real risks — and why Salesforce skills are becoming <em>more</em> valuable, not obsolete. Every number below is sourced, and vendor surveys are labelled as vendor surveys.</p>
 
-    <figure class="hero-figure">
+    <nav class="toc" aria-label="Table of contents"><strong>In this article</strong><ol>
+<li><a href="#what-ai-is">What AI in Salesforce actually is</a></li>
+<li><a href="#fought-back">How Salesforce fought back</a></li>
+<li><a href="#models">OpenAI vs Claude vs Gemini</a></li>
+<li><a href="#statistics">The statistics dashboard</a></li>
+<li><a href="#opportunities">Opportunities by cloud</a></li>
+<li><a href="#risks">The risks, honestly</a></li>
+<li><a href="#adopt-safely">How to adopt AI safely</a></li>
+<li><a href="#careers">Careers and learning Salesforce</a></li>
+<li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<figure class="hero-figure">
       <img src="hero.webp" alt="AI versus Salesforce: a dramatic cinematic confrontation between artificial intelligence and the Salesforce cloud" width="1200" height="675" fetchpriority="high">
       <figcaption><strong>The fight that ended in a merger.</strong> AI came for the CRM. Salesforce answered by putting AI inside every cloud — Einstein predicts, Agentforce acts, Data 360 unifies, and the Trust Layer guards it all. <span class="chip-row" style="display:inline-flex;margin-top:8px"><span>Einstein</span><span>Agentforce</span><span>Data 360</span><span>Trust Layer</span><span>Flow</span></span></figcaption>
     </figure>
@@ -106,7 +126,7 @@ details p{margin:10px 0 0}
     </div>
     <p class="src">Sources: Salesforce State of Sales, 7th edition (vendor survey); IBM State of Salesforce 2025–2026; Validity State of CRM Data Management 2025 (vendor survey). Full citations at the end.</p>
 
-    <h2>What AI in Salesforce actually is</h2>
+    <h2 id="what-ai-is">What AI in Salesforce actually is</h2>
     <p>“AI in Salesforce” is not one product. It is four layers working together, and confusing them is how projects go wrong:</p>
     <div class="opp-grid">
       <div class="mini-card"><span class="icon">🔮</span><h3>Einstein — predict &amp; generate</h3><p>The predictive and generative layer: lead and opportunity scoring, forecasting insights, email and summary drafting, and recommendations inside the records your team already uses.</p></div>
@@ -116,7 +136,7 @@ details p{margin:10px 0 0}
     </div>
     <div class="callout"><p><strong>The honest mental model:</strong> Data 360 feeds, Einstein thinks, Agentforce acts, Flow enforces. If the data layer is weak, everything above it inherits the weakness.</p></div>
 
-    <h2>How Salesforce fought back</h2>
+    <h2 id="fought-back">How Salesforce fought back</h2>
     <p>The fear was rational. A general-purpose AI assistant can draft outreach, summarize accounts, and answer customer questions without ever opening Salesforce. If the CRM were only a database with screens, AI really could hollow it out. Salesforce's answer was not to fight AI — it was to make AI run <em>on</em> Salesforce data, inside Salesforce permissions, under Salesforce guardrails:</p>
     <div class="opp-grid">
       <div class="mini-card"><span class="icon">🔮</span><h3>Einstein — AI inside the record</h3><p>Instead of sending users to a separate chatbot, Salesforce embedded prediction and generation into the records teams already work in: scoring, forecasting, drafting, and summarizing in context.</p></div>
@@ -127,7 +147,8 @@ details p{margin:10px 0 0}
     <div class="callout"><p><strong>The result:</strong> the question flipped. It is no longer “AI or Salesforce?” — it is “how much of our AI runs on Salesforce?” The platform that owns the customer data, the permissions, and the workflow became the natural home for the agents.</p></div>
 
 
-    <h2>The models behind the curtain: OpenAI vs Claude vs Gemini</h2>
+    <blockquote class="pull-quote">Salesforce does not need to win the model war. It rents the models — and owns the data, workflow, permissions, and trust they run on.</blockquote>
+<h2 id="models">The models behind the curtain: OpenAI vs Claude vs Gemini</h2>
     <p>Here is the part most people miss: Salesforce does not need to win the model war, because it does not fight it. With <strong>Bring Your Own LLM (BYOLLM)</strong>, Prompt Builder lets organizations choose the model behind their prompts and agents — <strong>GPT models from OpenAI (via Azure OpenAI), Claude from Anthropic, or Gemini from Google</strong> — while the <strong>Trust Layer</strong> applies data masking, access controls, and <strong>zero data retention</strong> so customer data is not stored or used to train those external models, per Salesforce's own help documentation.</p>
     <p>That matters because the enterprise model market is moving fast, and no single winner is guaranteed:</p>
 
@@ -159,10 +180,14 @@ details p{margin:10px 0 0}
 
     <div class="callout"><p><strong>The moat is not the model.</strong> Models get cheaper, faster, and interchangeable — 43.6% of organizations already switch between them. What does not get swapped out so easily is the customer data, the workflow, the permissions, and the trust layer around them. Salesforce rents all the models and owns the ground they stand on. That is why AI strengthens Salesforce instead of replacing it.</p></div>
 
-    <h2>The statistics dashboard</h2>
+    <h2 id="statistics">The statistics dashboard</h2>
     <p>Adoption is high. Returns are not. Both things are true at the same time, and the distance between them is the whole story.</p>
 
-    <div class="dash">
+    <figure class="infographic-figure">
+<img src="infographic.png" alt="Infographic: Will AI replace Salesforce? Key statistics on AI adoption, ROI, CRM data quality, and enterprise LLM spend share for Anthropic, OpenAI, and Google" loading="lazy">
+<figcaption><strong>The numbers in one picture</strong>Adoption is already mainstream, ROI is not, and data quality is the bottleneck. Enterprise LLM spend is split across Anthropic, OpenAI, and Google — which is exactly why Salesforce's model-agnostic strategy matters. Sources: Salesforce State of Sales 2025 [1], IBM State of Salesforce 2025–2026 [2], Validity 2025 [3], Menlo Ventures via reports [6].</figcaption>
+</figure>
+<div class="dash">
       <h3>Adoption — Salesforce State of Sales, 7th edition</h3>
       <p class="src">Vendor survey: 4,050 sales professionals, August–September 2025. Salesforce sells AI agents, so read expectations as expectations, not measured results.</p>
       <div class="bar-row"><span>Sales orgs using some AI</span><div class="bar-track"><div class="bar-fill good" data-w="87"></div></div><span>87%</span></div>
@@ -192,7 +217,7 @@ details p{margin:10px 0 0}
       <p><strong>76%</strong> of CRM users say less than half their CRM data is accurate and complete, <strong>45%</strong> say their data is not AI-ready, and Gartner found <strong>63%</strong> of organizations lack — or are unsure they have — the right data management practices for AI. AI on top of this data does not fix it. It amplifies it, faster.</p>
     </div>
 
-    <h2>Opportunities by cloud</h2>
+    <h2 id="opportunities">Opportunities by cloud</h2>
     <h3>☁️ Sales Cloud</h3>
     <ul>
       <li><strong>Prospect research and outreach drafting</strong> — the two tasks sellers themselves expect agents to cut by 34% and 36%.</li>
@@ -212,7 +237,7 @@ details p{margin:10px 0 0}
       <li><strong>Send-time and channel optimization</strong> — predictive engagement instead of one blast for everyone.</li>
     </ul>
 
-    <h2>The risks, honestly</h2>
+    <h2 id="risks">The risks, honestly</h2>
     <div class="risk-grid">
       <div class="mini-card"><span class="icon">🎭</span><h3>Hallucination</h3><p>Generative AI can state wrong prices, policies, or product facts with total confidence. In a customer conversation, one invented answer can cost more than a year of saved minutes.</p></div>
       <div class="mini-card"><span class="icon">🗑️</span><h3>Data quality</h3><p>With 76% of users saying most CRM data is inaccurate, agents will confidently act on duplicates, stale records, and wrong owners unless data is fixed first.</p></div>
@@ -222,7 +247,7 @@ details p{margin:10px 0 0}
       <div class="mini-card"><span class="icon">🔒</span><h3>Vendor lock-in</h3><p>Prompts, agents, and data models built deep inside one platform are hard to move. The deeper the AI integration, the more your roadmap depends on one vendor's pricing and pace.</p></div>
     </div>
 
-    <h2>How to adopt AI safely</h2>
+    <h2 id="adopt-safely">How to adopt AI safely</h2>
     <ul>
       <li><strong>Data first.</strong> Deduplicate, complete, and govern the records the use case touches before any agent reads them. Gartner's 63% is the warning label.</li>
       <li><strong>Start narrow.</strong> One team, one workflow, one measurable outcome. IBM's 72% failure-to-scale usually begins as a pilot with no owner and no metric.</li>
@@ -232,7 +257,7 @@ details p{margin:10px 0 0}
       <li><strong>Watch the meter.</strong> Model usage costs per conversation and per outcome before scaling, so success does not arrive as a surprise invoice.</li>
     </ul>
 
-    <h2>What this means for Salesforce careers</h2>
+    <h2 id="careers">What this means for Salesforce careers</h2>
     <p>AI does not remove the need for Salesforce professionals; it raises the bar for what they must understand. Admins who only configure fields will compete with agents. Admins who understand data quality, Flow, permissions, and how agents reason will design the systems agents run on. The same applies across the ecosystem:</p>
     <ul>
       <li><strong>Administrators</strong> become data and automation architects — guardrails, sharing, and clean org design matter more, not less.</li>
@@ -251,15 +276,15 @@ details p{margin:10px 0 0}
     </ul>
     <p>So do not let the headline scare you. AI is not coming to replace Salesforce, and it is not coming to replace you. It is coming to work for whoever understands the system best. Make sure that is you.</p>
 
-    <h2>FAQ</h2>
+    <h2 id="faq">FAQ</h2>
     <details><summary>Is Agentforce replacing Salesforce admins?</summary><p>No. Agents run on configuration, data, permissions, and automation that admins design and govern. The role shifts from manual tasks toward system design and oversight.</p></details>
     <details><summary>Do I need Data 360 before using AI in Salesforce?</summary><p>Not for every use case. Einstein features work on core CRM data. Data 360 matters when customer data lives across many systems and AI needs one unified, current profile.</p></details>
     <details><summary>Why do so many AI initiatives miss ROI?</summary><p>IBM's research points to scaling, cost unpredictability, and data readiness. Pilots succeed in a corner; production exposes weak data, unclear ownership, and unmeasured baselines.</p></details>
     <details><summary>What is the safest first AI use case?</summary><p>Internal, human-approved drafting: meeting summaries, email drafts, case summaries. Low risk, immediate time back, and easy to measure before customer-facing agents.</p></details>
     <details><summary>Are these statistics independent?</summary><p>Salesforce State of Sales and Validity are vendor surveys — useful direction, labelled as such in this article. IBM and Gartner are analyst research. I cite all four so you can judge the evidence yourself.</p></details>
 
-    <h2>Sources</h2>
-    <ul>
+    <h2 id="sources">Sources</h2>
+    <ol class="sources-list">
       <li><a href="https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026" target="_blank" rel="noopener">Salesforce — State of Sales, 7th edition</a> (vendor survey, 4,050 sales professionals, Aug–Sep 2025): 87% AI use, 54% agent use, 34%/36% expected time cuts, 40% selling time.</li>
       <li><a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/state-of-salesforce-2025" target="_blank" rel="noopener">IBM Institute for Business Value — State of Salesforce 2025–2026</a> (1,200+ Salesforce customers): 33% meeting ROI, 72% failed to scale, 20% stalled/abandoned, 62% cost concern, leaders' 60% greater efficiency.</li>
       <li><a href="https://www.validity.com/resource-center/the-state-of-crm-data-management-in-2025/" target="_blank" rel="noopener">Validity — State of CRM Data Management 2025</a> (vendor survey, 602 CRM users): 76% less than half of CRM data accurate/complete, 45% data not AI-ready.</li>
@@ -267,7 +292,7 @@ details p{margin:10px 0 0}
     <li><a href="https://www.perplexity.ai/hub/blog/inside-the-rise-of-enterprise-ai-model-switching" target="_blank" rel="noopener">Perplexity — Inside the Rise of Enterprise AI Model Switching</a> (2025): Claude 38% of programming queries; 43.6% of organizations use multiple models.</li>
       <li>Menlo Ventures enterprise LLM research (via reports, 2025): enterprise LLM spend share — Anthropic 40%, OpenAI 27%, Google 21%; code generation — Claude ~42% vs OpenAI ~21%.</li>
       <li><a href="https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_setup_select_model_provider.htm" target="_blank" rel="noopener">Salesforce Help — Select a Model Provider</a>: Prompt Builder BYOLLM options (GPT via Azure OpenAI, Claude, Gemini), Trust Layer masking, and zero data retention.</li>
-    </ul>
+    </ol>
 
     <div class="article-tags"><span>Salesforce</span><span>AI</span><span>Agentforce</span><span>Einstein</span><span>Data 360</span><span>CRM</span></div>
 
@@ -278,14 +303,15 @@ details p{margin:10px 0 0}
       <button class="share-btn" type="button" id="copyLink">Copy link</button>
     </div>
 
-    <div class="author-box">
+    <aside class="trust-box"><h2>About the author</h2><p><strong>Omar Gaballah</strong> is a Salesforce CRM professional based in Cairo, focused on Sales Cloud, Service Cloud, Customer 360, and process automation. He is a <strong>Trailhead Explorer</strong> and the builder of the <a href="../../roadmap/">Salesforce Roadmap</a> — a sourced, zero-to-hired guide covering 12 Salesforce careers. Every statistic in this article is cited, and vendor surveys are labelled as vendor surveys so readers can judge the evidence themselves.</p></aside>
+<div class="author-box">
       <div class="author-avatar" aria-hidden="true">OG</div>
       <div>
         <strong>Omar Gaballah</strong>
         <p>Salesforce CRM professional from Cairo — Sales Cloud, Service Cloud, Customer 360, and process automation. <a href="../../">View the portfolio</a> or <a href="https://www.linkedin.com/in/omar-gaballah/" target="_blank" rel="noopener">connect on LinkedIn</a> or <a href="https://x.com/OmarGabo83" target="_blank" rel="noopener">follow on X</a>.</p>
       </div>
     </div>
-  <figure><img src="infographic.png" alt="Will AI Replace Salesforce infographic with statistics" style="width:100%;border-radius:16px"><figcaption>The numbers in one picture.</figcaption></figure></article>
+  </article>
 </main>
 
 <footer class="articles-footer">
