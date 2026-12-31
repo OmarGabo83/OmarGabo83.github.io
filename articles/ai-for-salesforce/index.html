@@ -10,14 +10,14 @@
 <meta property="og:description" content="AI vs Salesforce — the fear, the fight-back, and the numbers: 87% of sales organizations use AI, yet only 33% of Salesforce AI initiatives meet ROI.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://omargabo83.github.io/articles/ai-for-salesforce/">
-<meta property="og:image" content="https://omargabo83.github.io/assets/og-image.png">
+<meta property="og:image" content="https://omargabo83.github.io/articles/ai-for-salesforce/hero.webp">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="article:author" content="Omar Gaballah">
 <meta property="article:published_time" content="2026-12-31">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Will AI Replace Salesforce?">
 <meta name="twitter:description" content="AI vs Salesforce: how Salesforce turned AI into its own weapon — Einstein, Agentforce, Data 360, Trust Layer — and why your Salesforce skills just got more valuable.">
-<meta name="twitter:image" content="https://omargabo83.github.io/assets/og-image.png">
+<meta name="twitter:image" content="https://omargabo83.github.io/articles/ai-for-salesforce/hero.webp">
 <meta name="theme-color" content="#040B1F">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../styles.css?v=wordmark3">
@@ -64,7 +64,14 @@ details p{margin:10px 0 0}
 @keyframes vsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 @keyframes vsSpark{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes vsGlow{0%,100%{opacity:.55}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.ring,.core,.node,.chip-row span,.vs-robot,.vs-cloud,.vs-badge,.vs-spark,.vs-merge{animation:none}.bar-fill{transition:none}}
+.hero-figure{margin:26px 0;border:1px solid var(--border);border-radius:20px;overflow:hidden;position:relative}
+.hero-figure img{display:block;width:100%;height:auto;animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-figure figcaption{padding:14px 20px;font-size:.92rem;color:var(--muted);background:rgba(6,24,56,.65)}
+.model-openai{background:linear-gradient(90deg,#10A37F,#34D399)!important}
+.model-claude{background:linear-gradient(90deg,#D97757,#F59E0B)!important}
+.model-gemini{background:linear-gradient(90deg,#4285F4,#A855F7)!important}
+@media (prefers-reduced-motion:reduce){.hero-figure img{animation:none}}@media (prefers-reduced-motion:reduce){.ring,.core,.node,.chip-row span,.vs-robot,.vs-cloud,.vs-badge,.vs-spark,.vs-merge{animation:none}.bar-fill{transition:none}}
 </style>
 </head>
 <body>
@@ -86,46 +93,10 @@ details p{margin:10px 0 0}
     <p class="article-lead"><strong>AI vs Salesforce.</strong> It is the question quietly worrying everyone learning or working in the ecosystem: if AI can write the emails, answer the customers, and update the CRM by itself — what is left for Salesforce, and what is left for us?</p>
     <p class="article-lead">Here is the short answer: <strong>AI did not replace Salesforce. Salesforce absorbed AI and turned it into its own weapon.</strong> In this article I show you the fear, how Salesforce fought back with Einstein, Agentforce, Data 360, and its Trust Layer, what the statistics honestly say, the real risks — and why Salesforce skills are becoming <em>more</em> valuable, not obsolete. Every number below is sourced, and vendor surveys are labelled as vendor surveys.</p>
 
-    <div class="ai-hero" aria-label="Animated illustration: AI versus Salesforce, then merging into one">
-      <svg class="vs-stage" viewBox="0 0 800 330" role="img" aria-label="AI robot versus Salesforce cloud, merging together">
-        <defs>
-          <linearGradient id="vsRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7F1D1D"/><stop offset="1" stop-color="#DC2626"/></linearGradient>
-          <linearGradient id="vsBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0369A1"/><stop offset="1" stop-color="#00A1E0"/></linearGradient>
-        </defs>
-        <g class="vs-robot">
-          <line x1="150" y1="38" x2="150" y2="66" stroke="#FCA5A5" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="150" cy="30" r="10" fill="#EF4444"/>
-          <rect x="82" y="66" width="136" height="108" rx="24" fill="url(#vsRed)" stroke="#FCA5A5" stroke-width="3"/>
-          <circle cx="122" cy="112" r="13" fill="#fff"/><circle cx="178" cy="112" r="13" fill="#fff"/>
-          <circle cx="122" cy="112" r="6" fill="#7F1D1D"/><circle cx="178" cy="112" r="6" fill="#7F1D1D"/>
-          <rect x="118" y="142" width="64" height="9" rx="4.5" fill="#FECACA"/>
-          <rect x="108" y="182" width="84" height="62" rx="16" fill="#991B1B" stroke="#FCA5A5" stroke-width="3"/>
-          <circle cx="150" cy="213" r="15" fill="#FBBF24"/>
-          <text x="150" y="282" text-anchor="middle" font-size="34" font-weight="900" fill="#FCA5A5">AI</text>
-        </g>
-        <g class="vs-cloud">
-          <path d="M572 218a52 52 0 0 1-6-103.6A74 74 0 0 1 708 92a60 60 0 0 1 22 117.6A46 46 0 0 1 700 218Z" fill="url(#vsBlue)" stroke="#BAE6FD" stroke-width="3" transform="translate(-52,6) scale(1.02)"/>
-          <circle cx="622" cy="150" r="9" fill="#fff"/><circle cx="672" cy="150" r="9" fill="#fff"/>
-          <path d="M622 178q25 20 50 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-          <text x="650" y="282" text-anchor="middle" font-size="30" font-weight="900" fill="#7DD3FC">SALESFORCE</text>
-        </g>
-        <line class="vs-spark" x1="330" y1="70" x2="362" y2="104"/>
-        <line class="vs-spark" x1="470" y1="70" x2="438" y2="104"/>
-        <line class="vs-spark" x1="330" y1="216" x2="362" y2="182"/>
-        <line class="vs-spark" x1="470" y1="216" x2="438" y2="182"/>
-        <g class="vs-badge">
-          <circle cx="400" cy="143" r="52" fill="#F59E0B" stroke="#fff" stroke-width="5"/>
-          <text x="400" y="162" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">VS</text>
-        </g>
-        <g class="vs-merge">
-          <path d="M300 308h200" stroke="#22C55E" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
-          <text x="400" y="326" text-anchor="middle" font-size="17" font-weight="800" fill="#86EFAC">…then they merged</text>
-        </g>
-      </svg>
-      <h2>The fight that ended in a merger</h2>
-      <p>AI came for the CRM. Salesforce answered by putting AI inside every cloud — Einstein predicts, Agentforce acts, Data 360 unifies, and the Trust Layer guards it all.</p>
-      <div class="chip-row"><span>Einstein</span><span>Agentforce</span><span>Data 360</span><span>Trust Layer</span><span>Flow</span></div>
-    </div>
+    <figure class="hero-figure">
+      <img src="hero.webp" alt="AI versus Salesforce: a dramatic cinematic confrontation between artificial intelligence and the Salesforce cloud" width="1200" height="675" fetchpriority="high">
+      <figcaption><strong>The fight that ended in a merger.</strong> AI came for the CRM. Salesforce answered by putting AI inside every cloud — Einstein predicts, Agentforce acts, Data 360 unifies, and the Trust Layer guards it all. <span class="chip-row" style="display:inline-flex;margin-top:8px"><span>Einstein</span><span>Agentforce</span><span>Data 360</span><span>Trust Layer</span><span>Flow</span></span></figcaption>
+    </figure>
 
     <div class="stat-grid">
       <div class="stat-box"><strong>87%</strong><span>Sales orgs use some AI</span></div>
@@ -154,6 +125,39 @@ details p{margin:10px 0 0}
       <div class="mini-card"><span class="icon">🛡️</span><h3>Trust Layer — the enterprise answer</h3><p>Enterprises will not pour customer data into a black box. Salesforce's Trust Layer addresses that with data masking, access controls, grounding in approved knowledge, and auditability — the governance layer generic AI tools struggle to offer.</p></div>
     </div>
     <div class="callout"><p><strong>The result:</strong> the question flipped. It is no longer “AI or Salesforce?” — it is “how much of our AI runs on Salesforce?” The platform that owns the customer data, the permissions, and the workflow became the natural home for the agents.</p></div>
+
+
+    <h2>The models behind the curtain: OpenAI vs Claude vs Gemini</h2>
+    <p>Here is the part most people miss: Salesforce does not need to win the model war, because it does not fight it. With <strong>Bring Your Own LLM (BYOLLM)</strong>, Prompt Builder lets organizations choose the model behind their prompts and agents — <strong>GPT models from OpenAI (via Azure OpenAI), Claude from Anthropic, or Gemini from Google</strong> — while the <strong>Trust Layer</strong> applies data masking, access controls, and <strong>zero data retention</strong> so customer data is not stored or used to train those external models, per Salesforce's own help documentation.</p>
+    <p>That matters because the enterprise model market is moving fast, and no single winner is guaranteed:</p>
+
+    <div class="dash">
+      <h3>Enterprise LLM spend share, 2025 — Menlo Ventures (via reports)</h3>
+      <p class="src">Share of enterprise LLM spending by provider, as reported from Menlo Ventures research.</p>
+      <div class="bar-row"><span>Anthropic (Claude)</span><div class="bar-track"><div class="bar-fill model-claude" data-w="40"></div></div><span>40%</span></div>
+      <div class="bar-row"><span>OpenAI (GPT)</span><div class="bar-track"><div class="bar-fill model-openai" data-w="27"></div></div><span>27%</span></div>
+      <div class="bar-row"><span>Google (Gemini)</span><div class="bar-track"><div class="bar-fill model-gemini" data-w="21"></div></div><span>21%</span></div>
+      <p>Anthropic leads enterprise LLM spend at <strong>40%</strong>, ahead of OpenAI at <strong>27%</strong> and Google at <strong>21%</strong> — a lead built heavily on coding: Claude holds about <strong>42% of code generation</strong> usage versus OpenAI's <strong>21%</strong> in the same reporting.</p>
+    </div>
+
+    <div class="dash">
+      <h3>How enterprises actually use models — Perplexity, 2025</h3>
+      <p class="src">Perplexity's 2025 enterprise AI research on model switching.</p>
+      <div class="bar-row"><span>Claude share, programming queries</span><div class="bar-track"><div class="bar-fill model-claude" data-w="38"></div></div><span>38%</span></div>
+      <div class="bar-row"><span>Orgs using multiple models</span><div class="bar-track"><div class="bar-fill" data-w="44"></div></div><span>43.6%</span></div>
+      <p>Claude accounts for <strong>38% of programming queries</strong>, and <strong>43.6% of organizations already use multiple models</strong> rather than betting on one. Multi-model is not a future trend; it is current enterprise behavior.</p>
+    </div>
+
+    <div class="table-wrap"><table class="plan-table">
+      <thead><tr><th>Model family</th><th>Enterprise signal (2025)</th><th>Where it shows up in Salesforce</th></tr></thead>
+      <tbody>
+        <tr><td>Claude (Anthropic)</td><td>40% of enterprise LLM spend; ~42% of code generation; 38% of programming queries</td><td>Selectable in Prompt Builder via BYOLLM</td></tr>
+        <tr><td>GPT (OpenAI)</td><td>27% of enterprise LLM spend; ~21% of code generation</td><td>Selectable in Prompt Builder via Azure OpenAI</td></tr>
+        <tr><td>Gemini (Google)</td><td>21% of enterprise LLM spend</td><td>Selectable in Prompt Builder via BYOLLM</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout"><p><strong>The moat is not the model.</strong> Models get cheaper, faster, and interchangeable — 43.6% of organizations already switch between them. What does not get swapped out so easily is the customer data, the workflow, the permissions, and the trust layer around them. Salesforce rents all the models and owns the ground they stand on. That is why AI strengthens Salesforce instead of replacing it.</p></div>
 
     <h2>The statistics dashboard</h2>
     <p>Adoption is high. Returns are not. Both things are true at the same time, and the distance between them is the whole story.</p>
@@ -260,6 +264,9 @@ details p{margin:10px 0 0}
       <li><a href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/state-of-salesforce-2025" target="_blank" rel="noopener">IBM Institute for Business Value — State of Salesforce 2025–2026</a> (1,200+ Salesforce customers): 33% meeting ROI, 72% failed to scale, 20% stalled/abandoned, 62% cost concern, leaders' 60% greater efficiency.</li>
       <li><a href="https://www.validity.com/resource-center/the-state-of-crm-data-management-in-2025/" target="_blank" rel="noopener">Validity — State of CRM Data Management 2025</a> (vendor survey, 602 CRM users): 76% less than half of CRM data accurate/complete, 45% data not AI-ready.</li>
       <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk" target="_blank" rel="noopener">Gartner — Lack of AI-Ready Data Puts AI Projects at Risk</a> (February 2025): 63% lack or are unsure of AI data management practices.</li>
+    <li><a href="https://www.perplexity.ai/hub/blog/inside-the-rise-of-enterprise-ai-model-switching" target="_blank" rel="noopener">Perplexity — Inside the Rise of Enterprise AI Model Switching</a> (2025): Claude 38% of programming queries; 43.6% of organizations use multiple models.</li>
+      <li>Menlo Ventures enterprise LLM research (via reports, 2025): enterprise LLM spend share — Anthropic 40%, OpenAI 27%, Google 21%; code generation — Claude ~42% vs OpenAI ~21%.</li>
+      <li><a href="https://help.salesforce.com/s/articleView?language=en_US&id=ai.agent_setup_select_model_provider.htm" target="_blank" rel="noopener">Salesforce Help — Select a Model Provider</a>: Prompt Builder BYOLLM options (GPT via Azure OpenAI, Claude, Gemini), Trust Layer masking, and zero data retention.</li>
     </ul>
 
     <div class="article-tags"><span>Salesforce</span><span>AI</span><span>Agentforce</span><span>Einstein</span><span>Data 360</span><span>CRM</span></div>
